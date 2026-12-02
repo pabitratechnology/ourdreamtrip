@@ -32,7 +32,11 @@ export default function VehicleDetails() {
 
   const car = cars.find(c => c.slug === slug || c.id === slug) || cars[0];
 
-  useTitle(`${car.n} Rental in Odisha | Tariff & Online Booking | Our Dream Trip`);
+  useTitle(`${car.n} Rental in Odisha | Tariff & Online Booking | Our Dream Trip`, {
+    description: `Book ${car.n} (${car.cap}) in Odisha starting at ${car.rate} with Our Dream Trip. Police-verified drivers, sanitized AC fleet & transparent outstation billing.`,
+    image: car.img,
+    canonicalPath: `/car-rental/${car.slug}`
+  });
 
   const [activeImg, setActiveImg] = useState(car.gallery ? car.gallery[0] : car.img);
   const [tripType, setTripType] = useState('outstation');

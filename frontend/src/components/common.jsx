@@ -23,9 +23,75 @@ import {
 } from 'react-icons/fa';
 import { CONTACT } from '../data/packages.js';
 
-export const useTitle = t => useEffect(() => {
-  document.title = `${t} | Our Dream Trip - ourdreamtrip.com`;
-}, [t]);
+const SITE_URL = 'https://www.ourdreamtrip.com';
+const DEFAULT_DESC = 'Our Dream Trip (ourdreamtrip.com) - Trusted DMC for Odisha & Incredible India tour packages, Puri Konark Bhubaneswar tours, luxury car & coach rentals, and 24x7 custom holiday planning.';
+const DEFAULT_IMG = `${SITE_URL}/images/hero-puri-golden-beach.jpg`;
+
+const setMetaTag = (attrName, attrValue, content) => {
+  if (!content) return;
+  let el = document.querySelector(`meta[${attrName}="${attrValue}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, attrValue);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+};
+
+export const useTitle = (t, seo = {}) => {
+  const { description, image, canonicalPath, noindex = false, schema } = seo;
+  useEffect(() => {
+    const cleanTitle = t || 'Odisha & India Tour Packages';
+    const fullTitle = cleanTitle.includes('Our Dream Trip')
+      ? cleanTitle
+      : `${cleanTitle} | Our Dream Trip - ourdreamtrip.com`;
+    document.title = fullTitle;
+
+    const desc = description || DEFAULT_DESC;
+    const path = canonicalPath !== undefined ? canonicalPath : window.location.pathname;
+    const canonicalUrl = `${SITE_URL}${path === '/' ? '/' : path.replace(/\/+$/, '')}`;
+    const ogImg = image
+      ? (image.startsWith('http') ? image : `${SITE_URL}${image}`)
+      : DEFAULT_IMG;
+
+    setMetaTag('name', 'description', desc);
+    setMetaTag(
+      'name',
+      'robots',
+      noindex
+        ? 'noindex, follow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    );
+    setMetaTag('property', 'og:title', fullTitle);
+    setMetaTag('property', 'og:description', desc);
+    setMetaTag('property', 'og:url', canonicalUrl);
+    setMetaTag('property', 'og:image', ogImg);
+    setMetaTag('name', 'twitter:title', fullTitle);
+    setMetaTag('name', 'twitter:description', desc);
+    setMetaTag('name', 'twitter:url', canonicalUrl);
+    setMetaTag('name', 'twitter:image', ogImg);
+
+    let linkCanonical = document.querySelector('link[rel="canonical"]');
+    if (!linkCanonical) {
+      linkCanonical = document.createElement('link');
+      linkCanonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(linkCanonical);
+    }
+    linkCanonical.setAttribute('href', canonicalUrl);
+
+    const scriptId = 'dynamic-route-jsonld';
+    const existingScript = document.getElementById(scriptId);
+    if (schema) {
+      const s = existingScript || document.createElement('script');
+      s.id = scriptId;
+      s.type = 'application/ld+json';
+      s.textContent = JSON.stringify(schema);
+      if (!existingScript) document.head.appendChild(s);
+    } else if (existingScript) {
+      existingScript.remove();
+    }
+  }, [t, description, image, canonicalPath, noindex, schema]);
+};
 
 export const Reveal = ({ children, delay = 0, className = '' }) => (
   <motion.div

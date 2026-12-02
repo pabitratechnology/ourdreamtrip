@@ -1,10 +1,11 @@
-# Robots.txt for Our Dream Trip - Holidays & Tours (https://ourdreamtrip.com)
+# Robots.txt for Our Dream Trip - Holidays & Tours (https://www.ourdreamtrip.com)
 User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /admin/
 Disallow: /api/admin/
 Disallow: /api/auth/
+Disallow: /search-results
 
 # XML Sitemap
-Sitemap: https://ourdreamtrip.com/sitemap.xml
+Sitemap: https://www.ourdreamtrip.com/sitemap.xml

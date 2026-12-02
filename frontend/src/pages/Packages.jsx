@@ -362,7 +362,30 @@ export function PackageDetails({ cat }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   });
 
-  useTitle(pkg?.title || 'Package Details');
+  useTitle(pkg?.title || 'Package Details', pkg ? {
+    description: `${pkg.title} (${pkg.days}) starting at ₹${pkg.price?.toLocaleString('en-IN')}. Explore ${pkg.dest} with Our Dream Trip - verified hotels, AC cab & 24x7 concierge.`,
+    image: pkg.img,
+    canonicalPath: `/${pkg.cat === 'odisha' ? 'odisha-tour-packages' : 'domestic-tour-packages'}/${pkg.slug}`,
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'TouristTrip',
+      name: pkg.title,
+      description: pkg.summary || `${pkg.title} covering ${pkg.dest} for ${pkg.days}.`,
+      touristType: pkg.theme,
+      offers: {
+        '@type': 'Offer',
+        price: pkg.price,
+        priceCurrency: 'INR',
+        availability: 'https://schema.org/InStock',
+        url: `https://www.ourdreamtrip.com/${pkg.cat === 'odisha' ? 'odisha-tour-packages' : 'domestic-tour-packages'}/${pkg.slug}`
+      },
+      provider: {
+        '@type': 'TravelAgency',
+        name: 'Our Dream Trip',
+        url: 'https://www.ourdreamtrip.com/'
+      }
+    }
+  } : {});
 
   if (pkg === undefined) {
     return (
@@ -1021,7 +1044,7 @@ export function SearchResults() {
   const t = q.get('travellers') || '2';
   const [quickViewPkg, setQuickViewPkg] = useState(null);
 
-  useTitle('Search Results');
+  useTitle('Search Results', { noindex: true });
 
   const results = packages.filter(p => {
     const matchCat = cat === 'all' || p.cat === cat;

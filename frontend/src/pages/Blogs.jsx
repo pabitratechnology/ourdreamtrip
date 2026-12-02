@@ -167,7 +167,11 @@ export function BlogDetail() {
       .finally(() => setLoading(false));
   }, [slug]);
 
-  useTitle(blog?.title || 'Travel Guide');
+  useTitle(blog?.title || 'Travel Guide', blog ? {
+    description: blog.excerpt || blog.subtitle || `Read ${blog.title} - Travel guide by Our Dream Trip.`,
+    image: blog.img,
+    canonicalPath: `/blogs/${blog.slug}`
+  } : {});
 
   if (loading) {
     return (

@@ -530,7 +530,7 @@ export const HtmlSitemap = () => {
 };
 
 export const NotFound = () => {
-  useTitle('404 Page Not Found');
+  useTitle('404 Page Not Found', { noindex: true });
   return (
     <section className="container center" style={{ padding: '6rem 1rem' }}>
       <div className="glass-card not-found-card" style={{ maxWidth: '600px', margin: '0 auto', padding: '3rem 2rem' }}>

@@ -159,7 +159,19 @@ const HERO_BACKGROUND_SLIDES = [
 ];
 
 export default function Home(){
-  useTitle('Odisha & India Tour Packages | Our Dream Trip - ourdreamtrip.com');
+  useTitle('Our Dream Trip | Odisha & India Tour Packages, Car Rental - ourdreamtrip.com', {
+    canonicalPath: '/',
+    description: 'Our Dream Trip (ourdreamtrip.com) - Premier DMC for Odisha & Incredible India tour packages, Puri Konark Bhubaneswar tours, Daringbadi, Chilika Lake & sanitized car rentals.',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(f => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    }
+  });
 
   const [activeTab, setActiveTab] = useState('all');
   const [openFaq, setOpenFaq] = useState(0);
