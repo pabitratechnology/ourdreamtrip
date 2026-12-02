@@ -65,7 +65,7 @@ const topCategories = [
     tag: 'Sanitized Fleet',
     desc: 'Verified chauffeurs, Sedans, Innova Crysta, Fortuner, Tempo Travellers & Luxury Urbania.',
     to: '/car-rental',
-    img: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80',
+    img: '/images/vehicle-innova-crysta.jpg',
     btnText: 'View Rental Fleet'
   }
 ];
@@ -208,20 +208,20 @@ export default function Home(){
       >
         {/* Dynamic Ken Burns Background Slideshow */}
         <div className="hero-slideshow-viewport">
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false}>
             <motion.div
               key={activeSlide.id}
               className="hero-slide-bg"
-              initial={{opacity: 0, scale: 1.08}}
+              initial={{opacity: 0, scale: 1.06}}
               animate={{opacity: 1, scale: 1}}
-              exit={{opacity: 0, scale: 0.98}}
-              transition={{duration: 1.1, ease: [0.25, 0.1, 0.25, 1]}}
+              exit={{opacity: 0}}
+              transition={{duration: 0.9, ease: [0.25, 0.1, 0.25, 1]}}
               style={{
                 backgroundImage: `url(${activeSlide.img})`
               }}
             />
           </AnimatePresence>
-          {/* Multi-tone high-clarity scrim gradient overlay */}
+          {/* Crystal-clear radial halo scrim so photography stays sharp & vivid */}
           <div className="hero-scrim-overlay" />
           <div className="hero-ambient-glow" />
         </div>
@@ -319,6 +319,40 @@ export default function Home(){
         <div className="container hero-search-wrap">
           <SearchPanel/>
         </div>
+
+        {/* Compact Mobile Slide Indicator Dots */}
+        <div className="hero-mobile-dots" aria-label="Hero background slides">
+          {HERO_BACKGROUND_SLIDES.map((slide, idx) => (
+            <button
+              key={slide.id}
+              type="button"
+              className={`hero-mobile-dot ${idx === heroIndex ? 'active' : ''}`}
+              onClick={() => setHeroIndex(idx)}
+              aria-label={`Show ${slide.shortName}`}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* ================= TOP 3 SERVICE CARDS (DIRECTLY BELOW HERO) ================= */}
+      <section className="container section-margin top-service-cards-section">
+        <div className="grid3 service-cards-grid">
+          {topCategories.map((item, idx) => (
+            <Reveal key={item.title} delay={idx * 0.1} className="service-feature-card">
+              <div className="svc-image-wrap">
+                <Img src={item.img} alt={item.title}/>
+                <span className="svc-tag">{item.tag}</span>
+              </div>
+              <div className="svc-card-body glass-navy">
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+                <Btn to={item.to} variant="yellow">
+                  {item.btnText} <FaArrowRight/>
+                </Btn>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </section>
 
       {/* ================= EXPLORE CATEGORY HORIZONTAL BANNERS (Image 3) ================= */}
@@ -340,27 +374,6 @@ export default function Home(){
           </p>
         </div>
         <OdishaMap/>
-      </section>
-
-      {/* ================= TOP 3 SERVICE CARDS ================= */}
-      <section className="container section-margin">
-        <div className="grid3 service-cards-grid">
-          {topCategories.map((item, idx) => (
-            <Reveal key={item.title} delay={idx * 0.1} className="service-feature-card">
-              <div className="svc-image-wrap">
-                <Img src={item.img} alt={item.title}/>
-                <span className="svc-tag">{item.tag}</span>
-              </div>
-              <div className="svc-card-body glass-navy">
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
-                <Btn to={item.to} variant="yellow">
-                  {item.btnText} <FaArrowRight/>
-                </Btn>
-              </div>
-            </Reveal>
-          ))}
-        </div>
       </section>
 
       {/* ================= TRUST PERKS STRIP ================= */}
