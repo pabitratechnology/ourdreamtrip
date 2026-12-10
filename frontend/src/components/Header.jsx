@@ -688,102 +688,129 @@ export default function Header() {
             transition={{duration: 0.25}}
           >
             <NavLink to="/" end onClick={() => setMobileOpen(false)} className="mob-link">
-              Home
+              <span className="mob-link-label"><FaCompass className="mob-link-ico"/> Home</span>
+              <FaChevronRight className="mob-link-arrow"/>
             </NavLink>
 
             {/* Mobile Tour Packages Accordion */}
-            <div className="mob-accordion">
+            <div className={`mob-accordion ${mobilePkOpen ? 'is-open' : ''}`}>
               <button
+                type="button"
                 className="mob-acc-trigger"
                 onClick={() => setMobilePkOpen(!mobilePkOpen)}
+                aria-expanded={mobilePkOpen}
               >
-                <span>Tour Packages</span>
-                <FaChevronDown className={mobilePkOpen ? 'rotate-180' : ''}/>
+                <span className="mob-link-label"><FaMountain className="mob-link-ico"/> Tour Packages</span>
+                <FaChevronDown className={`mob-acc-chevron ${mobilePkOpen ? 'rotate-180' : ''}`}/>
               </button>
               {mobilePkOpen && (
                 <div className="mob-acc-body">
-                  <NavLink to="/odisha-tour-packages" onClick={() => setMobileOpen(false)} className="mob-sublink">
-                    ★ All Odisha Tour Packages (18)
+                  <NavLink to="/odisha-tour-packages" onClick={() => setMobileOpen(false)} className="mob-sublink mob-sublink-featured">
+                    <span>★ All Odisha Tour Packages (18)</span>
+                    <FaArrowRight className="mob-sub-arrow"/>
                   </NavLink>
-                  <NavLink to="/domestic-tour-packages" onClick={() => setMobileOpen(false)} className="mob-sublink">
-                    ★ Incredible India Tour Packages (16)
+                  <NavLink to="/domestic-tour-packages" onClick={() => setMobileOpen(false)} className="mob-sublink mob-sublink-featured">
+                    <span>★ Incredible India Tour Packages (16)</span>
+                    <FaArrowRight className="mob-sub-arrow"/>
                   </NavLink>
                   <Link to="/odisha-tour-packages/puri-konark-bhubaneswar-golden-triangle" onClick={() => setMobileOpen(false)} className="mob-sublink">
-                    • Puri · Konark · Bhubaneswar Golden Triangle
+                    <span>Puri · Konark · Bhubaneswar Golden Triangle</span>
                   </Link>
                   <Link to="/odisha-tour-packages/daringbadi-kashmir-of-odisha" onClick={() => setMobileOpen(false)} className="mob-sublink">
-                    • Daringbadi Hill Station Retreat
+                    <span>Daringbadi Hill Station Retreat</span>
                   </Link>
                   <Link to="/domestic-tour-packages/kashmir-paradise-srinagar-gulmarg-pahalgam" onClick={() => setMobileOpen(false)} className="mob-sublink">
-                    • Kashmir Valley &amp; Gulmarg
+                    <span>Kashmir Valley &amp; Gulmarg</span>
                   </Link>
                   <Link to="/domestic-tour-packages/kerala-backwaters-munnar-alleppey-houseboat" onClick={() => setMobileOpen(false)} className="mob-sublink">
-                    • Kerala Backwaters &amp; Munnar
+                    <span>Kerala Backwaters &amp; Munnar</span>
                   </Link>
                 </div>
               )}
             </div>
 
             {/* Mobile Rental Cars Accordion */}
-            <div className="mob-accordion">
+            <div className={`mob-accordion ${mobileCarsOpen ? 'is-open' : ''}`}>
               <button
+                type="button"
                 className="mob-acc-trigger"
                 onClick={() => setMobileCarsOpen(!mobileCarsOpen)}
+                aria-expanded={mobileCarsOpen}
               >
-                <span>Rental Cars &amp; Fleet</span>
-                <FaChevronDown className={mobileCarsOpen ? 'rotate-180' : ''}/>
+                <span className="mob-link-label"><FaCar className="mob-link-ico"/> Rental Cars &amp; Fleet</span>
+                <FaChevronDown className={`mob-acc-chevron ${mobileCarsOpen ? 'rotate-180' : ''}`}/>
               </button>
               {mobileCarsOpen && (
                 <div className="mob-acc-body">
-                  <NavLink to="/car-rental" onClick={() => setMobileOpen(false)} className="mob-sublink">
-                    ★ View Full Fleet Registry &amp; Rates
+                  <NavLink to="/car-rental" onClick={() => setMobileOpen(false)} className="mob-sublink mob-sublink-featured">
+                    <span>★ View Full Fleet Registry &amp; Rates</span>
+                    <FaArrowRight className="mob-sub-arrow"/>
                   </NavLink>
                   <Link to="/car-rental/swift-dzire" onClick={() => setMobileOpen(false)} className="mob-sublink">
-                    • Maruti Suzuki Dzire AC (4+1) — from ₹12/km
+                    <span>Maruti Suzuki Dzire AC (4+1)</span>
+                    <span className="mob-sub-rate">₹12/km</span>
                   </Link>
                   <Link to="/car-rental/maruti-ertiga" onClick={() => setMobileOpen(false)} className="mob-sublink">
-                    • Maruti Suzuki Ertiga AC (6+1) — from ₹15/km
+                    <span>Maruti Suzuki Ertiga AC (6+1)</span>
+                    <span className="mob-sub-rate">₹15/km</span>
                   </Link>
                   <Link to="/car-rental/innova-crysta" onClick={() => setMobileOpen(false)} className="mob-sublink">
-                    • Toyota Innova Crysta AC (7+1) — from ₹19/km
+                    <span>Toyota Innova Crysta AC (7+1)</span>
+                    <span className="mob-sub-rate">₹19/km</span>
                   </Link>
                   <Link to="/car-rental/toyota-fortuner" onClick={() => setMobileOpen(false)} className="mob-sublink">
-                    • Toyota Fortuner 4x4 VIP (6+1) — from ₹34/km
+                    <span>Toyota Fortuner 4x4 VIP (6+1)</span>
+                    <span className="mob-sub-rate">₹34/km</span>
                   </Link>
                   <Link to="/car-rental/force-urbania-17" onClick={() => setMobileOpen(false)} className="mob-sublink">
-                    • Force Urbania Luxury Van (17+1) — from ₹36/km
+                    <span>Force Urbania Luxury Van (17+1)</span>
+                    <span className="mob-sub-rate">₹36/km</span>
                   </Link>
                   <Link to="/car-rental/tempo-traveller-12" onClick={() => setMobileOpen(false)} className="mob-sublink">
-                    • Force Tempo Traveller (12+1) — from ₹26/km
+                    <span>Force Tempo Traveller (12+1)</span>
+                    <span className="mob-sub-rate">₹26/km</span>
                   </Link>
                 </div>
               )}
             </div>
 
             <Link to="/#odisha-30-districts" onClick={() => setMobileOpen(false)} className="mob-link">
-              30 Districts Interactive Map
+              <span className="mob-link-label"><FaStar className="mob-link-ico"/> 30 Districts Interactive Map</span>
+              <FaChevronRight className="mob-link-arrow"/>
             </Link>
 
             <NavLink to="/about-us" onClick={() => setMobileOpen(false)} className="mob-link">
-              About Us
+              <span className="mob-link-label"><FaShieldAlt className="mob-link-ico"/> About Us</span>
+              <FaChevronRight className="mob-link-arrow"/>
             </NavLink>
 
             <NavLink to="/gallery" onClick={() => setMobileOpen(false)} className="mob-link">
-              Gallery
+              <span className="mob-link-label"><FaCheckCircle className="mob-link-ico"/> Gallery</span>
+              <FaChevronRight className="mob-link-arrow"/>
             </NavLink>
 
             <NavLink to="/blogs" onClick={() => setMobileOpen(false)} className="mob-link">
-              Blogs &amp; Guides
+              <span className="mob-link-label"><FaPlaneArrival className="mob-link-ico"/> Blogs &amp; Guides</span>
+              <FaChevronRight className="mob-link-arrow"/>
             </NavLink>
 
             <NavLink to="/contact-us" onClick={() => setMobileOpen(false)} className="mob-link">
-              Contact Us
+              <span className="mob-link-label"><FaPhoneAlt className="mob-link-ico"/> Contact Us</span>
+              <FaChevronRight className="mob-link-arrow"/>
             </NavLink>
 
             <div className="mob-cta-box">
               <Link to="/book-your-trip" onClick={() => setMobileOpen(false)} className="btn btn-yellow btn-full">
                 <FaCalendarCheck/> Book Your Trip Online
               </Link>
+              <div className="mob-drawer-quick-contacts">
+                <a href={`tel:${CONTACT.tel}`} className="mob-drawer-qbtn mob-qbtn-call">
+                  <FaPhoneAlt/> Call {CONTACT.phone}
+                </a>
+                <a href={`https://wa.me/${CONTACT.whatsappRaw}`} target="_blank" rel="noreferrer" className="mob-drawer-qbtn mob-qbtn-wa">
+                  <FaWhatsapp/> WhatsApp
+                </a>
+              </div>
             </div>
           </motion.nav>
         )}
