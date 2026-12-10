@@ -201,7 +201,7 @@ export async function sendBookingEmail(booking) {
         </div>
 
         <div class="footer">
-          Our Dream Trip (ourdreamtrip.com) · Plot No. 42, Jayadev Vihar, Bhubaneswar, Odisha<br>
+          Our Dream Trip (ourdreamtrip.com) · 1850, Jaishpatna, Plot No. 478, Near Paat Sahanipur Toll Plaza, Patasahanipur, Odisha 752104<br>
           Automated Booking Dispatcher · 24x7 Customer Support Desk
         </div>
       </div>

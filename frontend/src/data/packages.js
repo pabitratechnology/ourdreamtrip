@@ -2276,7 +2276,8 @@ export const CONTACT = {
   facebook: 'https://www.facebook.com/share/1A2pnj6LXS/',
   instagram: 'https://www.instagram.com/our_dream__trip?gwpx=cmRlcmY4emlobjUx',
   youtube: 'https://youtube.com/@our_dream_trip?si=74ysRuVEnDILlFrK',
-  address: 'Plot No. 42, Jayadev Vihar, Near Fortune Tower, Bhubaneswar, Odisha 751013, India',
+  address: '1850, Jaishpatna, Plot No. 478, Near Paat Sahanipur Toll Plaza, ଜଇଶିପାଟଣା, Patasahanipur, Odisha 752104',
+  gbpUrl: 'https://share.google/JpTySrXKS3M3MkIHm',
   regNumber: 'DOT/ODISHA/TOUR/2016-8941',
   supportHours: '24 Hours / 7 Days Active Concierge'
 };

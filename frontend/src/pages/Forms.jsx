@@ -375,8 +375,16 @@ function TripForm({ title, sub, booking }){
               <FaMapMarkerAlt className="sc-icon"/>
               <div>
                 <small>Head Office Address</small>
-                <strong>Bhubaneswar, Odisha</strong>
+                <strong>Patasahanipur, Odisha 752104</strong>
                 <p style={{fontSize:'0.85rem', marginTop:'0.2rem'}}>{CONTACT.address}</p>
+                <a
+                  href={CONTACT.gbpUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{fontSize:'0.82rem', color:'#0284C7', fontWeight:700, display:'inline-block', marginTop:'0.35rem'}}
+                >
+                  Open in Google Maps →
+                </a>
               </div>
             </div>
 

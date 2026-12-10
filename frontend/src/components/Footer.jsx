@@ -308,8 +308,16 @@ export default function Footer() {
             <div className="f-contact-row">
               <FaMapMarkerAlt className="f-ci"/>
               <div>
-                <small>Bhubaneswar Headquarters</small>
+                <small>Head Office</small>
                 <p>{CONTACT.address}</p>
+                <a
+                  href={CONTACT.gbpUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{fontSize:'0.78rem', color:'#FFB300', fontWeight:600, display:'inline-block', marginTop:'0.25rem'}}
+                >
+                  View on Google Maps →
+                </a>
               </div>
             </div>
           </div>
