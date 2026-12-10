@@ -250,6 +250,12 @@ export default function Header() {
   }, [loc.pathname, loc.hash]);
 
   useEffect(() => {
+    const onToggleMenu = () => setMobileOpen(prev => !prev);
+    window.addEventListener('toggle-mobile-menu', onToggleMenu);
+    return () => window.removeEventListener('toggle-mobile-menu', onToggleMenu);
+  }, []);
+
+  useEffect(() => {
     const handleOutside = e => {
       if (navRef.current && !navRef.current.contains(e.target)) {
         setActiveDropdown(null);

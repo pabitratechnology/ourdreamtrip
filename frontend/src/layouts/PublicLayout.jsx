@@ -1,7 +1,7 @@
 import {useState, useEffect} from 'react';
 import {Outlet,useLocation,Link} from 'react-router-dom';
 import {motion} from 'framer-motion';
-import {FaWhatsapp,FaPhoneAlt,FaArrowUp,FaEnvelope} from 'react-icons/fa';
+import {FaWhatsapp,FaPhoneAlt,FaArrowUp,FaEnvelope,FaCompass,FaCar,FaBars} from 'react-icons/fa';
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
@@ -88,6 +88,40 @@ export default function PublicLayout(){
           <FaWhatsapp/>
         </a>
       </div>
+
+      {/* Mobile Bottom Navigation Dock (Only visible on <= 768px) */}
+      <nav className="mobile-bottom-dock" aria-label="Mobile quick navigation">
+        <a href={`tel:${CONTACT.tel}`} className="mob-dock-item mob-dock-call">
+          <FaPhoneAlt className="mob-dock-icon"/>
+          <span>CALL</span>
+        </a>
+        <a
+          href={`https://wa.me/${CONTACT.whatsappRaw}`}
+          target="_blank"
+          rel="noreferrer"
+          className="mob-dock-item mob-dock-wa"
+        >
+          <FaWhatsapp className="mob-dock-icon"/>
+          <span>WHATSAPP</span>
+        </a>
+        <Link to="/odisha-tour-packages" className="mob-dock-item mob-dock-tours">
+          <FaCompass className="mob-dock-icon"/>
+          <span>TOURS</span>
+        </Link>
+        <Link to="/car-rental" className="mob-dock-item mob-dock-cars">
+          <FaCar className="mob-dock-icon"/>
+          <span>CARS</span>
+        </Link>
+        <button
+          type="button"
+          className="mob-dock-item mob-dock-menu"
+          onClick={() => window.dispatchEvent(new CustomEvent('toggle-mobile-menu'))}
+          aria-label="Open navigation menu"
+        >
+          <FaBars className="mob-dock-icon"/>
+          <span>MENU</span>
+        </button>
+      </nav>
     </>
   );
 }
