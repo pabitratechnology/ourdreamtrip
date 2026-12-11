@@ -13600,5 +13600,70 @@ button, input, select, textarea {
     font-size: 0.74rem !important;
     gap: 0.35rem !important;
   }
+
+  /* ================= PACKAGE DETAILS GALLERY & LAYOUT MOBILE FIX ================= */
+  .detail-layout-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1.25rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .detail-main-col,
+  .detail-sidebar-col,
+  .sticky-booking-card {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .pkg-modern-gallery-card {
+    padding: 0.85rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  .gallery-header-row {
+    gap: 0.5rem !important;
+  }
+
+  .gallery-header-left {
+    flex-wrap: wrap !important;
+    gap: 0.4rem !important;
+  }
+
+  .gallery-verified-pill,
+  .gallery-counter-pill {
+    font-size: 0.72rem !important;
+    padding: 0.25rem 0.6rem !important;
+  }
+
+  .pkg-gallery-mosaic {
+    grid-template-columns: minmax(0, 1fr) !important;
+    height: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .mosaic-primary-img-wrap {
+    height: 220px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .mosaic-thumb-strip {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .mobile-sticky-cta-bar {
+    bottom: 66px !important;
+    padding: 0.65rem 0.9rem !important;
+    z-index: 9998 !important;
+  }
 }
 

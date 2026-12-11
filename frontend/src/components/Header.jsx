@@ -34,7 +34,7 @@ import {CONTACT} from '../data/packages.js';
 export const Socials = () => (
   <div className="topbar-social-icons">
     <a
-      href={CONTACT.facebook || 'https://www.facebook.com/share/1A2pnj6LXS/'}
+      href={CONTACT.facebook || 'https://www.facebook.com/share/19Fo2TS6VR/'}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Facebook"

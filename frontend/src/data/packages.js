@@ -2273,7 +2273,7 @@ export const CONTACT = {
   domain: 'ourdreamtrip.com',
   brandName: 'Our Dream Trip',
   tagline: 'Holidays & Tours · DMC for Odisha',
-  facebook: 'https://www.facebook.com/share/1A2pnj6LXS/',
+  facebook: 'https://www.facebook.com/share/19Fo2TS6VR/',
   instagram: 'https://www.instagram.com/our_dream__trip?gwpx=cmRlcmY4emlobjUx',
   youtube: 'https://youtube.com/@our_dream_trip?si=74ysRuVEnDILlFrK',
   address: '1850, Jaishpatna, Plot No. 478, Near Paat Sahanipur Toll Plaza, ଜଇଶିପାଟଣା, Patasahanipur, Odisha 752104',
