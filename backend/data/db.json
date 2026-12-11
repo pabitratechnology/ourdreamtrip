@@ -280,11 +280,11 @@
       "reviewsCount": 312,
       "img": "/images/pkg-golden-triangle.jpg",
       "gallery": [
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Shri_Jagannath_Temple,Puri.jpg?width=1200",
         "/images/hero-konark-golden-temple.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/KONARK_SUN_Temple.jpg?width=1200",
         "/images/hero-puri-golden-beach.jpg",
-        "https://images.unsplash.com/photo-1627916607164-7b20241db935?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1598890777032-bde835ba27c2?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80"
+        "/images/banner-puri-beach.jpg"
       ],
       "galleryDetails": [
         {
@@ -345,6 +345,93 @@
           "day": 4,
           "title": "Raghurajpur Heritage Village & Departure",
           "desc": "After breakfast, visit Raghurajpur heritage crafts village to see master Pattachitra painters and Gotipua dancers. Drop at Bhubaneswar airport/station for departure."
+        }
+      ]
+    },
+    {
+      "id": "pkg-3",
+      "inclusions": [
+        "Comfortable 3-Star / 4-Star Hotel Stay with Breakfast",
+        "Private AC Vehicle for all transfers & sightseeing",
+        "Experienced, verified local driver with allowances & tolls included",
+        "All government taxes, parking fees, and interstate permits",
+        "24x7 Dedicated on-trip phone & WhatsApp concierge support"
+      ],
+      "exclusions": [
+        "Airfare / Train tickets to and from starting point",
+        "Monuments, safari & boating entry tickets (unless specified)",
+        "Personal expenses, laundry, tips, and optional activities",
+        "Meals other than specified in hotel plan"
+      ],
+      "terms": [
+        "25% advance to confirm booking; balance upon arrival or 7 days prior.",
+        "100% refund for cancellations made 15+ days before travel date.",
+        "Child below 5 years is complimentary without extra bed.",
+        "Vehicles are sanitized before every trip and driven by verified chauffeurs."
+      ],
+      "hotel": "Handpicked 3-Star / 4-Star sanitized hotels & heritage resorts (double sharing with breakfast).",
+      "slug": "chilika-lake-satapada-dolphin-cruise",
+      "cat": "odisha",
+      "theme": "Lake & Wildlife",
+      "title": "Chilika Lake & Satapada Dolphin Cruise",
+      "dest": "Chilika, Satapada",
+      "days": "2 Days / 1 Night",
+      "durationDays": 2,
+      "price": 6499,
+      "originalPrice": 7999,
+      "badge": "Weekend Special",
+      "rating": 4.8,
+      "reviewsCount": 220,
+      "img": "/images/hero-chilika-lake-lagoon.jpg",
+      "gallery": [
+        "/images/hero-chilika-lake-lagoon.jpg",
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Chilika_Lake_-_Rambha.jpg?width=1200",
+        "/images/banner-puri-beach.jpg",
+        "/images/hero-puri-golden-beach.jpg"
+      ],
+      "galleryDetails": [
+        {
+          "url": "/images/hero-chilika-lake-lagoon.jpg",
+          "title": "Chilika Lake Lagoon & Traditional Boats",
+          "caption": "Asia’s largest brackish lagoon with catamaran wooden boats cruising serene waters",
+          "tag": "Lagoon"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
+          "title": "Irrawaddy Dolphins at Satapada",
+          "caption": "Playful rare Irrawaddy dolphins surfacing near the sea-mouth channel",
+          "tag": "Wildlife Safari"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
+          "title": "Maa Kalijai Island Shrine",
+          "caption": "Spiritual island sanctuary surrounded by blue waters and flocks of waterbirds",
+          "tag": "Spiritual Island"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+          "title": "Rajhans Island & Sea Mouth",
+          "caption": "Golden sand beach spit where Chilika Lake merges with the Bay of Bengal ocean",
+          "tag": "Sea Mouth Beach"
+        }
+      ],
+      "overview": "Asia’s largest brackish water lagoon, home to playful rare Irrawaddy dolphins, sea-mouth beaches, fresh crab delicacies, and the holy island shrine of Maa Kalijai.",
+      "highlights": [
+        "Exclusive motorized boat safari to Dolphin Spotting point",
+        "Chilika Sea Mouth where lagoon kisses the Bay of Bengal",
+        "Fresh sea prawn, crab and pomfret beach feasts",
+        "Maa Kalijai Temple boat darshan"
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Bhubaneswar to Satapada / Rambha",
+          "desc": "Drive to Satapada on Chilika Lake. Check in to lakeside OTDC resort. Board an afternoon private boat for Irrawaddy dolphin sightings and Rajhans Island sea-mouth."
+        },
+        {
+          "day": 2,
+          "title": "Kalijai Island, Mangalajodi Birding & Departure",
+          "desc": "Morning boat ride to holy Kalijai Island. Visit Mangalajodi wetlands (the birders paradise in winter) and return to Bhubaneswar by evening."
         }
       ]
     },
@@ -437,93 +524,6 @@
           "day": 3,
           "title": "Mandasaru Valley & Return Drive",
           "desc": "Morning visit to the spectacular Mandasaru Eco Valley gorge viewpoints. Drive back to Bhubaneswar with unforgettable memories."
-        }
-      ]
-    },
-    {
-      "id": "pkg-3",
-      "inclusions": [
-        "Comfortable 3-Star / 4-Star Hotel Stay with Breakfast",
-        "Private AC Vehicle for all transfers & sightseeing",
-        "Experienced, verified local driver with allowances & tolls included",
-        "All government taxes, parking fees, and interstate permits",
-        "24x7 Dedicated on-trip phone & WhatsApp concierge support"
-      ],
-      "exclusions": [
-        "Airfare / Train tickets to and from starting point",
-        "Monuments, safari & boating entry tickets (unless specified)",
-        "Personal expenses, laundry, tips, and optional activities",
-        "Meals other than specified in hotel plan"
-      ],
-      "terms": [
-        "25% advance to confirm booking; balance upon arrival or 7 days prior.",
-        "100% refund for cancellations made 15+ days before travel date.",
-        "Child below 5 years is complimentary without extra bed.",
-        "Vehicles are sanitized before every trip and driven by verified chauffeurs."
-      ],
-      "hotel": "Handpicked 3-Star / 4-Star sanitized hotels & heritage resorts (double sharing with breakfast).",
-      "slug": "chilika-lake-satapada-dolphin-cruise",
-      "cat": "odisha",
-      "theme": "Lake & Wildlife",
-      "title": "Chilika Lake & Satapada Dolphin Cruise",
-      "dest": "Chilika, Satapada",
-      "days": "2 Days / 1 Night",
-      "durationDays": 2,
-      "price": 6499,
-      "originalPrice": 7999,
-      "badge": "Weekend Special",
-      "rating": 4.8,
-      "reviewsCount": 220,
-      "img": "/images/hero-chilika-lake-lagoon.jpg",
-      "gallery": [
-        "/images/hero-chilika-lake-lagoon.jpg",
-        "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
-      ],
-      "galleryDetails": [
-        {
-          "url": "/images/hero-chilika-lake-lagoon.jpg",
-          "title": "Chilika Lake Lagoon & Traditional Boats",
-          "caption": "Asia’s largest brackish lagoon with catamaran wooden boats cruising serene waters",
-          "tag": "Lagoon"
-        },
-        {
-          "url": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-          "title": "Irrawaddy Dolphins at Satapada",
-          "caption": "Playful rare Irrawaddy dolphins surfacing near the sea-mouth channel",
-          "tag": "Wildlife Safari"
-        },
-        {
-          "url": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
-          "title": "Maa Kalijai Island Shrine",
-          "caption": "Spiritual island sanctuary surrounded by blue waters and flocks of waterbirds",
-          "tag": "Spiritual Island"
-        },
-        {
-          "url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-          "title": "Rajhans Island & Sea Mouth",
-          "caption": "Golden sand beach spit where Chilika Lake merges with the Bay of Bengal ocean",
-          "tag": "Sea Mouth Beach"
-        }
-      ],
-      "overview": "Asia’s largest brackish water lagoon, home to playful rare Irrawaddy dolphins, sea-mouth beaches, fresh crab delicacies, and the holy island shrine of Maa Kalijai.",
-      "highlights": [
-        "Exclusive motorized boat safari to Dolphin Spotting point",
-        "Chilika Sea Mouth where lagoon kisses the Bay of Bengal",
-        "Fresh sea prawn, crab and pomfret beach feasts",
-        "Maa Kalijai Temple boat darshan"
-      ],
-      "itinerary": [
-        {
-          "day": 1,
-          "title": "Bhubaneswar to Satapada / Rambha",
-          "desc": "Drive to Satapada on Chilika Lake. Check in to lakeside OTDC resort. Board an afternoon private boat for Irrawaddy dolphin sightings and Rajhans Island sea-mouth."
-        },
-        {
-          "day": 2,
-          "title": "Kalijai Island, Mangalajodi Birding & Departure",
-          "desc": "Morning boat ride to holy Kalijai Island. Visit Mangalajodi wetlands (the birders paradise in winter) and return to Bhubaneswar by evening."
         }
       ]
     },

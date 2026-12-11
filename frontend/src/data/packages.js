@@ -39,18 +39,30 @@ export const packages = [
     reviewsCount: 312,
     img: '/images/pkg-golden-triangle.jpg',
     gallery: [
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Shri_Jagannath_Temple,Puri.jpg?width=1200',
       '/images/hero-konark-golden-temple.jpg',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/KONARK_SUN_Temple.jpg?width=1200',
       '/images/hero-puri-golden-beach.jpg',
-      'https://images.unsplash.com/photo-1627916607164-7b20241db935?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1598890777032-bde835ba27c2?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80'
+      '/images/banner-puri-beach.jpg'
     ],
     galleryDetails: [
+          {
+                "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shri_Jagannath_Temple,Puri.jpg?width=1200",
+                "title": "Lord Jagannath Temple Puri",
+                "caption": "Sacred Char Dham shrine with soaring 214 ft stone deula tower and divine Nilachakra flag",
+                "tag": "Sacred Temple"
+          },
           {
                 "url": "/images/hero-konark-golden-temple.jpg",
                 "title": "Konark Sun Temple",
                 "caption": "13th century UNESCO World Heritage Sun Chariot with 24 carved stone wheels",
                 "tag": "UNESCO Monument"
+          },
+          {
+                "url": "https://commons.wikimedia.org/wiki/Special:FilePath/KONARK_SUN_Temple.jpg?width=1200",
+                "title": "Konark Stone Chariot Wheels",
+                "caption": "Intricate Kalinga stone carvings and sundial wheels at Konark Sun Temple",
+                "tag": "Heritage"
           },
           {
                 "url": "/images/hero-puri-golden-beach.jpg",
@@ -59,22 +71,10 @@ export const packages = [
                 "tag": "Beach & Coastal"
           },
           {
-                "url": "https://images.unsplash.com/photo-1627916607164-7b20241db935?auto=format&fit=crop&w=1200&q=80",
-                "title": "Lord Jagannath Temple Puri",
-                "caption": "Sacred Char Dham shrine with soaring 214 ft stone deula tower and divine flag",
-                "tag": "Sacred Temple"
-          },
-          {
-                "url": "https://images.unsplash.com/photo-1598890777032-bde835ba27c2?auto=format&fit=crop&w=1200&q=80",
-                "title": "Mukteswar & Lingaraj Temples",
-                "caption": "10th-century gem of Odisha architecture and Lingaraj mammoth temple complex",
-                "tag": "Heritage"
-          },
-          {
-                "url": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
-                "title": "Dhauli Giri Shanti Stupa",
-                "caption": "Peace Pagoda where Emperor Ashoka renounced war and embraced Buddhism",
-                "tag": "Peace Stupa"
+                "url": "/images/banner-puri-beach.jpg",
+                "title": "Chandrabhaga & Puri Coastline",
+                "caption": "Golden sunrise shoreline along the scenic Puri–Konark Marine Drive",
+                "tag": "Marine Drive"
           }
     ],
     overview: 'The quintessential Odisha experience covering the holy Jagannath Dham Puri, UNESCO World Heritage Konark Sun Temple, and the Temple City Bhubaneswar.',
@@ -84,6 +84,59 @@ export const packages = [
       { day: 2, title: 'Bhubaneswar to Puri via Dhauli & Konark', desc: 'Drive to Puri via Dhauli Shanti Stupa and Pipili applique craft village. Explore the magnificent 13th-century Konark Sun Temple and relax at Chandrabhaga Beach. Evening check-in at Puri hotel.' },
       { day: 3, title: 'Puri Jagannath Temple & Golden Beach', desc: 'Early morning VIP Darshan at the sacred Jagannath Temple. Visit Gundicha Temple, Lokanath Temple, and spend a serene evening shopping on the Puri Beach craft market. Overnight in Puri.' },
       { day: 4, title: 'Raghurajpur Heritage Village & Departure', desc: 'After breakfast, visit Raghurajpur heritage crafts village to see master Pattachitra painters and Gotipua dancers. Drop at Bhubaneswar airport/station for departure.' }
+    ]
+  },
+  {
+    slug: 'chilika-lake-satapada-dolphin-cruise',
+    cat: 'odisha',
+    theme: 'Lake & Wildlife',
+    title: 'Chilika Lake & Satapada Dolphin Cruise',
+    dest: 'Chilika, Satapada',
+    days: '2 Days / 1 Night',
+    durationDays: 2,
+    price: 6499,
+    originalPrice: 7999,
+    badge: 'Weekend Special',
+    rating: 4.8,
+    reviewsCount: 220,
+    img: '/images/hero-chilika-lake-lagoon.jpg',
+    gallery: [
+      '/images/hero-chilika-lake-lagoon.jpg',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Chilika_Lake_-_Rambha.jpg?width=1200',
+      '/images/banner-puri-beach.jpg',
+      '/images/hero-puri-golden-beach.jpg'
+    ],
+    galleryDetails: [
+          {
+                "url": "/images/hero-chilika-lake-lagoon.jpg",
+                "title": "Chilika Lake Lagoon & Traditional Boats",
+                "caption": "Asia’s largest brackish lagoon with catamaran wooden boats cruising serene waters",
+                "tag": "Lagoon"
+          },
+          {
+                "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chilika_Lake_-_Rambha.jpg?width=1200",
+                "title": "Chilika Lake Islands & Satapada Horizon",
+                "caption": "Scenic islands, migratory birds, and tranquil brackish lagoon waters of Chilika",
+                "tag": "Wildlife Safari"
+          },
+          {
+                "url": "/images/banner-puri-beach.jpg",
+                "title": "Rajhans Island & Sea Mouth",
+                "caption": "Golden sand beach spit where Chilika Lake merges with the Bay of Bengal ocean",
+                "tag": "Sea Mouth Beach"
+          },
+          {
+                "url": "/images/hero-puri-golden-beach.jpg",
+                "title": "Satapada Coastal Lagoon & Sunset",
+                "caption": "Pristine coastal shoreline near Satapada & Maa Kalijai Island shrine",
+                "tag": "Spiritual Island"
+          }
+    ],
+    overview: 'Asia’s largest brackish water lagoon, home to playful rare Irrawaddy dolphins, sea-mouth beaches, fresh crab delicacies, and the holy island shrine of Maa Kalijai.',
+    highlights: ['Exclusive motorized boat safari to Dolphin Spotting point', 'Chilika Sea Mouth where lagoon kisses the Bay of Bengal', 'Fresh sea prawn, crab and pomfret beach feasts', 'Maa Kalijai Temple boat darshan'],
+    itinerary: [
+      { day: 1, title: 'Bhubaneswar to Satapada / Rambha', desc: 'Drive to Satapada on Chilika Lake. Check in to lakeside OTDC resort. Board an afternoon private boat for Irrawaddy dolphin sightings and Rajhans Island sea-mouth.' },
+      { day: 2, title: 'Kalijai Island, Mangalajodi Birding & Departure', desc: 'Morning boat ride to holy Kalijai Island. Visit Mangalajodi wetlands (the birders paradise in winter) and return to Bhubaneswar by evening.' }
     ]
   },
   {
@@ -138,59 +191,6 @@ export const packages = [
       { day: 1, title: 'Bhubaneswar to Daringbadi (250 km)', desc: 'Scenic morning drive winding through the Eastern Ghats. Check into hill resort. Afternoon stroll through the scented Pine Forest and Coffee Plantations. Sunset at Hill View Park.' },
       { day: 2, title: 'Waterfalls, Lover’s Point & Emu Farm', desc: 'Explore Midubanda Waterfall, Lover’s Point, Dasingbadi, Nature Park, and the unique Emu Bird Farm. Cozy bonfire evening with local tribal dinner.' },
       { day: 3, title: 'Mandasaru Valley & Return Drive', desc: 'Morning visit to the spectacular Mandasaru Eco Valley gorge viewpoints. Drive back to Bhubaneswar with unforgettable memories.' }
-    ]
-  },
-  {
-    slug: 'chilika-lake-satapada-dolphin-cruise',
-    cat: 'odisha',
-    theme: 'Lake & Wildlife',
-    title: 'Chilika Lake & Satapada Dolphin Cruise',
-    dest: 'Chilika, Satapada',
-    days: '2 Days / 1 Night',
-    durationDays: 2,
-    price: 6499,
-    originalPrice: 7999,
-    badge: 'Weekend Special',
-    rating: 4.8,
-    reviewsCount: 220,
-    img: '/images/hero-chilika-lake-lagoon.jpg',
-    gallery: [
-      '/images/hero-chilika-lake-lagoon.jpg',
-      'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80'
-    ],
-    galleryDetails: [
-          {
-                "url": "/images/hero-chilika-lake-lagoon.jpg",
-                "title": "Chilika Lake Lagoon & Traditional Boats",
-                "caption": "Asia’s largest brackish lagoon with catamaran wooden boats cruising serene waters",
-                "tag": "Lagoon"
-          },
-          {
-                "url": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-                "title": "Irrawaddy Dolphins at Satapada",
-                "caption": "Playful rare Irrawaddy dolphins surfacing near the sea-mouth channel",
-                "tag": "Wildlife Safari"
-          },
-          {
-                "url": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
-                "title": "Maa Kalijai Island Shrine",
-                "caption": "Spiritual island sanctuary surrounded by blue waters and flocks of waterbirds",
-                "tag": "Spiritual Island"
-          },
-          {
-                "url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-                "title": "Rajhans Island & Sea Mouth",
-                "caption": "Golden sand beach spit where Chilika Lake merges with the Bay of Bengal ocean",
-                "tag": "Sea Mouth Beach"
-          }
-    ],
-    overview: 'Asia’s largest brackish water lagoon, home to playful rare Irrawaddy dolphins, sea-mouth beaches, fresh crab delicacies, and the holy island shrine of Maa Kalijai.',
-    highlights: ['Exclusive motorized boat safari to Dolphin Spotting point', 'Chilika Sea Mouth where lagoon kisses the Bay of Bengal', 'Fresh sea prawn, crab and pomfret beach feasts', 'Maa Kalijai Temple boat darshan'],
-    itinerary: [
-      { day: 1, title: 'Bhubaneswar to Satapada / Rambha', desc: 'Drive to Satapada on Chilika Lake. Check in to lakeside OTDC resort. Board an afternoon private boat for Irrawaddy dolphin sightings and Rajhans Island sea-mouth.' },
-      { day: 2, title: 'Kalijai Island, Mangalajodi Birding & Departure', desc: 'Morning boat ride to holy Kalijai Island. Visit Mangalajodi wetlands (the birders paradise in winter) and return to Bhubaneswar by evening.' }
     ]
   },
   {
@@ -752,25 +752,25 @@ export const packages = [
     badge: 'Art Special',
     rating: 4.9,
     reviewsCount: 172,
-    img: '/images/hero-puri-golden-beach.jpg',
+    img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Shri_Jagannath_Temple,Puri.jpg?width=1200',
     gallery: [
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Shri_Jagannath_Temple,Puri.jpg?width=1200',
       '/images/hero-puri-golden-beach.jpg',
-      'https://images.unsplash.com/photo-1627916607164-7b20241db935?auto=format&fit=crop&w=1200&q=80',
       '/images/hero-konark-golden-temple.jpg',
-      'https://images.unsplash.com/photo-1598890777032-bde835ba27c2?auto=format&fit=crop&w=1200&q=80'
+      '/images/pkg-golden-triangle.jpg'
     ],
     galleryDetails: [
+          {
+                "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shri_Jagannath_Temple,Puri.jpg?width=1200",
+                "title": "Shri Jagannath Temple Puri",
+                "caption": "Sacred 12th-century Char Dham shrine of Lord Jagannath in Puri",
+                "tag": "Sacred Temple"
+          },
           {
                 "url": "/images/hero-puri-golden-beach.jpg",
                 "title": "Puri Golden Beach Coastline",
                 "caption": "Relaxing sandy shores alongside the sacred holy town of Lord Jagannath",
                 "tag": "Coast"
-          },
-          {
-                "url": "https://images.unsplash.com/photo-1627916607164-7b20241db935?auto=format&fit=crop&w=1200&q=80",
-                "title": "Raghurajpur Heritage Artisan Village",
-                "caption": "Painted village where every home is an art studio of master Pattachitra painters",
-                "tag": "Living Art"
           },
           {
                 "url": "/images/hero-konark-golden-temple.jpg",
@@ -779,9 +779,9 @@ export const packages = [
                 "tag": "UNESCO Site"
           },
           {
-                "url": "https://images.unsplash.com/photo-1598890777032-bde835ba27c2?auto=format&fit=crop&w=1200&q=80",
-                "title": "Gotipua Classical Dance & Mahaprasad",
-                "caption": "Traditional acrobatic temple dance performances and sacred Anandabazar feast",
+                "url": "/images/pkg-golden-triangle.jpg",
+                "title": "Gotipua Classical Dance & Heritage Crafts",
+                "caption": "Traditional Odisha temple heritage, Pattachitra art & sacred Anandabazar Mahaprasad",
                 "tag": "Tradition"
           }
     ],
@@ -927,24 +927,24 @@ export const packages = [
     badge: 'Festival Special',
     rating: 5.0,
     reviewsCount: 204,
-    img: 'https://images.unsplash.com/photo-1598890777032-bde835ba27c2?auto=format&fit=crop&w=1200&q=80',
+    img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Shri_Jagannath_Temple,Puri.jpg?width=1200',
     gallery: [
-      'https://images.unsplash.com/photo-1598890777032-bde835ba27c2?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1627916607164-7b20241db935?auto=format&fit=crop&w=1200&q=80',
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Shri_Jagannath_Temple,Puri.jpg?width=1200',
       '/images/hero-puri-golden-beach.jpg',
-      'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80'
+      '/images/pkg-golden-triangle.jpg',
+      '/images/banner-puri-beach.jpg'
     ],
     galleryDetails: [
           {
-                "url": "https://images.unsplash.com/photo-1598890777032-bde835ba27c2?auto=format&fit=crop&w=1200&q=80",
-                "title": "Towering Chariots of Puri Rath Yatra",
+                "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shri_Jagannath_Temple,Puri.jpg?width=1200",
+                "title": "Shri Jagannath Temple & Grand Road",
                 "caption": "Colossal Nandighosa, Taladhwaja, and Darpadalana chariots stationed on Grand Road Badadanda",
                 "tag": "World Festival"
           },
           {
-                "url": "https://images.unsplash.com/photo-1627916607164-7b20241db935?auto=format&fit=crop&w=1200&q=80",
-                "title": "Devotees Pulling Sacred Ropes",
-                "caption": "Millions of joyous pilgrims gathered to pull the divine chariots with holy chants of Jai Jagannath",
+                "url": "/images/pkg-golden-triangle.jpg",
+                "title": "Sacred Temple Architecture of Puri",
+                "caption": "Millions of joyous pilgrims gathered in Puri with holy chants of Jai Jagannath",
                 "tag": "Divine Procession"
           },
           {
@@ -954,9 +954,9 @@ export const packages = [
                 "tag": "Holy Coast"
           },
           {
-                "url": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
-                "title": "Gundicha Mandir Garden Palace",
-                "caption": "Summer garden home of Lord Jagannath during the 9-day annual festival stay",
+                "url": "/images/banner-puri-beach.jpg",
+                "title": "Puri Coastal Heritage",
+                "caption": "Serene sunrise along Puri sea shore near Gundicha Mandir & Grand Road",
                 "tag": "Garden Temple"
           }
     ],

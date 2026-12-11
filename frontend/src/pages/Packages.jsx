@@ -74,6 +74,12 @@ function FilterablePackageList({ cat, title, sub, themes }) {
     if (sortBy === 'price-low') return a.price - b.price;
     if (sortBy === 'price-high') return b.price - a.price;
     if (sortBy === 'duration') return a.durationDays - b.durationDays;
+    const priority = slug =>
+      slug === 'puri-konark-bhubaneswar-golden-triangle' ? 0 :
+        slug === 'chilika-lake-satapada-dolphin-cruise' ? 1 : 2;
+    const pa = priority(a.slug);
+    const pb = priority(b.slug);
+    if (pa !== pb) return pa - pb;
     return b.rating - a.rating;
   });
 
