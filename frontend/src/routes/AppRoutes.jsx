@@ -6,6 +6,7 @@ import { OdishaPackages, DomesticPackages, PackageDetails, SearchResults } from 
 import { ContactUs, BookYourTrip } from '../pages/Forms.jsx';
 import { BlogList, BlogDetail } from '../pages/Blogs.jsx';
 import Admin from '../pages/Admin.jsx';
+import QuotationPreview from '../pages/admin/QuotationPreview.tsx';
 import VehicleDetails from '../pages/VehicleDetails.jsx';
 import { getPackage } from '../data/packages.js';
 import { cars } from '../data/vehicleFleet.js';
@@ -30,6 +31,8 @@ export default function AppRoutes() {
       {/* Admin Panel Routes (Dedicated Management Portal) */}
       <Route path="/admin" element={<Admin />} />
       <Route path="/admin/login" element={<Admin />} />
+      <Route path="/admin/quotation-preview/:id" element={<QuotationPreview />} />
+      <Route path="/quotation/view/:id" element={<QuotationPreview />} />
 
       {/* Public Facing Customer Routes */}
       <Route element={<PublicLayout />}>

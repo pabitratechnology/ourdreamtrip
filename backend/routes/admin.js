@@ -4,6 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { getDb, saveDb } from '../data/db.js';
 import { resetTransporter, sendTestEmail } from '../services/emailService.js';
+import uploadRouter from './upload.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const router = express.Router();
@@ -624,11 +625,12 @@ router.post('/test-email', requireAdminAuth, async (req, res) => {
 
 /**
  * Registers standard GET / POST / PUT / PATCH / DELETE routes for an array collection in db.json.
+ * Returns raw array on GET for seamless compatibility with Royal-Journey-grade AdminDashboard.
  */
 function registerCrudRoutes(collectionKey, idPrefix) {
   router.get(`/${collectionKey}`, requireAdminAuth, (req, res) => {
     const db = getDb();
-    res.json({ success: true, [collectionKey]: db[collectionKey] || [] });
+    res.json(db[collectionKey] || []);
   });
 
   router.post(`/${collectionKey}`, requireAdminAuth, (req, res) => {
@@ -642,7 +644,7 @@ function registerCrudRoutes(collectionKey, idPrefix) {
     };
     db[collectionKey].unshift(item);
     saveDb(db);
-    res.status(201).json({ success: true, item, [collectionKey]: db[collectionKey] });
+    res.status(201).json(item);
   });
 
   const handleUpdate = (req, res) => {
@@ -653,7 +655,7 @@ function registerCrudRoutes(collectionKey, idPrefix) {
     if (idx === -1) return res.status(404).json({ success: false, error: `${collectionKey} record not found` });
     list[idx] = { ...list[idx], ...req.body, id: list[idx].id, updatedAt: new Date().toISOString() };
     saveDb(db);
-    res.json({ success: true, item: list[idx], [collectionKey]: list });
+    res.json(list[idx]);
   };
 
   router.put(`/${collectionKey}/:id`, requireAdminAuth, handleUpdate);
@@ -668,6 +670,30 @@ function registerCrudRoutes(collectionKey, idPrefix) {
   });
 }
 
+// Upload alias for AdminDashboard
+router.use('/upload', requireAdminAuth, uploadRouter);
+
+// Raw array bookings alias + delete all packages
+router.get('/all-bookings', requireAdminAuth, (req, res) => {
+  const db = getDb();
+  const list = (db.bookings || []).map(b => ({
+    ...b,
+    name: b.name || b.guestName || 'Guest',
+    email: b.email || b.guestEmail || '',
+    phone: b.phone || b.guestPhone || '',
+    date: b.date || b.travelDate || b.createdAt,
+    travelers: b.travelers || b.pax || '2'
+  }));
+  res.json(list);
+});
+
+router.delete('/packages/all', requireAdminAuth, (req, res) => {
+  const db = getDb();
+  db.packages = [];
+  saveDb(db);
+  res.json({ success: true, message: 'All packages cleared' });
+});
+
 registerCrudRoutes('leads', 'lead');
 registerCrudRoutes('vehicles', 'veh');
 registerCrudRoutes('drivers', 'drv');
@@ -676,20 +702,68 @@ registerCrudRoutes('offers', 'ofr');
 registerCrudRoutes('pricing', 'prc');
 registerCrudRoutes('locations', 'loc');
 registerCrudRoutes('users', 'usr');
+registerCrudRoutes('quotationPresets', 'qp');
+registerCrudRoutes('quotationHotelPresets', 'qhp');
+
+// Aliases with hyphenated URLs expected by QuotationsManager
+router.get('/quotation-presets', requireAdminAuth, (req, res) => res.json(getDb().quotationPresets || []));
+router.post('/quotation-presets', requireAdminAuth, (req, res) => {
+  const db = getDb();
+  if (!Array.isArray(db.quotationPresets)) db.quotationPresets = [];
+  const item = { id: `qp-${Date.now()}`, ...req.body, createdAt: new Date().toISOString() };
+  db.quotationPresets.unshift(item);
+  saveDb(db);
+  res.status(201).json(item);
+});
+router.delete('/quotation-presets/:id', requireAdminAuth, (req, res) => {
+  const db = getDb();
+  db.quotationPresets = (db.quotationPresets || []).filter(x => String(x.id) !== String(req.params.id));
+  saveDb(db);
+  res.json({ success: true });
+});
+
+router.get('/quotation-hotel-presets', requireAdminAuth, (req, res) => res.json(getDb().quotationHotelPresets || []));
+router.post('/quotation-hotel-presets', requireAdminAuth, (req, res) => {
+  const db = getDb();
+  if (!Array.isArray(db.quotationHotelPresets)) db.quotationHotelPresets = [];
+  const item = { id: `qhp-${Date.now()}`, ...req.body, createdAt: new Date().toISOString() };
+  db.quotationHotelPresets.unshift(item);
+  saveDb(db);
+  res.status(201).json(item);
+});
+router.delete('/quotation-hotel-presets/:id', requireAdminAuth, (req, res) => {
+  const db = getDb();
+  db.quotationHotelPresets = (db.quotationHotelPresets || []).filter(x => String(x.id) !== String(req.params.id));
+  saveDb(db);
+  res.json({ success: true });
+});
 
 // --- Quotations Manager (with Trash & Restore + Public Share View) ---
 router.get('/quotations/view/:id', (req, res) => {
   const db = getDb();
   const q = (db.quotations || []).find(item => String(item.id) === String(req.params.id));
-  if (!q) return res.status(404).json({ success: false, error: 'Quotation not found' });
-  res.json({ success: true, quotation: q });
+  if (!q) return res.status(404).json({ error: 'Quotation not found' });
+  res.json(q);
+});
+
+router.get('/quotations/trash', requireAdminAuth, (req, res) => {
+  const db = getDb();
+  const list = (db.quotations || []).filter(q => Boolean(q.isTrashed || q.isDeleted));
+  res.json(list);
 });
 
 router.get('/quotations', requireAdminAuth, (req, res) => {
   const db = getDb();
   const showTrash = req.query.trash === 'true';
-  const list = (db.quotations || []).filter(q => Boolean(q.isTrashed) === showTrash);
-  res.json({ success: true, quotations: list });
+  const list = (db.quotations || []).filter(q => Boolean(q.isTrashed || q.isDeleted) === showTrash);
+  res.json(list);
+});
+
+router.get('/quotations/:id', requireAdminAuth, (req, res) => {
+  const db = getDb();
+  const q = (db.quotations || []).find(item => String(item.id) === String(req.params.id));
+  if (!q) return res.status(404).json({ error: 'Quotation not found' });
+  res.json(q);
 });
 
 router.post('/quotations', requireAdminAuth, (req, res) => {
@@ -701,6 +775,7 @@ router.post('/quotations', requireAdminAuth, (req, res) => {
     id: `qt-${Date.now()}`,
     quoteNo,
     isTrashed: false,
+    isDeleted: false,
     status: 'draft',
     ...req.body,
     createdAt: new Date().toISOString(),
@@ -708,23 +783,24 @@ router.post('/quotations', requireAdminAuth, (req, res) => {
   };
   db.quotations.unshift(quotation);
   saveDb(db);
-  res.status(201).json({ success: true, quotation });
+  res.status(201).json(quotation);
 });
 
 router.put('/quotations/:id', requireAdminAuth, (req, res) => {
   const db = getDb();
   const idx = (db.quotations || []).findIndex(q => String(q.id) === String(req.params.id));
-  if (idx === -1) return res.status(404).json({ success: false, error: 'Quotation not found' });
+  if (idx === -1) return res.status(404).json({ error: 'Quotation not found' });
   db.quotations[idx] = { ...db.quotations[idx], ...req.body, id: db.quotations[idx].id, updatedAt: new Date().toISOString() };
   saveDb(db);
-  res.json({ success: true, quotation: db.quotations[idx] });
+  res.json(db.quotations[idx]);
 });
 
 router.delete('/quotations/:id', requireAdminAuth, (req, res) => {
   const db = getDb();
   const idx = (db.quotations || []).findIndex(q => String(q.id) === String(req.params.id));
-  if (idx === -1) return res.status(404).json({ success: false, error: 'Quotation not found' });
+  if (idx === -1) return res.status(404).json({ error: 'Quotation not found' });
   db.quotations[idx].isTrashed = true;
+  db.quotations[idx].isDeleted = true;
   db.quotations[idx].trashedAt = new Date().toISOString();
   saveDb(db);
   res.json({ success: true, message: 'Moved to trash' });
@@ -733,10 +809,11 @@ router.delete('/quotations/:id', requireAdminAuth, (req, res) => {
 router.post('/quotations/:id/restore', requireAdminAuth, (req, res) => {
   const db = getDb();
   const idx = (db.quotations || []).findIndex(q => String(q.id) === String(req.params.id));
-  if (idx === -1) return res.status(404).json({ success: false, error: 'Quotation not found' });
+  if (idx === -1) return res.status(404).json({ error: 'Quotation not found' });
   db.quotations[idx].isTrashed = false;
+  db.quotations[idx].isDeleted = false;
   saveDb(db);
-  res.json({ success: true, quotation: db.quotations[idx] });
+  res.json(db.quotations[idx]);
 });
 
 router.delete('/quotations/:id/permanent', requireAdminAuth, (req, res) => {
@@ -744,6 +821,29 @@ router.delete('/quotations/:id/permanent', requireAdminAuth, (req, res) => {
   db.quotations = (db.quotations || []).filter(q => String(q.id) !== String(req.params.id));
   saveDb(db);
   res.json({ success: true, message: 'Permanently deleted' });
+});
+
+router.post('/quotations/:id/send', requireAdminAuth, (req, res) => {
+  const db = getDb();
+  const idx = (db.quotations || []).findIndex(q => String(q.id) === String(req.params.id));
+  if (idx === -1) return res.status(404).json({ error: 'Quotation not found' });
+  db.quotations[idx].status = 'sent';
+  db.quotations[idx].sentAt = new Date().toISOString();
+  saveDb(db);
+  res.json({ success: true, quotation: db.quotations[idx] });
+});
+
+router.post('/quotations/ai-itinerary', requireAdminAuth, (req, res) => {
+  const { destination = 'Odisha', days = 4, packageTitle = '' } = req.body || {};
+  const numDays = Math.max(1, Math.min(15, Number(days) || 4));
+  const itinerary = Array.from({ length: numDays }, (_, i) => ({
+    day: String(i + 1),
+    title: i === 0 ? `Arrival & Transfer to ${destination}` : i === numDays - 1 ? `Leisure & Departure from ${destination}` : `Explore ${destination} Highlights (Day ${i + 1})`,
+    pickupTime: '09:00 AM',
+    dropTime: '07:00 PM',
+    description: `Curated sightseeing and private AC cab transfer across ${packageTitle || destination}.`
+  }));
+  res.json({ success: true, itinerary });
 });
 
 export default router;

@@ -390,9 +390,11 @@ export function getDb() {
   }
   if (!Array.isArray(db.users)) {
     db.users = [
-      { id: 'usr-1', name: 'Our Dream Trip Super Admin', username: 'odt_manager', email: 'ourdreamtrip1@gmail.com', phone: '+91 77900 08877', role: 'superadmin', status: 'active', createdAt: '2026-01-01T00:00:00.000Z' }
+      { id: 'usr-1', name: 'Our Dream Trip Super Admin', username: 'odt_manager', email: 'ourdreamtrip1@gmail.com', phone: '+91 77900 08877', role: 'admin', status: 'active', createdAt: '2026-01-01T00:00:00.000Z' }
     ];
   }
+  if (!Array.isArray(db.quotationPresets)) db.quotationPresets = [];
+  if (!Array.isArray(db.quotationHotelPresets)) db.quotationHotelPresets = [];
   if (!db.admin) {
     db.admin = {
       id: 'admin-1',
