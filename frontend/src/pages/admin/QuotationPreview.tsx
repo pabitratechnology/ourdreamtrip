@@ -354,12 +354,13 @@ export default function QuotationPreview() {
 
   const isConfirmed = q.status === 'confirmed';
   const displayId = q.quoteNo || q.id;
+  const publicProposalUrl = `${window.location.origin}/proposal/${encodeURIComponent(displayId)}`;
   const vehicleModel = q.customVehicleModel || q.driverCabType || q.vehicleType || (rates[0]?.cabName) || 'Sanitized Private AC Cab';
   const totalPages = 4;
 
   const handleCopyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
-    toast.success('Proposal link copied to clipboard!');
+    navigator.clipboard.writeText(publicProposalUrl);
+    toast.success(`Proposal link copied: /proposal/${displayId}`);
   };
 
   const handleShareWhatsApp = () => {
@@ -372,7 +373,7 @@ export default function QuotationPreview() {
       `Duration: ${q.durationDays || itinerary.length || 1} Days | Guests: ${q.paxCount || 2} Pax\n` +
       `Total Package Value: *₹${grandTotal.toLocaleString('en-IN')}* (incl. GST)\n` +
       `Advance Deposit: ₹${advanceRequired.toLocaleString('en-IN')} | Balance on Pickup: ₹${balanceDue.toLocaleString('en-IN')}\n` +
-      `\nView Full 4-Page Proposal:\n${window.location.href}\n\n` +
+      `\nView Full 4-Page Proposal:\n${publicProposalUrl}\n\n` +
       `Helpline: +91 77900 08877 | www.ourdreamtrip.com`
     );
     window.open(waNum ? `https://wa.me/${waNum}?text=${msg}` : `https://wa.me/?text=${msg}`, '_blank');

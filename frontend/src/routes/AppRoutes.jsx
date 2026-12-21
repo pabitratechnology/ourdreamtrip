@@ -25,13 +25,24 @@ function SmartDirectPackageResolver() {
   return <NotFound />;
 }
 
+function BlogLegacyRedirect() {
+  const { slug } = useParams();
+  return <Navigate to={slug ? `/blogs/${slug}` : '/blogs'} replace />;
+}
+
 export default function AppRoutes() {
   return (
     <Routes>
       {/* Admin Panel Routes (Dedicated Management Portal) */}
       <Route path="/admin" element={<Admin />} />
       <Route path="/admin/login" element={<Admin />} />
+      <Route path="/admin/dashboard" element={<Navigate to="/admin" replace />} />
+      <Route path="/admin/quotations" element={<Navigate to="/admin#quotations" replace />} />
       <Route path="/admin/quotation-preview/:id" element={<QuotationPreview />} />
+
+      {/* Clean Public Proposal / Voucher Routes */}
+      <Route path="/proposal/:id" element={<QuotationPreview />} />
+      <Route path="/quote/:id" element={<QuotationPreview />} />
       <Route path="/quotation/view/:id" element={<QuotationPreview />} />
 
       {/* Public Facing Customer Routes */}
@@ -55,6 +66,19 @@ export default function AppRoutes() {
         <Route path="/cancellation-policy" element={<Policy k="cancel" />} />
         <Route path="/sitemap" element={<HtmlSitemap />} />
         <Route path="/sitemap.html" element={<HtmlSitemap />} />
+
+        {/* Clean SEO Short-URL Aliases & Legacy Redirects */}
+        <Route path="/packages" element={<Navigate to="/odisha-tour-packages" replace />} />
+        <Route path="/packages/:slug" element={<SmartDirectPackageResolver />} />
+        <Route path="/tours" element={<Navigate to="/odisha-tour-packages" replace />} />
+        <Route path="/cars" element={<Navigate to="/car-rental" replace />} />
+        <Route path="/cabs" element={<Navigate to="/car-rental" replace />} />
+        <Route path="/blog" element={<Navigate to="/blogs" replace />} />
+        <Route path="/blog/:slug" element={<BlogLegacyRedirect />} />
+        <Route path="/about" element={<Navigate to="/about-us" replace />} />
+        <Route path="/contact" element={<Navigate to="/contact-us" replace />} />
+        <Route path="/book" element={<Navigate to="/book-your-trip" replace />} />
+        <Route path="/search" element={<Navigate to="/search-results" replace />} />
 
         {/* Direct package / car slug catch-and-redirect */}
         <Route path="/:slug" element={<SmartDirectPackageResolver />} />

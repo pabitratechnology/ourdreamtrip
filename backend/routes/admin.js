@@ -741,7 +741,12 @@ router.delete('/quotation-hotel-presets/:id', requireAdminAuth, (req, res) => {
 // --- Quotations Manager (with Trash & Restore + Public Share View) ---
 router.get('/quotations/view/:id', (req, res) => {
   const db = getDb();
-  const q = (db.quotations || []).find(item => String(item.id) === String(req.params.id));
+  const lookup = decodeURIComponent(String(req.params.id || '')).trim().toLowerCase();
+  const q = (db.quotations || []).find(
+    item =>
+      String(item.id || '').toLowerCase() === lookup ||
+      String(item.quoteNo || '').toLowerCase() === lookup
+  );
   if (!q) return res.status(404).json({ error: 'Quotation not found' });
   res.json(q);
 });
