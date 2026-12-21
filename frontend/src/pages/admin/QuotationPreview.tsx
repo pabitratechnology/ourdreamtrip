@@ -517,101 +517,91 @@ export default function QuotationPreview() {
           style={{ backgroundColor: theme.sheetBg, borderColor: theme.border }}
         >
           {/* Top Signature Accent Bar */}
-          <div className="absolute top-0 left-0 right-0 h-2" style={{ background: 'linear-gradient(90deg, #06245f 0%, #0d9488 50%, #f59e0b 100%)' }} />
+          <div className="absolute top-0 left-0 right-0 h-1.5" style={{ background: 'linear-gradient(90deg, #06245f 0%, #0d9488 50%, #f59e0b 100%)' }} />
 
-          {/* Brand-New Split Editorial Masthead Header */}
-          <div className="mb-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-            {/* Left: Clean Ivory Brand Identity */}
+          {/* Luxury Editorial Crest & Boarding-Pass Header */}
+          <div className="mb-5 rounded-2xl border overflow-hidden shadow-sm" style={{ borderColor: theme.border }}>
+            {/* Micro Authority Top Bar */}
             <div
-              className="lg:col-span-7 rounded-2xl p-5 sm:p-6 border flex flex-col justify-between gap-4 relative overflow-hidden"
-              style={{ borderColor: theme.border, backgroundColor: theme.isDark ? '#1e293b' : '#ffffff' }}
+              className="px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-[9px] font-black uppercase tracking-widest border-b"
+              style={{ backgroundColor: theme.accentSoft, borderColor: theme.border, color: theme.muted }}
+            >
+              <span>Regd: DOT/ODISHA/TOUR/2016-8941</span>
+              <span style={{ color: theme.accent }}>✦ {isConfirmed ? 'Confirmed Booking Voucher' : 'Official Tour Proposal'} ✦</span>
+              <span>24×7 Concierge: +91 77900 08877</span>
+            </div>
+
+            {/* Editorial Brand Crest + Reference Stamp */}
+            <div
+              className="px-5 sm:px-7 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              style={{ backgroundColor: theme.isDark ? '#1e293b' : '#ffffff' }}
             >
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full p-1 bg-gradient-to-tr from-amber-500 via-yellow-400 to-blue-900 shadow-lg shrink-0">
+                <div className="w-16 h-16 sm:w-[74px] sm:h-[74px] rounded-2xl p-1 bg-gradient-to-br from-amber-400 via-yellow-500 to-blue-900 shadow-md shrink-0">
                   <img
                     src="/images/logo.png"
                     alt="Our Dream Trip"
-                    className="w-full h-full rounded-full bg-white object-contain p-1"
+                    className="w-full h-full rounded-xl bg-white object-contain p-1"
                     crossOrigin="anonymous"
                   />
                 </div>
                 <div>
-                  <span
-                    className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[9px] font-black uppercase tracking-widest mb-1.5"
-                    style={{ backgroundColor: theme.accentSoft, color: theme.accent, border: `1px solid ${theme.border}` }}
-                  >
-                    <Sparkles size={10} /> {isConfirmed ? 'CONFIRMED BOOKING VOUCHER' : 'OFFICIAL TOUR PROPOSAL'}
-                  </span>
                   <h1 className="text-2xl sm:text-3xl font-black tracking-tight leading-none" style={{ color: theme.primary }}>
                     OUR DREAM TRIP
                   </h1>
-                  <p className="text-[11px] font-extrabold uppercase tracking-wider mt-1" style={{ color: theme.muted }}>
+                  <div className="h-0.5 w-16 my-1.5 rounded-full" style={{ backgroundColor: theme.accent }} />
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider" style={{ color: theme.muted }}>
                     Holidays &amp; Tours · Premier DMC for Odisha &amp; India
+                  </p>
+                  <p className="text-[10px] font-semibold mt-0.5" style={{ color: theme.muted }}>
+                    🌐 www.ourdreamtrip.com &nbsp;•&nbsp; ✉️ ourdreamtrip1@gmail.com
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-2 pt-3 border-t text-[10px] font-bold" style={{ borderColor: theme.border, color: theme.muted }}>
-                <span className="px-2.5 py-1 rounded-lg border bg-slate-50/80 text-slate-700">🏛️ Govt. Regd. DMC</span>
-                <span className="px-2.5 py-1 rounded-lg border bg-slate-50/80 text-slate-700">📞 +91 77900 08877</span>
-                <span className="px-2.5 py-1 rounded-lg border bg-slate-50/80 text-slate-700">🌐 www.ourdreamtrip.com</span>
+              <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 pt-3 sm:pt-0 border-t sm:border-t-0" style={{ borderColor: theme.border }}>
+                <div className="sm:text-right">
+                  <span className="text-[9px] font-black uppercase tracking-widest block" style={{ color: theme.muted }}>Quotation Reference</span>
+                  <strong className="text-sm sm:text-base font-mono font-black" style={{ color: theme.primary }}>{displayId}</strong>
+                  <span className="block text-[10px] font-bold" style={{ color: theme.muted }}>
+                    Issued: {new Date(q.createdAt || Date.now()).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
+                  </span>
+                </div>
+                <span className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border ${
+                  isConfirmed ? 'border-emerald-600 text-emerald-700 bg-emerald-50' : 'border-amber-500 text-amber-700 bg-amber-50'
+                }`}>
+                  {isConfirmed ? '✓ Confirmed Voucher' : '● Official Inquiry'}
+                </span>
               </div>
             </div>
 
-            {/* Right: Deep Sapphire Reference & Total Investment Card */}
+            {/* Boarding-Pass Dossier Strip */}
             <div
-              className="lg:col-span-5 rounded-2xl p-5 sm:p-6 text-white flex flex-col justify-between shadow-xl border-l-4"
-              style={{ background: theme.bannerBg, borderLeftColor: theme.accent }}
+              className="px-5 sm:px-7 py-4 text-white grid grid-cols-2 lg:grid-cols-4 gap-4 items-center"
+              style={{ background: theme.bannerBg }}
             >
-              <div className="space-y-1.5 text-[11px]">
-                <div className="flex justify-between items-center border-b border-white/15 pb-1.5">
-                  <span className="text-amber-300 font-bold uppercase text-[9px] tracking-wider">Quotation Ref</span>
-                  <strong className="font-mono text-white">{displayId}</strong>
-                </div>
-                <div className="flex justify-between items-center border-b border-white/15 pb-1.5">
-                  <span className="text-amber-300 font-bold uppercase text-[9px] tracking-wider">Document Date</span>
-                  <strong className="text-white">{new Date(q.createdAt || Date.now()).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}</strong>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-amber-300 font-bold uppercase text-[9px] tracking-wider">Prepared For</span>
-                  <strong className="text-white truncate max-w-[160px]">{q.guestName || 'Valued Guest'}</strong>
-                </div>
+              <div className="border-r border-white/15 pr-3">
+                <span className="text-[9px] font-bold uppercase tracking-widest text-teal-200 block">Prepared For</span>
+                <strong className="text-xs sm:text-sm font-black text-white block truncate mt-0.5">{q.guestName || 'Valued Guest'}</strong>
+                <span className="text-[10px] text-white/75 block">{q.paxCount || 2} Pax · {q.durationDays || itinerary.length || 1} Days</span>
               </div>
-
-              <div className="mt-4 pt-3 border-t border-white/20 flex items-end justify-between">
-                <div>
-                  <span className="text-[9px] font-black uppercase tracking-widest text-teal-200 block">Total Investment</span>
-                  <span className="text-[10px] text-white/75">{gstRate > 0 ? `Incl. ${gstRate}% GST` : 'Net Payable'}</span>
-                </div>
-                <strong className="text-2xl sm:text-3xl font-black text-amber-300 leading-none">
+              <div className="lg:border-r lg:border-white/15 pr-3">
+                <span className="text-[9px] font-bold uppercase tracking-widest text-teal-200 block">Arrival Schedule</span>
+                <strong className="text-xs sm:text-sm font-black text-white block truncate mt-0.5">{q.pickupDate || 'Flexible'}</strong>
+                <span className="text-[10px] text-white/75 block truncate">{q.pickupAddress || 'As per itinerary'}</span>
+              </div>
+              <div className="border-r border-white/15 pr-3">
+                <span className="text-[9px] font-bold uppercase tracking-widest text-teal-200 block">Departure Schedule</span>
+                <strong className="text-xs sm:text-sm font-black text-white block truncate mt-0.5">{q.returnDate || 'As per schedule'}</strong>
+                <span className="text-[10px] text-white/75 block truncate">{q.returnAddress || 'Drop transfer'}</span>
+              </div>
+              <div className="lg:text-right">
+                <span className="text-[9px] font-bold uppercase tracking-widest text-amber-300 block">
+                  Total Investment ({gstRate > 0 ? `Incl. ${gstRate}% GST` : 'Net'})
+                </span>
+                <strong className="text-xl sm:text-2xl font-black text-amber-300 leading-none block mt-0.5">
                   ₹{grandTotal.toLocaleString('en-IN')}
                 </strong>
-              </div>
-            </div>
-          </div>
-
-          {/* 4-Tile Journey Quick Strip */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
-            <div className="rounded-xl p-3.5 border" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
-              <span className="text-[9px] font-black uppercase tracking-widest block" style={{ color: theme.muted }}>Enquiry ID</span>
-              <strong className="text-xs sm:text-sm font-mono font-black block mt-0.5" style={{ color: theme.accent }}>{displayId}</strong>
-            </div>
-            <div className="rounded-xl p-3.5 border" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
-              <span className="text-[9px] font-black uppercase tracking-widest block" style={{ color: theme.muted }}>Arrival Date</span>
-              <strong className="text-xs sm:text-sm font-black block mt-0.5" style={{ color: theme.primary }}>{q.pickupDate || 'Flexible'}</strong>
-              <span className="text-[10px] block truncate" style={{ color: theme.muted }}>{q.pickupAddress || 'As per itinerary'}</span>
-            </div>
-            <div className="rounded-xl p-3.5 border" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
-              <span className="text-[9px] font-black uppercase tracking-widest block" style={{ color: theme.muted }}>Departure Date</span>
-              <strong className="text-xs sm:text-sm font-black block mt-0.5" style={{ color: theme.primary }}>{q.returnDate || 'As per schedule'}</strong>
-              <span className="text-[10px] block truncate" style={{ color: theme.muted }}>{q.returnAddress || 'Drop transfer'}</span>
-            </div>
-            <div className="rounded-xl p-3.5 border flex items-center justify-center" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
-              <div className={`px-3.5 py-1.5 rounded-xl border-2 text-center font-black uppercase tracking-wider text-[10px] w-full ${
-                isConfirmed ? 'border-emerald-600 text-emerald-700 bg-emerald-50' : 'border-sky-600 text-sky-700 bg-sky-50'
-              }`}>
-                <span className="block text-[8px] opacity-75">Document Status</span>
-                {isConfirmed ? 'CONFIRMED' : 'OFFICIAL INQUIRY'}
               </div>
             </div>
           </div>
