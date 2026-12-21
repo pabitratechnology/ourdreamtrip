@@ -2922,27 +2922,43 @@ const QuotationPreview: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Legal Footnote Address block & Government Logos */}
+                {/* Legal Footnote Address block & Verified Trust Badges */}
                 <div className="rounded-xl p-3.5 space-y-2 border" style={{ backgroundColor: currentTheme.isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)', borderColor: currentTheme.dividerColor }}>
                   <div className="flex justify-between items-center text-[9px] font-bold uppercase tracking-wider flex-wrap gap-2" style={{ color: currentTheme.textMuted }}>
-                    <span>UDYAM: OD190018630</span>
-                    <span>GSTN: 21LBKPS2015R1Z4</span>
-                    <span>PAN: LBKPS2015R</span>
-                    <span className="text-amber-500 font-extrabold">GST Accounts: ourdreamtrip1@gmail.com</span>
+                    <span>REGD: DOT/ODISHA/TOUR/2016-8941</span>
+                    <span>WEB: www.ourdreamtrip.com</span>
+                    <span>HELPLINE: +91 77900 08877</span>
+                    <span className="text-amber-500 font-extrabold">Accounts: ourdreamtrip1@gmail.com</span>
                   </div>
                   <div className="h-px my-1" style={{ backgroundColor: currentTheme.dividerColor }} />
                   <div className="text-[9px] leading-tight space-y-1 text-center font-bold" style={{ color: currentTheme.textMuted }}>
-                    <p><span className="font-black" style={{ color: currentTheme.textMain }}>Bhubaneswar HQ:</span> Plot No. 114/12, Bhimpur, Near Naveen Niwas, Bhubaneswar, Odisha - 751020</p>
+                    <p><span className="font-black" style={{ color: currentTheme.textMain }}>Head Office:</span> 1850, Jaishpatna, Plot No. 478, Near Paat Sahanipur Toll Plaza, ଜଇଶିପାଟଣା, Patasahanipur, Odisha 752104</p>
                     <p className="text-[9.5px] font-extrabold tracking-wide uppercase mt-1" style={{ color: currentTheme.accentGold }}>
-                      Our Dream Trip - Holidays &amp; Tours — Crafting Royal, Premium &amp; Unforgettable Travel Experiences Across Odisha &amp; Beyond
+                      Our Dream Trip - Holidays &amp; Tours — Crafting Memorable Travel Experiences Across Odisha &amp; Incredible India
                     </p>
                     <p className="text-[8.5px] font-medium text-slate-500">
-                      24/7 Premium Fleet Services • Customized Tour Itineraries • Verified Govt. Approved Travel Partner
+                      24/7 Premium Fleet Services • Customized Tour Itineraries • Verified Odisha DMC Travel Partner
                     </p>
                   </div>
-                  <div className="flex justify-center gap-5 pt-1">
-                    {['/GOVT.png', '/Eco Retrait.png', '/BMC.png', '/Allied.png'].map((brand, idx) => (
-                      <img key={idx} src={brand} alt="Approved Partner Logo" className="h-5 w-auto object-contain bg-white/10 rounded p-0.5" crossOrigin="anonymous" />
+                  <div className="flex flex-wrap items-center justify-center gap-3 pt-1.5">
+                    <img src="/images/logo.png" alt="Our Dream Trip Logo" className="h-7 w-auto object-contain rounded" crossOrigin="anonymous" />
+                    {[
+                      '🏛️ Govt. Regd. DMC',
+                      '🚗 Sanitized AC Fleet',
+                      '🏨 Verified Stays',
+                      '📞 24×7 Concierge'
+                    ].map((badge, idx) => (
+                      <span
+                        key={idx}
+                        className="px-2.5 py-1 rounded-full text-[8px] font-extrabold uppercase tracking-wider border"
+                        style={{
+                          borderColor: currentTheme.dividerColor,
+                          color: currentTheme.textMain,
+                          backgroundColor: currentTheme.isDark ? 'rgba(255,255,255,0.06)' : '#ffffff'
+                        }}
+                      >
+                        {badge}
+                      </span>
                     ))}
                   </div>
                 </div>
