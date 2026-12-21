@@ -458,7 +458,7 @@ export default function QuotationPreview() {
 
   const PageBottomBar = ({ pageNum }: { pageNum: number }) => (
     <div
-      className="mt-6 pt-3 border-t flex items-center justify-between text-[10px] font-bold uppercase tracking-wider"
+      className="mt-auto pt-4 border-t flex items-center justify-between text-[10px] font-bold uppercase tracking-wider"
       style={{ borderColor: theme.border, color: theme.muted }}
     >
       <span>OUR DREAM TRIP - HOLIDAYS &amp; TOURS {pageNum === 4 ? `| REFERENCE: ${displayId}` : ''}</span>
@@ -513,11 +513,13 @@ export default function QuotationPreview() {
 
         {/* ==================== PAGE 1 OF 4 ==================== */}
         <section
-          className="a4-sheet-page relative rounded-3xl shadow-2xl overflow-hidden p-7 sm:p-9 border print:shadow-none print:rounded-none print:break-after-page"
+          className="a4-sheet-page relative rounded-3xl shadow-2xl overflow-hidden p-7 sm:p-9 border min-h-[1295px] flex flex-col justify-between print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page"
           style={{ backgroundColor: theme.sheetBg, borderColor: theme.border }}
         >
           {/* Top Signature Accent Bar */}
           <div className="absolute top-0 left-0 right-0 h-1.5" style={{ background: 'linear-gradient(90deg, #06245f 0%, #0d9488 50%, #f59e0b 100%)' }} />
+
+          <div className="flex-1 flex flex-col justify-between gap-5 pb-5">
 
           {/* Luxury Editorial Crest & Boarding-Pass Header */}
           <div className="mb-5 rounded-2xl border overflow-hidden shadow-sm" style={{ borderColor: theme.border }}>
@@ -687,12 +689,29 @@ export default function QuotationPreview() {
             </div>
           </div>
 
+            {/* Our Dream Trip 4-Pillar Assurance Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {[
+                { icon: '🏛️', title: 'Govt. Regd. DMC', sub: 'Verified Odisha Operator' },
+                { icon: '🚘', title: 'Sanitized AC Fleet', sub: 'Uniformed Chauffeurs' },
+                { icon: '🏨', title: 'Handpicked Stays', sub: '3★ & 4★ Verified Hotels' },
+                { icon: '📞', title: '24×7 Live Support', sub: 'Dedicated Trip Manager' },
+              ].map((item, idx) => (
+                <div key={idx} className="rounded-xl p-3 border text-center" style={{ borderColor: theme.border, backgroundColor: theme.warmSoft }}>
+                  <span className="text-lg block mb-0.5">{item.icon}</span>
+                  <strong className="text-[11px] font-black block" style={{ color: theme.primary }}>{item.title}</strong>
+                  <span className="text-[9.5px] font-semibold block" style={{ color: theme.muted }}>{item.sub}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <PageBottomBar pageNum={1} />
         </section>
 
         {/* ==================== PAGE 2 OF 4 ==================== */}
         <section
-          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-7 sm:p-9 border-t-4 border print:shadow-none print:rounded-none print:break-after-page"
+          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-7 sm:p-9 border-t-4 border min-h-[1295px] flex flex-col print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page"
           style={{ backgroundColor: theme.sheetBg, borderColor: theme.border, borderTopColor: theme.accent }}
         >
           <SubPageTop step="02 / TRAVEL ITINERARY ROADMAP" badge="DETAILED ITINERARY" />
@@ -701,7 +720,7 @@ export default function QuotationPreview() {
             TOUR ITINERARY — {q.packageTitle || q.destination || 'CUSTOMIZED ODISHA CIRCUIT'}
           </h3>
 
-          <div className="space-y-4 relative before:absolute before:left-5 before:top-4 before:bottom-4 before:w-0.5 before:bg-gradient-to-b before:from-blue-900 before:to-amber-500">
+          <div className="flex-1 space-y-4 pb-5 relative before:absolute before:left-5 before:top-4 before:bottom-8 before:w-0.5 before:bg-gradient-to-b before:from-blue-900 before:to-amber-500">
             {itinerary.length > 0 ? itinerary.map((day, idx) => (
               <div key={idx} className="relative pl-14">
                 <div
@@ -763,10 +782,11 @@ export default function QuotationPreview() {
 
         {/* ==================== PAGE 3 OF 4 ==================== */}
         <section
-          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-7 sm:p-9 border-t-4 border print:shadow-none print:rounded-none print:break-after-page"
+          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-7 sm:p-9 border-t-4 border min-h-[1295px] flex flex-col justify-between print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page"
           style={{ backgroundColor: theme.sheetBg, borderColor: theme.border, borderTopColor: theme.accent }}
         >
-          <SubPageTop step="03 / HOTEL & PACKAGE RATES" badge="RATES & ACCOMMODATIONS" />
+          <div className="flex-1 flex flex-col justify-between gap-4 pb-5">
+            <SubPageTop step="03 / HOTEL & PACKAGE RATES" badge="RATES & ACCOMMODATIONS" />
 
           {/* Proposed Accommodation Hotel Details */}
           <div className="mb-5">
@@ -908,16 +928,18 @@ export default function QuotationPreview() {
             <AlertTriangle size={13} className="inline mr-1.5 text-amber-600" />
             <strong>OFFICIAL PAYMENT POLICY — OUR DREAM TRIP:</strong> All payments must be made only in favour of <strong>OUR DREAM TRIP</strong> through authorised company payment modes. Direct cash payments to drivers or vehicle staff are strictly non-permitted.
           </div>
+          </div>
 
           <PageBottomBar pageNum={3} />
         </section>
 
         {/* ==================== PAGE 4 OF 4 ==================== */}
         <section
-          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-7 sm:p-9 border-t-4 border print:shadow-none print:rounded-none"
+          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-7 sm:p-9 border-t-4 border min-h-[1295px] flex flex-col justify-between print:min-h-[297mm] print:shadow-none print:rounded-none"
           style={{ backgroundColor: theme.sheetBg, borderColor: theme.border, borderTopColor: theme.accent }}
         >
-          <SubPageTop step="04 / SETTLEMENTS & ACCREDITATIONS" badge="TERMS & SIGN-OFF" />
+          <div className="flex-1 flex flex-col justify-between gap-4 pb-5">
+            <SubPageTop step="04 / SETTLEMENTS & ACCREDITATIONS" badge="TERMS & SIGN-OFF" />
 
           {/* Official UPI Scan & Pay + Direct Desk */}
           <div className="rounded-2xl p-5 border mb-5 grid grid-cols-1 md:grid-cols-2 gap-5 items-center" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
@@ -1048,6 +1070,7 @@ export default function QuotationPreview() {
                 </span>
               ))}
             </div>
+          </div>
           </div>
 
           <PageBottomBar pageNum={4} />
