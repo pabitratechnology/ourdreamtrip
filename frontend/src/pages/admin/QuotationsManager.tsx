@@ -313,9 +313,9 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
 }) => {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const isBandana = user?.email === 'bandana@gmail.com';
-  const isBalaram = user?.email === 'balaram@gmail.com';
-  const isBijaylaxmi = user?.email === 'bijaylaxmiroyaljourneytravels@gmail.com';
+  const isBandana = user?.email === 'ourdreamtrip1@gmail.com';
+  const isBalaram = user?.email === 'ourdreamtrip1@gmail.com';
+  const isBijaylaxmi = user?.email === 'ourdreamtrip1@gmail.com';
   const isSubAdmin = user?.role === 'subadmin';
 
   const [search, setSearch] = useState('');
@@ -595,7 +595,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
   // Managed Fleet Database State
   const [savedVehiclePresets, setSavedVehiclePresets] = useState<any[]>(() => {
     try {
-      const saved = localStorage.getItem('trj_admin_saved_vehicle_presets');
+      const saved = localStorage.getItem('odt_admin_saved_vehicle_presets');
       if (saved) return JSON.parse(saved);
       return [
         { name: 'AC Sedan Car (Dzire / Etios)', capacity: 4, ratePerDay: 2500, description: 'Comfortable 4-seater sedan for couples & small families' },
@@ -724,7 +724,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
   // Dedicated Managed Quotation Package Presets State (Fetched from server database with localStorage fallback)
   const [savedQuotationPackagePresets, setSavedQuotationPackagePresets] = useState<any[]>(() => {
     try {
-      const saved = localStorage.getItem('trj_admin_saved_package_presets');
+      const saved = localStorage.getItem('odt_admin_saved_package_presets');
       return saved ? JSON.parse(saved) : [];
     } catch (e) {
       return [];
@@ -742,7 +742,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
         if (Array.isArray(presets) && presets.length > 0) {
           setSavedQuotationPackagePresets(presets);
           try {
-            localStorage.setItem('trj_admin_saved_package_presets', JSON.stringify(presets));
+            localStorage.setItem('odt_admin_saved_package_presets', JSON.stringify(presets));
           } catch (e) {}
         }
       }
@@ -784,7 +784,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
           const cleaned = deduplicateHotels(fetchedHotels);
           setSavedHotelPresets(cleaned);
           try {
-            localStorage.setItem('trj_admin_saved_hotel_presets', JSON.stringify(cleaned));
+            localStorage.setItem('odt_admin_saved_hotel_presets', JSON.stringify(cleaned));
           } catch (e) {}
         }
       }
@@ -859,7 +859,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
         const savedServerObj = await res.json();
         setSavedQuotationPackagePresets(prev => {
           const next = [savedServerObj, ...prev.filter(p => p.id !== savedServerObj.id && p.title?.toLowerCase() !== title.toLowerCase())];
-          try { localStorage.setItem('trj_admin_saved_package_presets', JSON.stringify(next)); } catch (e) {}
+          try { localStorage.setItem('odt_admin_saved_package_presets', JSON.stringify(next)); } catch (e) {}
           return next;
         });
         setSelectedPkg(savedServerObj);
@@ -873,7 +873,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
     setSavedQuotationPackagePresets(prev => {
       const filtered = prev.filter(p => p.id !== presetObj.id && p.title?.toLowerCase() !== title.toLowerCase());
       const next = [presetObj, ...filtered];
-      try { localStorage.setItem('trj_admin_saved_package_presets', JSON.stringify(next)); } catch (e) {}
+      try { localStorage.setItem('odt_admin_saved_package_presets', JSON.stringify(next)); } catch (e) {}
       return next;
     });
 
@@ -896,7 +896,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
 
     setSavedQuotationPackagePresets(prev => {
       const next = prev.filter(p => p.id !== targetPkg.id && p.title.toLowerCase() !== targetPkg.title.toLowerCase());
-      try { localStorage.setItem('trj_admin_saved_package_presets', JSON.stringify(next)); } catch (e) {}
+      try { localStorage.setItem('odt_admin_saved_package_presets', JSON.stringify(next)); } catch (e) {}
       return next;
     });
     toast.success('Package preset removed from Quotation Presets');
@@ -908,7 +908,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
   const handleClearAllQuotationPackagePresets = () => {
     if (window.confirm('Clear all saved quotation package presets from your Managed Database?')) {
       setSavedQuotationPackagePresets([]);
-      localStorage.removeItem('trj_admin_saved_package_presets');
+      localStorage.removeItem('odt_admin_saved_package_presets');
       setSelectedPkg(null);
       toast.success('Managed Package Presets Database cleared!');
     }
@@ -979,9 +979,9 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
   // Custom Saved Hotels List (starts clean, auto-populates as user types/saves hotels)
   const [savedHotelPresets, setSavedHotelPresets] = useState<any[]>(() => {
     try {
-      const saved = localStorage.getItem('trj_admin_saved_hotel_presets');
+      const saved = localStorage.getItem('odt_admin_saved_hotel_presets');
       if (saved) return JSON.parse(saved);
-      const oldNames = localStorage.getItem('trj_admin_saved_custom_hotels');
+      const oldNames = localStorage.getItem('odt_admin_saved_custom_hotels');
       if (oldNames) {
         const names: string[] = JSON.parse(oldNames);
         return names.map(n => ({ hotelName: n, pricePerNight: 3000, category: '3 Star Standard', details: '', mealPlan: 'EP' }));
@@ -1139,7 +1139,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
         const savedServerObj = await res.json();
         setSavedHotelPresets(prev => {
           const next = deduplicateHotels([savedServerObj, ...prev.filter(p => p.hotelName?.toLowerCase() !== name.toLowerCase())]);
-          try { localStorage.setItem('trj_admin_saved_hotel_presets', JSON.stringify(next)); } catch (e) {}
+          try { localStorage.setItem('odt_admin_saved_hotel_presets', JSON.stringify(next)); } catch (e) {}
           return next;
         });
         notifySync();
@@ -1152,7 +1152,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
 
     setSavedHotelPresets(prev => {
       const next = deduplicateHotels([newPreset, ...prev.filter(p => p.hotelName?.toLowerCase() !== name.toLowerCase())]);
-      try { localStorage.setItem('trj_admin_saved_hotel_presets', JSON.stringify(next)); } catch (e) {}
+      try { localStorage.setItem('odt_admin_saved_hotel_presets', JSON.stringify(next)); } catch (e) {}
       return next;
     });
     notifySync();
@@ -1211,8 +1211,8 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
         pricePerNight: computedPrice
       };
       try {
-        localStorage.setItem('trj_admin_saved_hotel_presets', JSON.stringify(updated));
-        localStorage.setItem('trj_admin_saved_custom_hotels', JSON.stringify(updated.map(u => u.hotelName)));
+        localStorage.setItem('odt_admin_saved_hotel_presets', JSON.stringify(updated));
+        localStorage.setItem('odt_admin_saved_custom_hotels', JSON.stringify(updated.map(u => u.hotelName)));
       } catch (e) {}
       return updated;
     });
@@ -1240,8 +1240,8 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
       setSavedHotelPresets(prev => {
         const updated = prev.filter((_, i) => i !== index);
         try {
-          localStorage.setItem('trj_admin_saved_hotel_presets', JSON.stringify(updated));
-          localStorage.setItem('trj_admin_saved_custom_hotels', JSON.stringify(updated.map(u => u.hotelName)));
+          localStorage.setItem('odt_admin_saved_hotel_presets', JSON.stringify(updated));
+          localStorage.setItem('odt_admin_saved_custom_hotels', JSON.stringify(updated.map(u => u.hotelName)));
         } catch (e) {}
         return updated;
       });
@@ -1348,8 +1348,8 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
   const handleClearCustomHotelsList = () => {
     if (window.confirm('Clear all saved hotel presets from your Managed Database?')) {
       setSavedHotelPresets([]);
-      localStorage.removeItem('trj_admin_saved_hotel_presets');
-      localStorage.removeItem('trj_admin_saved_custom_hotels');
+      localStorage.removeItem('odt_admin_saved_hotel_presets');
+      localStorage.removeItem('odt_admin_saved_custom_hotels');
       toast.success('Managed Hotels database cleared!');
     }
   };
@@ -1454,7 +1454,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
         description: vObj.description || ''
       };
       const updated = [newPreset, ...filtered];
-      localStorage.setItem('trj_admin_saved_vehicle_presets', JSON.stringify(updated));
+      localStorage.setItem('odt_admin_saved_vehicle_presets', JSON.stringify(updated));
       toast.success(`"${name}" saved to Managed Fleet Database!`);
       return updated;
     });
@@ -1473,7 +1473,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
         capacity: Number(updatedPreset.capacity) || 4,
         ratePerDay: Number(updatedPreset.ratePerDay) || 0
       };
-      localStorage.setItem('trj_admin_saved_vehicle_presets', JSON.stringify(updated));
+      localStorage.setItem('odt_admin_saved_vehicle_presets', JSON.stringify(updated));
       toast.success(`Updated "${updatedPreset.name}" in Managed Fleet Database!`);
       return updated;
     });
@@ -1486,7 +1486,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
     if (window.confirm(`Delete "${target?.name || 'this vehicle'}" from your Managed Fleet Database?`)) {
       setSavedVehiclePresets(prev => {
         const updated = prev.filter((_, i) => i !== index);
-        localStorage.setItem('trj_admin_saved_vehicle_presets', JSON.stringify(updated));
+        localStorage.setItem('odt_admin_saved_vehicle_presets', JSON.stringify(updated));
         toast.success('Vehicle removed from Managed Fleet Database');
         return updated;
       });
@@ -1538,7 +1538,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
   const handleClearVehiclePresetsList = () => {
     if (window.confirm('Clear all saved vehicle presets from your Managed Fleet Database?')) {
       setSavedVehiclePresets([]);
-      localStorage.removeItem('trj_admin_saved_vehicle_presets');
+      localStorage.removeItem('odt_admin_saved_vehicle_presets');
       toast.success('Managed Fleet Database cleared!');
     }
   };
@@ -4014,7 +4014,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
     const guestLabel = targetQ?.guestName || 'Customer';
     const displayId = id.replace(/^EN-/i, '');
     try {
-      toast.loading(`Dispatching quotation #${displayId} exclusively to GST Accounts (acctheroyaljourney@gmail.com)…`, { id: `gst-${id}` });
+      toast.loading(`Dispatching quotation #${displayId} exclusively to GST Accounts (ourdreamtrip1@gmail.com)…`, { id: `gst-${id}` });
       const token = localStorage.getItem('auth_token') || localStorage.getItem('token');
       const res = await fetch(`/api/admin/quotations/${id}/send`, {
         method: 'POST',
@@ -4023,7 +4023,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
           ...(token ? { Authorization: `Bearer ${token}` } : {})
         },
         body: JSON.stringify({
-          customEmail: 'acctheroyaljourney@gmail.com',
+          customEmail: 'ourdreamtrip1@gmail.com',
           customName: `${guestLabel} [GST Accounts Filing]`,
           isGstSend: true,
           updateRecord: false
@@ -4032,7 +4032,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
       const data = await res.json();
       toast.dismiss(`gst-${id}`);
       if (res.ok && data.success) {
-        toast.success(`✅ Success GST: Quotation #${displayId} sent exclusively to acctheroyaljourney@gmail.com!`, { duration: 5000 });
+        toast.success(`✅ Success GST: Quotation #${displayId} sent exclusively to ourdreamtrip1@gmail.com!`, { duration: 5000 });
         setQuotations(prev => prev.map(item => item.id === id ? { ...item, gstSent: true, gstSentAt: new Date().toISOString() } : item));
       } else {
         toast.error(data.error || 'Failed to dispatch to GST accounts');
@@ -4126,7 +4126,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
       driverId: q.driverId || '',
       quotationType: q.quotationType || 'E-Tour',
       clientCategory: (q as any).clientCategory || 'Normal Customer',
-      quotationBrand: (q as any).quotationBrand || 'Royal Journey',
+      quotationBrand: (q as any).quotationBrand || 'Our Dream Trip',
       agencyName: (q as any).agencyName || '',
       agencyContactPerson: (q as any).agencyContactPerson || '',
       agencyPhone: (q as any).agencyPhone || '',
@@ -4212,7 +4212,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
       driverId: q.driverId || '',
       quotationType: q.quotationType || 'E-Tour',
       clientCategory: (q as any).clientCategory || 'Normal Customer',
-      quotationBrand: (q as any).quotationBrand || 'Royal Journey',
+      quotationBrand: (q as any).quotationBrand || 'Our Dream Trip',
       agencyName: (q as any).agencyName || '',
       agencyContactPerson: (q as any).agencyContactPerson || '',
       agencyPhone: (q as any).agencyPhone || '',
@@ -4646,7 +4646,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
       ? `*Name:* ${driverName}\n*Phone:* ${driverPhone}\n*Vehicle Model:* ${driverCabType}\n*Vehicle Plate No:* ${driverCabNo || 'N/A'}`
       : 'No driver details';
 
-    const messageText = `🚩 *ROYAL JOURNEY - CHAUFFEUR DISPATCH ORDER* 🚩
+    const messageText = `🚩 *OUR DREAM TRIP - CHAUFFEUR DISPATCH ORDER* 🚩
 
 *Quotation ID:* ${q.id}
 *Guest Name:* ${q.guestName}
@@ -4727,7 +4727,7 @@ Have a safe journey! 🚘✨`;
       ? `Name: ${driverName}\nPhone: ${driverPhone}\nVehicle Model: ${driverCabType}\nVehicle Plate No: ${driverCabNo || 'N/A'}`
       : 'No driver details';
 
-    const messageText = `🚩 ROYAL JOURNEY - CHAUFFEUR DISPATCH ORDER 🚩
+    const messageText = `🚩 OUR DREAM TRIP - CHAUFFEUR DISPATCH ORDER 🚩
 
 Quotation ID: ${q.id}
 Guest Name: ${q.guestName}
@@ -4865,7 +4865,7 @@ Have a safe journey! 🚘✨`;
                   {/* Normal Customer */}
                   <button
                     type="button"
-                    onClick={() => setQuotationForm({ ...quotationForm, clientCategory: 'Normal Customer', quotationBrand: 'Royal Journey', agencyName: '', agencyEmail: '', agencyPhone: '', agencyGst: '', agencyContactPerson: '' })}
+                    onClick={() => setQuotationForm({ ...quotationForm, clientCategory: 'Normal Customer', quotationBrand: 'Our Dream Trip', agencyName: '', agencyEmail: '', agencyPhone: '', agencyGst: '', agencyContactPerson: '' })}
                     className={`relative group rounded-2xl p-3.5 border-2 transition-all text-left cursor-pointer ${(quotationForm.clientCategory || 'Normal Customer') === 'Normal Customer'
                         ? 'border-orange-500 bg-orange-50 shadow-md shadow-orange-500/10'
                         : 'border-gray-100 bg-white hover:border-orange-200 hover:bg-orange-50/30'
@@ -4880,14 +4880,14 @@ Have a safe journey! 🚘✨`;
                       )}
                     </div>
                     <p className="text-[11px] font-black text-slate-800 leading-none">Normal Customer</p>
-                    <p className="text-[9px] text-slate-400 mt-0.5">Royal Journey branding</p>
+                    <p className="text-[9px] text-slate-400 mt-0.5">Our Dream Trip branding</p>
                     <p className="text-[8px] font-bold mt-1 text-orange-600/80">Quotation addressed to customer's name</p>
                   </button>
 
                   {/* Travel Agency */}
                   <button
                     type="button"
-                    onClick={() => setQuotationForm({ ...quotationForm, clientCategory: 'Travel Agency', quotationBrand: 'Royal Journey' })}
+                    onClick={() => setQuotationForm({ ...quotationForm, clientCategory: 'Travel Agency', quotationBrand: 'Our Dream Trip' })}
                     className={`relative group rounded-2xl p-3.5 border-2 transition-all text-left cursor-pointer ${quotationForm.clientCategory === 'Travel Agency'
                         ? 'border-blue-500 bg-blue-50 shadow-md shadow-blue-500/10'
                         : 'border-gray-100 bg-white hover:border-blue-200 hover:bg-blue-50/30'
@@ -4903,7 +4903,7 @@ Have a safe journey! 🚘✨`;
                     </div>
                     <p className="text-[11px] font-black text-slate-800 leading-none">Travel Agency</p>
                     <p className="text-[9px] text-slate-400 mt-0.5">B2B Partner Quotation</p>
-                    <p className="text-[8px] font-bold mt-1 text-blue-600/80">Issued by Royal Journey Tour Travels with Agency details</p>
+                    <p className="text-[8px] font-bold mt-1 text-blue-600/80">Issued by Our Dream Trip Tour Travels with Agency details</p>
                   </button>
 
                   {/* Odisha Tour Travels */}
@@ -5147,9 +5147,9 @@ Have a safe journey! 🚘✨`;
                   {/* Visual Photo Cards for Representatives */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-2.5">
                     {[
-                      { id: 'balaram', name: 'Mr. Balaram Samantara', title: 'Sales Manager', img: '/team/balaram.png', lic: 'TRJ/OD-MEMBER/0455' },
-                      { id: 'bandana', name: 'Ms. Bandana Sahoo', title: 'Sales Executive', img: '/team/bandana.jpg', lic: 'TRJ/OD-MEMBER/0988' },
-                      { id: 'bijaylaxmi', name: 'Ms. Bijaylaxmi', title: 'Tour Specialist', img: '/team/bijaylaxmi.jpg', lic: 'TRJ/OD-MEMBER/0762' },
+                      { id: 'balaram', name: 'Our Dream Trip Desk', title: 'Sales Manager', img: '/images/logo.png', lic: 'ODT/OD-MEMBER/0001' },
+                      { id: 'bandana', name: 'Odisha Heritage Desk', title: 'Sales Executive', img: '/images/logo.png', lic: 'ODT/OD-MEMBER/0002' },
+                      { id: 'bijaylaxmi', name: 'Fleet & Concierge Desk', title: 'Tour Specialist', img: '/images/logo.png', lic: 'ODT/OD-MEMBER/0003' },
                     ].map(officer => {
                       const isSelected = (quotationForm.representative || 'balaram') === officer.id;
                       return (
@@ -5198,9 +5198,9 @@ Have a safe journey! 🚘✨`;
                       onChange={e => setQuotationForm({ ...quotationForm, representative: e.target.value })}
                       className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-gray-200 text-xs focus:outline-none focus:border-orange-500 transition-colors bg-white font-bold text-slate-800 appearance-none cursor-pointer"
                     >
-                      <option value="balaram">Mr. Balaram Samantara (Sales Manager)</option>
-                      <option value="bandana">Ms. Bandana Sahoo (Sales Executive)</option>
-                      <option value="bijaylaxmi">Ms. Bijaylaxmi (Tour Specialist)</option>
+                      <option value="balaram">Our Dream Trip Desk (Sales Manager)</option>
+                      <option value="bandana">Odisha Heritage Desk (Sales Executive)</option>
+                      <option value="bijaylaxmi">Fleet & Concierge Desk (Tour Specialist)</option>
                       <option value="both">Both Representatives (Joint Support)</option>
                     </select>
                     <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500 text-xs">
@@ -9835,9 +9835,9 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                   className="w-full px-3 py-2.5 rounded-xl border border-amber-300 text-xs font-black text-slate-800 bg-amber-50 hover:bg-amber-100 focus:outline-none focus:border-orange-500 cursor-pointer appearance-none pr-8 transition-all shadow-2xs"
                 >
                   <option value="all">👔 All Representatives ({roleScopedQuotations.length})</option>
-                  <option value="balaram">🧑‍💼 Mr. Balaram Samantara</option>
-                  <option value="bandana">👩‍💼 Ms. Bandana Sahoo</option>
-                  <option value="bijaylaxmi">👩‍💼 Ms. Bijaylaxmi</option>
+                  <option value="balaram">🧑‍💼 Our Dream Trip Desk</option>
+                  <option value="bandana">👩‍💼 Odisha Heritage Desk</option>
+                  <option value="bijaylaxmi">👩‍💼 Fleet & Concierge Desk</option>
                   <option value="admin">👑 Main Admin</option>
                   {extraRepNames.map(repName => (
                     <option key={repName} value={repName}>👤 {repName}</option>
@@ -10006,7 +10006,7 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                           const isBandanaRep = rep.includes('bandana') || rep.includes('sahoo') || created.includes('bandana');
                           const isBijaylaxmiRep = rep.includes('bijaylaxmi') || created.includes('bijaylaxmi');
                           const isBalaramRep = rep.includes('balaram') || rep.includes('sidyanta') || rep.includes('panda') || rep.includes('sid') || created.includes('balaram');
-                          const repPhoto = isBandanaRep ? '/team/bandana.jpg' : isBijaylaxmiRep ? '/team/bijaylaxmi.jpg' : isBalaramRep ? '/team/balaram.png' : '/logo1.jpeg';
+                          const repPhoto = isBandanaRep ? '/images/logo.png' : isBijaylaxmiRep ? '/images/logo.png' : isBalaramRep ? '/images/logo.png' : '/logo1.jpeg';
                           return (
                             <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase border font-sans tracking-wide flex items-center gap-1.5 shadow-2xs ${
                               isBandanaRep
@@ -10022,7 +10022,7 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                                 alt="" 
                                 className="w-4 h-4 rounded-full object-cover ring-1 ring-black/10 shrink-0" 
                               />
-                              {isBandanaRep ? '👩‍💼 Ms. Bandana Sahoo' : isBijaylaxmiRep ? '👩‍💼 Ms. Bijaylaxmi' : isBalaramRep ? '🧑‍💼 Mr. Balaram Samantara' : '👑 Main Admin'}
+                              {isBandanaRep ? '👩‍💼 Odisha Heritage Desk' : isBijaylaxmiRep ? '👩‍💼 Fleet & Concierge Desk' : isBalaramRep ? '🧑‍💼 Our Dream Trip Desk' : '👑 Main Admin'}
                             </span>
                           );
                         })()}
@@ -10163,7 +10163,7 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-200/90 text-[10px] font-bold text-amber-900 shadow-2xs" title="Official GST Billing & Accounts Email">
                             <Mail size={10} className="text-amber-600" />
                             <span className="text-amber-700 font-extrabold uppercase text-[9px]">GST Email:</span>
-                            <span className="font-mono font-bold text-amber-950">acctheroyaljourney@gmail.com</span>
+                            <span className="font-mono font-bold text-amber-950">ourdreamtrip1@gmail.com</span>
                           </span>
                         </div>
 
@@ -10196,7 +10196,7 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                           <span className="text-orange-700 font-black text-base">₹{total.toLocaleString('en-IN')}</span>
                           <span className="text-[10px] text-gray-400 font-bold hidden sm:inline">Sub ₹{sub.toLocaleString('en-IN')} + CGST ₹{cgst.toLocaleString('en-IN')} + SGST ₹{sgst.toLocaleString('en-IN')}</span>
                           <span className="text-[9px] font-black text-amber-900 bg-amber-100/80 border border-amber-300/80 px-2 py-0.5 rounded-md uppercase tracking-wider shadow-2xs" title="Official Accounts Email for GST Addition">
-                            🏛️ GST Email: acctheroyaljourney@gmail.com
+                            🏛️ GST Email: ourdreamtrip1@gmail.com
                           </span>
                         </div>
 
@@ -10293,7 +10293,7 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                             ? 'bg-emerald-700 hover:bg-emerald-600 text-white border border-emerald-500 shadow-emerald-700/20'
                             : 'bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white shadow-amber-600/20'
                         }`}
-                        title={q.gstSent ? `Official GST email already dispatched to acctheroyaljourney@gmail.com! Click if you wish to resend.` : "Send Quotation directly to GST Accounts (acctheroyaljourney@gmail.com) for GST addition & invoice"}
+                        title={q.gstSent ? `Official GST email already dispatched to ourdreamtrip1@gmail.com! Click if you wish to resend.` : "Send Quotation directly to GST Accounts (ourdreamtrip1@gmail.com) for GST addition & invoice"}
                       >
                         {sendingGstQuotationId === q.id ? (
                           <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />

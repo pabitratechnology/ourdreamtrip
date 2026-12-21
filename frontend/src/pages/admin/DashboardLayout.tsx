@@ -36,9 +36,9 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
 
-  const isBandana = user?.email === 'bandana@gmail.com';
-  const isBalaram = user?.email === 'balaram@gmail.com';
-  const isBijaylaxmi = user?.email === 'bijaylaxmiroyaljourneytravels@gmail.com';
+  const isBandana = user?.email === 'ourdreamtrip1@gmail.com';
+  const isBalaram = user?.email === 'ourdreamtrip1@gmail.com';
+  const isBijaylaxmi = user?.email === 'ourdreamtrip1@gmail.com';
   const isSubAdmin = user?.role === 'subadmin';
 
   const handleManualRefresh = () => {
@@ -180,7 +180,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
               <div>
                 <div className="flex items-center gap-2.5">
                   <h1 className="text-2xl font-black text-white">
-                    {isBandana ? 'Welcome, Ms. Bandana Sahoo' : isBalaram ? 'Welcome, Mr. Balaram Samantara' : isBijaylaxmi ? 'Welcome, Ms. Bijaylaxmi' : 'Admin Control Center'}
+                    {isBandana ? 'Welcome, Odisha Heritage Desk' : isBalaram ? 'Welcome, Our Dream Trip Desk' : isBijaylaxmi ? 'Welcome, Fleet & Concierge Desk' : 'Admin Control Center'}
                   </h1>
                   {isSubAdmin ? (
                     <span className="px-2.5 py-0.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg text-[10px] font-black uppercase tracking-wider shadow-sm border border-blue-400/30">

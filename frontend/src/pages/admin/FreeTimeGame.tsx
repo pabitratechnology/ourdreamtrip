@@ -27,7 +27,7 @@ export const FreeTimeGame: React.FC = () => {
   const [gameOver, setGameOver] = useState(false);
   const [score, setScore] = useState(0);
   const [highScore, setHighScore] = useState<number>(() => {
-    return Number(localStorage.getItem('trj_game_highscore') || '0');
+    return Number(localStorage.getItem('odt_game_highscore') || '0');
   });
 
   const [carX, setCarX] = useState(180); // 3 Lanes: 80, 180, 280
@@ -130,7 +130,7 @@ export const FreeTimeGame: React.FC = () => {
           setIsPlaying(false);
           if (scoreRef.current > highScore) {
             setHighScore(scoreRef.current);
-            localStorage.setItem('trj_game_highscore', String(scoreRef.current));
+            localStorage.setItem('odt_game_highscore', String(scoreRef.current));
             toast.success(`🎉 NEW HIGH SCORE: ${scoreRef.current} pts!`);
           }
           return;
@@ -165,7 +165,7 @@ export const FreeTimeGame: React.FC = () => {
     "🌊 Chilika Lake is Asia's largest brackish water lagoon & winter migratory bird haven!",
     "🎡 Konark Sun Temple represents a colossal chariot carved with 24 wheels!",
     "🐅 Similipal Biosphere Reserve is home to Bengal Tigers & lush waterfalls!",
-    "🚗 The Royal Journey provides 100% personalized AC cabs with dedicated chauffeurs across Odisha!"
+    "🚗 Our Dream Trip provides 100% personalized AC cabs with dedicated chauffeurs across Odisha!"
   ];
 
   const randomTrivia = ODISHA_TRIVIA[Math.floor(score / 50) % ODISHA_TRIVIA.length];
@@ -287,7 +287,7 @@ export const FreeTimeGame: React.FC = () => {
               className="absolute w-12 h-14 -ml-6 -mt-7 bg-gradient-to-b from-amber-400 to-orange-500 rounded-xl border-2 border-white flex flex-col items-center justify-center text-slate-950 font-black shadow-xl transition-all duration-75 z-10"
             >
               <Car className="w-6 h-6 text-slate-950" />
-              <span className="text-[7px] font-black uppercase tracking-tighter">TRJ CAB</span>
+              <span className="text-[7px] font-black uppercase tracking-tighter">ODT CAB</span>
             </div>
 
           </div>

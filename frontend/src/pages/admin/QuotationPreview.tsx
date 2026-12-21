@@ -162,46 +162,46 @@ export interface BrandConfig {
 }
 
 export const getBrandConfig = (q: Quotation): BrandConfig => {
-  const brand = q.quotationBrand || 'Royal Journey';
+  const brand = q.quotationBrand || 'Our Dream Trip';
 
   if (brand === 'Odisha Tour Travels') {
     return {
       name: 'ODISHA TOUR TRAVELS',
       tagline: 'EXPLORE ODISHA - NATURE & HERITAGE',
       subtext: 'Specialized Odisha Heritage & Nature Eco Tours',
-      logo: '/logo.png',
-      email: 'info@odishatourtravels.com',
-      phone: '+91 94371 67188',
-      website: 'www.odishatourtravels.com',
+      logo: '/images/logo.png',
+      email: 'ourdreamtrip1@gmail.com',
+      phone: '+91 77900 08877',
+      website: 'www.ourdreamtrip.com',
       footerText: 'Odisha Tour Travels'
     };
   }
 
   if (brand === 'Custom Agency' && q.agencyName) {
     return {
-      name: 'THE ROYAL JOURNEY',
+      name: 'Our Dream Trip',
       tagline: 'PREMIUM TRAVELS & LOGISTICS',
       subtext: `Approved Tour Operator · Prepared for ${q.agencyName}`,
-      logo: '/logo2.png',
-      email: 'info@theroyaljourney.com',
-      phone: '+91 94371 67188',
-      website: 'www.theroyaljourney.com',
-      footerText: `Royal Journey Tour & Travels • Prepared for ${q.agencyName}`
+      logo: '/images/logo.png',
+      email: 'ourdreamtrip1@gmail.com',
+      phone: '+91 77900 08877',
+      website: 'www.ourdreamtrip.com',
+      footerText: `Our Dream Trip - Holidays & Tours • Prepared for ${q.agencyName}`
     };
   }
 
-  // Default: Royal Journey
+  // Default: Our Dream Trip
   return {
-    name: 'THE ROYAL JOURNEY',
+    name: 'Our Dream Trip',
     tagline: 'PREMIUM TRAVELS & LOGISTICS',
     subtext: q.clientCategory === 'Travel Agency' && q.agencyName
       ? `Approved Tour Operator · Prepared for ${q.agencyName}`
       : 'Approved Tour Operator · Govt. Regd.',
-    logo: '/logo2.png',
-    email: 'info@theroyaljourney.com',
-    phone: '+91 94371 67188',
-    website: 'www.theroyaljourney.com',
-    footerText: 'Royal Journey Tour & Travels'
+    logo: '/images/logo.png',
+    email: 'ourdreamtrip1@gmail.com',
+    phone: '+91 77900 08877',
+    website: 'www.ourdreamtrip.com',
+    footerText: 'Our Dream Trip - Holidays & Tours'
   };
 };
 
@@ -579,56 +579,56 @@ const getRepresentativeDetails = (name?: string) => {
   const n = (name || '').toLowerCase();
   if (n.includes('sidyanta') || n.includes('panda') || n.includes('sid')) {
     return {
-      name: 'Mr. Sidyanta Panda',
+      name: 'Our Dream Trip Desk',
       title: 'Sales Executive',
-      phone: '+91 73818 48252',
-      whatsapp: '+91 73818 48252',
-      email: 'sales@theroyaljourney.in',
-      avatarUrl: '/team/balaram.png',
-      licNo: 'TRJ/OD-MEMBER/0112'
+      phone: '+91 77900 08877',
+      whatsapp: '+91 77900 08877',
+      email: 'ourdreamtrip1@gmail.com',
+      avatarUrl: '/images/logo.png',
+      licNo: 'ODT/OD-MEMBER/0001'
     };
   }
   if (n.includes('bandana') || n.includes('sahoo')) {
     return {
-      name: 'Ms. Bandana Sahoo',
+      name: 'Odisha Heritage Desk',
       title: 'Senior Tour Specialist & Executive',
-      phone: '+91 90901 30030',
-      whatsapp: '+91 90901 30030',
-      email: 'bandana@theroyaljourney.in',
-      avatarUrl: '/team/bandana.jpg',
-      licNo: 'TRJ/OD-MEMBER/0988'
+      phone: '+91 77900 08877',
+      whatsapp: '+91 77900 08877',
+      email: 'ourdreamtrip1@gmail.com',
+      avatarUrl: '/images/logo.png',
+      licNo: 'ODT/OD-MEMBER/0002'
     };
   }
   if (n.includes('bijaylaxmi')) {
     return {
-      name: 'Ms. Bijaylaxmi',
+      name: 'Fleet & Concierge Desk',
       title: 'Senior Tour Specialist & Executive',
-      phone: '+91 98270 77427',
-      whatsapp: '+91 98270 77427',
-      email: 'bijaylaxmiroyaljourneytravels@gmail.com',
-      avatarUrl: '/team/bijaylaxmi.jpg',
-      licNo: 'TRJ/OD-MEMBER/0762'
+      phone: '+91 77900 08877',
+      whatsapp: '+91 77900 08877',
+      email: 'ourdreamtrip1@gmail.com',
+      avatarUrl: '/images/logo.png',
+      licNo: 'ODT/OD-MEMBER/0003'
     };
   }
   if (n.includes('both')) {
     return {
-      name: 'Mr. Balaram & Ms. Bandana',
+      name: 'Our Dream Trip Joint Support Team',
       title: 'Joint Senior Tour Executives',
-      phone: '+91 73818 48252 / +91 90901 30030',
-      whatsapp: '+91 73818 48252',
-      email: 'sales@theroyaljourney.in',
-      avatarUrl: '/team/balaram.png',
-      licNo: 'TRJ/OD-TEAM/01'
+      phone: '+91 77900 08877 / +91 77900 08877',
+      whatsapp: '+91 77900 08877',
+      email: 'ourdreamtrip1@gmail.com',
+      avatarUrl: '/images/logo.png',
+      licNo: 'ODT/OD-TEAM/01'
     };
   }
   return {
-    name: 'Mr. Balaram Samantara',
+    name: 'Our Dream Trip Desk',
     title: 'Senior Travel Consultant & Sales Manager',
-    phone: '+91 73818 48252',
-    whatsapp: '+91 73818 48252',
-    email: 'balaram@theroyaljourney.in',
-    avatarUrl: '/team/balaram.png',
-    licNo: 'TRJ/OD-MEMBER/0455'
+    phone: '+91 77900 08877',
+    whatsapp: '+91 77900 08877',
+    email: 'ourdreamtrip1@gmail.com',
+    avatarUrl: '/images/logo.png',
+    licNo: 'ODT/OD-MEMBER/0001'
   };
 };
 
@@ -785,7 +785,7 @@ const QuotationPreview: React.FC = () => {
       }
     })();
   }, [id, token]);
-  const GST_ACCOUNT_EMAIL = 'acctheroyaljourney@gmail.com';
+  const GST_ACCOUNT_EMAIL = 'ourdreamtrip1@gmail.com';
   const getAuthToken = () => token || (typeof window !== 'undefined' ? (localStorage.getItem('auth_token') || localStorage.getItem('token')) : null);
   const [searchParams] = useSearchParams();
   const autoSendTriggered = useRef(false);
@@ -912,8 +912,8 @@ const QuotationPreview: React.FC = () => {
   );
   const currentDisplayId = (q?.id || id || '').replace(/^EN-/i, isConfirmedQuotation ? 'CM-' : 'EN-');
   const currentPdfFileName = isConfirmedQuotation
-    ? `Royal_Journey_Booking_Confirmation_${currentDisplayId}.pdf`
-    : `Royal_Journey_Quotation_${currentDisplayId}.pdf`;
+    ? `Our_Dream_Trip_Booking_Confirmation_${currentDisplayId}.pdf`
+    : `Our_Dream_Trip_Quotation_${currentDisplayId}.pdf`;
 
   const handleDownloadPDF = async () => {
     if (!printRef.current) return;
@@ -1066,7 +1066,7 @@ const QuotationPreview: React.FC = () => {
 
       if (isPhoneValid) {
         const waText = isConfirmedQuotation
-          ? `*THE ROYAL JOURNEY TRAVELS* 👑\n` +
+          ? `*Our Dream Trip TRAVELS* 👑\n` +
           `*✅ OFFICIAL BOOKING CONFIRMATION*\n\n` +
           `Dear *${targetName}*,\n` +
           `Thanks for booking with us! Your cab confirmation details are mentioned below:\n\n` +
@@ -1080,14 +1080,14 @@ const QuotationPreview: React.FC = () => {
           (q?.driverName
             ? `• Driver: *${q.driverName}*\n• Phone: *${q.driverPhone || 'N/A'}*\n• Cab/License: *${q.driverLicense || 'Assigned'}*`
             : `Driver details and cab registration numbers will be provided 04 hours prior to arrival time.`) + `\n\n` +
-          `📞 *Transport Relationship Officers*:\n• +91-9090130030\n• +91-7381848252\n\n` +
+          `📞 *Transport Relationship Officers*:\n• +91 77900 08877\n• +91 77900 08877\n\n` +
           `📧 *Confirmation Sent to Email*: ${targetEmail}\n` +
           `🌐 *View / Download Confirmation PDF*: ${window.location.href}\n\n` +
           `📎 *Note*: Official PDF confirmation (${currentPdfFileName}) has been compiled and downloaded to your device. Please attach it in this chat for your record.`
-          : `*THE ROYAL JOURNEY TRAVELS* 👑\n` +
+          : `*Our Dream Trip TRAVELS* 👑\n` +
           `*Official Tour Proposal & Quotation*\n\n` +
           `Dear *${targetName}*,\n` +
-          `Greeting from The Royal Journey! Please find your detailed travel quotation below:\n\n` +
+          `Greeting from Our Dream Trip! Please find your detailed travel quotation below:\n\n` +
           `📋 *Quotation ID*: ${currentDisplayId}\n` +
           `📅 *Arrival Date*: ${q?.pickupDate || 'Flexible'}\n` +
           `⏳ *Duration*: ${q?.durationDays || 1} Days\n` +
@@ -1220,7 +1220,7 @@ const QuotationPreview: React.FC = () => {
       if (sendDispatchModal.sendWhatsApp) {
         if (isPhoneValid) {
           const waText = isConfirmedQuotation
-            ? `*THE ROYAL JOURNEY TRAVELS* 👑\n` +
+            ? `*Our Dream Trip TRAVELS* 👑\n` +
             `*✅ OFFICIAL BOOKING CONFIRMATION*\n\n` +
             `Dear *${targetName}*,\n` +
             `Thanks for booking with us! Your cab confirmation details are mentioned below:\n\n` +
@@ -1234,14 +1234,14 @@ const QuotationPreview: React.FC = () => {
             (q?.driverName
               ? `• Driver: *${q.driverName}*\n• Phone: *${q.driverPhone || 'N/A'}*\n• Cab/License: *${q.driverLicense || 'Assigned'}*`
               : `Driver details and cab registration numbers will be provided 04 hours prior to arrival time.`) + `\n\n` +
-            `📞 *Transport Relationship Officers*:\n• +91-9090130030\n• +91-7381848252\n\n` +
+            `📞 *Transport Relationship Officers*:\n• +91 77900 08877\n• +91 77900 08877\n\n` +
             `📧 *Confirmation Sent to Email*: ${targetEmail}\n` +
             `🌐 *View / Download Confirmation PDF*: ${window.location.href}\n\n` +
             `📎 *Note*: Official PDF confirmation (${currentPdfFileName}) has been compiled and downloaded to your device. Please attach it in this chat for your record.`
-            : `*THE ROYAL JOURNEY TRAVELS* 👑\n` +
+            : `*Our Dream Trip TRAVELS* 👑\n` +
             `*Official Tour Proposal & Quotation*\n\n` +
             `Dear *${targetName}*,\n` +
-            `Greeting from The Royal Journey! Please find your detailed travel quotation below:\n\n` +
+            `Greeting from Our Dream Trip! Please find your detailed travel quotation below:\n\n` +
             `📋 *Quotation ID*: ${currentDisplayId}\n` +
             `📅 *Arrival Date*: ${q?.pickupDate || 'Flexible'}\n` +
             `⏳ *Duration*: ${q?.durationDays || 1} Days\n` +
@@ -1288,14 +1288,14 @@ const QuotationPreview: React.FC = () => {
       toast.dismiss('client-wa');
       toast.success('Quotation PDF downloaded! Attach it in the WhatsApp chat.');
 
-      const repPhone = formatPhoneForWhatsApp(rep.phone) || '917381848252';
+      const repPhone = formatPhoneForWhatsApp(rep.phone) || '917790008877';
       const text = isConfirmed
-        ? `Hello *The Royal Journey*! 👋\n` +
+        ? `Hello *Our Dream Trip*! 👋\n` +
         `I am writing regarding my Confirmed Booking *#${currentDisplayId}* (${q?.guestName || 'Guest'}).\n` +
-        `Thanks for booking with us. Transport Relationship Officer Desk: +91-9090130030, +91-7381848252.\n` +
+        `Thanks for booking with us. Transport Relationship Officer Desk: +91 77900 08877, +91 77900 08877.\n` +
         `📎 I have attached the compiled PDF booking confirmation (${currentPdfFileName}).\n` +
         `Link: ${window.location.href}`
-        : `Hello *The Royal Journey*! 👋\n` +
+        : `Hello *Our Dream Trip*! 👋\n` +
         `I would like to confirm/enquire about Quotation *#${currentDisplayId}* (${q?.guestName || 'Guest'}).\n` +
         `📎 I have attached the compiled PDF quotation (${currentPdfFileName}).\n` +
         `Link: ${window.location.href}`;
@@ -1309,8 +1309,8 @@ const QuotationPreview: React.FC = () => {
       const text = `Hello! I would like to query/confirm booking for Quotation: ${currentDisplayId}. Link: ${window.location.href}`;
       const isMobile = typeof navigator !== 'undefined' && /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
       const fallbackWaUrl = isMobile
-        ? `https://api.whatsapp.com/send?phone=917381848252&text=${encodeURIComponent(text)}`
-        : `https://web.whatsapp.com/send?phone=917381848252&text=${encodeURIComponent(text)}`;
+        ? `https://api.whatsapp.com/send?phone=917790008877&text=${encodeURIComponent(text)}`
+        : `https://web.whatsapp.com/send?phone=917790008877&text=${encodeURIComponent(text)}`;
       window.open(fallbackWaUrl, '_blank');
     }
   };
@@ -1324,11 +1324,11 @@ const QuotationPreview: React.FC = () => {
       toast.success('Quotation PDF downloaded! Please attach it to your email.');
 
       const subject = encodeURIComponent(isConfirmedQuotation ? `Booking Confirmation #${currentDisplayId} - ${q?.guestName || ''}` : `Quotation #${currentDisplayId} - ${q?.guestName || ''}`);
-      const body = encodeURIComponent(`Hello Royal Journey Team,\n\nI am writing regarding ${isConfirmedQuotation ? 'Booking Confirmation' : 'Quotation'} #${currentDisplayId} for ${q?.guestName || 'Guest'}.\n\nPlease find the downloaded PDF attached (${currentPdfFileName}).\n\nLink: ${window.location.href}`);
-      window.location.href = `mailto:${rep.email || 'sales@theroyaljourney.in'}?subject=${subject}&body=${body}`;
+      const body = encodeURIComponent(`Hello Our Dream Trip Team,\n\nI am writing regarding ${isConfirmedQuotation ? 'Booking Confirmation' : 'Quotation'} #${currentDisplayId} for ${q?.guestName || 'Guest'}.\n\nPlease find the downloaded PDF attached (${currentPdfFileName}).\n\nLink: ${window.location.href}`);
+      window.location.href = `mailto:${rep.email || 'ourdreamtrip1@gmail.com'}?subject=${subject}&body=${body}`;
     } catch (e) {
       toast.dismiss('client-mail');
-      window.location.href = `mailto:sales@theroyaljourney.in?subject=Travel%20Booking%20Enquiry%20-%20${currentDisplayId}&body=Hello%2C%20please%20find%2520my%2520enquiry%20for%20ID%3A%20${currentDisplayId}%20at%20${window.location.href}`;
+      window.location.href = `mailto:ourdreamtrip1@gmail.com?subject=Travel%20Booking%20Enquiry%20-%20${currentDisplayId}&body=Hello%2C%20please%20find%2520my%2520enquiry%20for%20ID%3A%20${currentDisplayId}%20at%20${window.location.href}`;
     }
   };
 
@@ -1712,7 +1712,7 @@ const QuotationPreview: React.FC = () => {
                 <div className="relative z-10 flex flex-col justify-center items-center text-center px-4">
                   <p className={`text-[9px] font-black tracking-[0.3em] uppercase leading-none mb-1 drop-shadow-sm ${isConfirmed ? 'text-emerald-400 font-extrabold' : 'text-[#F4D37A]'
                     }`}>
-                    {isConfirmed ? 'ROYAL JOURNEY BOOKING CONFIRMATION' : 'OFFICIAL TOUR PROPOSAL'}
+                    {isConfirmed ? 'OUR DREAM TRIP BOOKING CONFIRMATION' : 'OFFICIAL TOUR PROPOSAL'}
                   </p>
                   <h2 className="text-[#F8F9FA] text-lg font-black tracking-wider uppercase leading-none drop-shadow-md">
                     {q.quotationType === 'E-Cab' ? 'VEHICLE RENTAL' : 'TOUR PACKAGE'}
@@ -1721,7 +1721,7 @@ const QuotationPreview: React.FC = () => {
                     ? 'text-emerald-300 px-2.5 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/40 shadow-xs'
                     : 'text-[#F8F9FA]/65'
                     }`}>
-                    {isConfirmed ? 'STATUS: ROYAL JOURNEY BOOKING CONFIRMED & GUARANTEED' : 'QUOTATION DOCUMENT'}
+                    {isConfirmed ? 'STATUS: OUR DREAM TRIP BOOKING CONFIRMED & GUARANTEED' : 'QUOTATION DOCUMENT'}
                   </span>
                 </div>
 
@@ -1812,7 +1812,7 @@ const QuotationPreview: React.FC = () => {
                       CONFIRMED TRAVEL SERVICE VOUCHER
                     </h3>
                     <p style={{ color: '#1e293b' }} className="text-xs font-bold">
-                      Dear <span style={{ color: '#b45309' }} className="font-black underline">{q.guestName || 'Valued Guest'}</span>, your travel reservation with <span style={{ color: '#0f172a' }} className="font-extrabold">The Royal Journey</span> is officially confirmed.
+                      Dear <span style={{ color: '#b45309' }} className="font-black underline">{q.guestName || 'Valued Guest'}</span>, your travel reservation with <span style={{ color: '#0f172a' }} className="font-extrabold">Our Dream Trip</span> is officially confirmed.
                     </p>
                   </div>
                 </div>
@@ -1990,7 +1990,7 @@ const QuotationPreview: React.FC = () => {
                       </div>
                       <div className="flex justify-between py-1 border-b" style={{ borderColor: currentTheme.dividerColor }}><span className="opacity-75">Total Duration:</span><span className="font-bold" style={{ color: currentTheme.textMain }}>{effectiveDurationDays} Days</span></div>
                       <div className="flex justify-between py-1 border-b" style={{ borderColor: currentTheme.dividerColor }}><span className="opacity-75">Agency GSTIN:</span><span className="font-bold uppercase text-[11px]" style={{ color: currentTheme.textMain }}>{q.agencyGst || q.gstin || 'N/A'}</span></div>
-                      <div className="flex justify-between py-1 border-b" style={{ borderColor: currentTheme.dividerColor }}><span className="opacity-75">GST Accounts:</span><span className="font-bold text-[11px] font-mono text-amber-500">acctheroyaljourney@gmail.com</span></div>
+                      <div className="flex justify-between py-1 border-b" style={{ borderColor: currentTheme.dividerColor }}><span className="opacity-75">GST Accounts:</span><span className="font-bold text-[11px] font-mono text-amber-500">ourdreamtrip1@gmail.com</span></div>
                       {q.kidsNote && (
                         <div className="flex justify-between py-1 border-b col-span-2" style={{ borderColor: currentTheme.dividerColor }}>
                           <span className="opacity-75">👦👧 Kids Age / Bed Note:</span>
@@ -2016,7 +2016,7 @@ const QuotationPreview: React.FC = () => {
                       </div>
                       <div className="flex justify-between py-1 border-b" style={{ borderColor: currentTheme.dividerColor }}><span className="opacity-75">Total Duration:</span><span className="font-bold" style={{ color: currentTheme.textMain }}>{effectiveDurationDays} Days</span></div>
                       <div className="flex justify-between py-1 border-b" style={{ borderColor: currentTheme.dividerColor }}><span className="opacity-75">GSTIN Reg No:</span><span className="font-bold uppercase text-[11px]" style={{ color: currentTheme.textMain }}>{q.gstin || 'N/A'}</span></div>
-                      <div className="flex justify-between py-1 border-b" style={{ borderColor: currentTheme.dividerColor }}><span className="opacity-75">GST Accounts:</span><span className="font-bold text-[11px] font-mono text-amber-500">acctheroyaljourney@gmail.com</span></div>
+                      <div className="flex justify-between py-1 border-b" style={{ borderColor: currentTheme.dividerColor }}><span className="opacity-75">GST Accounts:</span><span className="font-bold text-[11px] font-mono text-amber-500">ourdreamtrip1@gmail.com</span></div>
                       {q.kidsNote && (
                         <div className="flex justify-between py-1 border-b col-span-2" style={{ borderColor: currentTheme.dividerColor }}>
                           <span className="opacity-75">👦👧 Kids Age / Bed Note:</span>
@@ -2678,10 +2678,10 @@ const QuotationPreview: React.FC = () => {
                   className="border-2 rounded-xl p-4 text-center space-y-1.5 shadow-xs"
                 >
                   <p style={{ color: '#92400e' }} className="text-[11px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5">
-                    <span>⚠️</span> Official Payment Policy — The Royal Journey Tour &amp; Travels
+                    <span>⚠️</span> Official Payment Policy — Our Dream Trip - Holidays &amp; Tours
                   </p>
                   <p style={{ color: '#78350f' }} className="text-[12px] font-extrabold leading-relaxed">
-                    All payments must be made only in favour of <span style={{ color: '#451a03' }} className="underline font-black">THE ROYAL JOURNEY TOUR &amp; TRAVELS</span> through authorised company payment modes. Direct cash payments to drivers or vehicle staff are strictly non-permitted.
+                    All payments must be made only in favour of <span style={{ color: '#451a03' }} className="underline font-black">Our Dream Trip TOUR &amp; TRAVELS</span> through authorised company payment modes. Direct cash payments to drivers or vehicle staff are strictly non-permitted.
                   </p>
                 </div>
 
@@ -2738,7 +2738,7 @@ const QuotationPreview: React.FC = () => {
                             🏦 UCO Bank
                           </p>
                         </div>
-                        <p style={{ color: currentTheme.textMuted }}>Name: <span style={{ color: currentTheme.textMain }} className="font-bold">THE ROYAL JOURNEY</span></p>
+                        <p style={{ color: currentTheme.textMuted }}>Name: <span style={{ color: currentTheme.textMain }} className="font-bold">Our Dream Trip</span></p>
                         <p style={{ color: currentTheme.textMuted }}>A/C: <span style={{ color: currentTheme.textMain }} className="font-mono font-bold text-[10.5px]">20740210001875</span></p>
                         <p style={{ color: currentTheme.textMuted }}>IFSC: <span style={{ color: currentTheme.textMain }} className="font-mono font-bold text-[10.5px]">UCBA0002074</span></p>
                         <p style={{ color: currentTheme.textMuted }}>Branch: <span style={{ color: currentTheme.textMain }} className="font-bold">Unit-V, BBSR, Odisha</span></p>
@@ -2749,7 +2749,7 @@ const QuotationPreview: React.FC = () => {
                         <div className="flex items-center justify-between border-b pb-1 mb-1.5" style={{ borderColor: currentTheme.dividerColor }}>
                           <p className="font-extrabold uppercase flex items-center gap-1 text-[10px]" style={{ color: currentTheme.accentGold }}>🏦 State Bank of India</p>
                         </div>
-                        <p style={{ color: currentTheme.textMuted }}>Name: <span style={{ color: currentTheme.textMain }} className="font-bold">THE ROYAL JOURNEY</span></p>
+                        <p style={{ color: currentTheme.textMuted }}>Name: <span style={{ color: currentTheme.textMain }} className="font-bold">Our Dream Trip</span></p>
                         <p style={{ color: currentTheme.textMuted }}>A/C: <span style={{ color: currentTheme.textMain }} className="font-mono font-bold text-[10.5px]">38346097190</span></p>
                         <p style={{ color: currentTheme.textMuted }}>IFSC: <span style={{ color: currentTheme.textMain }} className="font-mono font-bold text-[10.5px]">SBIN0007188</span></p>
                         <p style={{ color: currentTheme.textMuted }}>Branch: <span style={{ color: currentTheme.textMain }} className="font-bold">Rajpath Marg, BBSR, Odisha</span></p>
@@ -2764,7 +2764,7 @@ const QuotationPreview: React.FC = () => {
                       className="rounded-2xl p-3 flex items-center gap-3.5 shadow-md bg-gradient-to-r from-amber-500/5 to-emerald-500/5"
                     >
                       <div className="p-1 rounded-xl bg-white border-2 border-amber-500 shadow-md shrink-0">
-                        <img src="/QR CODE.jpeg" alt="The Royal Journey QR Scan Code" className="w-20 h-20 object-contain rounded-lg" crossOrigin="anonymous" />
+                        <img src="/QR CODE.jpeg" alt="Our Dream Trip QR Scan Code" className="w-20 h-20 object-contain rounded-lg" crossOrigin="anonymous" />
                       </div>
                       <div className="leading-snug text-[10px] font-semibold space-y-0.5" style={{ color: currentTheme.textMuted }}>
                         <p className="text-[10px] font-black uppercase tracking-wider" style={{ color: currentTheme.accentGold }}>GPay / PhonePe / Paytm</p>
@@ -2772,13 +2772,13 @@ const QuotationPreview: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => {
-                            navigator.clipboard.writeText('7381848252@ybl');
-                            toast.success('UPI ID (7381848252@ybl) copied to clipboard!');
+                            navigator.clipboard.writeText('7790008877@ybl');
+                            toast.success('UPI ID (7790008877@ybl) copied to clipboard!');
                           }}
                           title="Click to copy UPI ID"
                           className="font-mono font-black text-amber-950 dark:text-amber-950 text-[11px] bg-amber-300 hover:bg-amber-400 border border-amber-500 px-2.5 py-1 rounded-lg shadow-xs inline-flex items-center gap-1.5 cursor-pointer transition-all active:scale-95 group print:border-none"
                         >
-                          <span>7381848252@ybl</span>
+                          <span>7790008877@ybl</span>
                           <Copy size={11} className="text-amber-900 group-hover:scale-110 transition-transform print:hidden" />
                         </button>
                       </div>
@@ -2868,7 +2868,7 @@ const QuotationPreview: React.FC = () => {
                 {/* Feedback & Escalation Banner */}
                 <div className="flex flex-col justify-center items-center text-center p-3 rounded-xl border border-dashed" style={{ borderColor: `${currentTheme.accentGold}60`, backgroundColor: currentTheme.isDark ? 'rgba(255,255,255,0.02)' : `${currentTheme.accentGold}08` }}>
                   <p className="text-[10px] font-black uppercase tracking-wider" style={{ color: currentTheme.textMain }}>Feedback &amp; Escalation</p>
-                  <p className="text-[9px] font-bold mt-0.5" style={{ color: currentTheme.textMuted }}>Direct GM Helpline: <span className="font-black text-[11px] text-amber-600 ml-1">+91 73818 48252</span></p>
+                  <p className="text-[9px] font-bold mt-0.5" style={{ color: currentTheme.textMuted }}>Direct GM Helpline: <span className="font-black text-[11px] text-amber-600 ml-1">+91 77900 08877</span></p>
                   <p className="text-[8.5px] mt-0.5" style={{ color: currentTheme.textMuted }}>We value your feedback!</p>
                 </div>
 
@@ -2891,7 +2891,7 @@ const QuotationPreview: React.FC = () => {
                     <div className="space-y-0.5 text-[10px] font-semibold" style={{ color: currentTheme.textMuted }}>
                       <p className="font-black text-[9.5px] uppercase tracking-wider text-slate-400">Thanks &amp; Regards,</p>
                       <p className="font-black text-[13px] leading-tight" style={{ color: currentTheme.accentGold }}>{rep.name}</p>
-                      <p className="font-extrabold text-[10px]" style={{ color: currentTheme.textMain }}>{rep.title} • Royal Journey</p>
+                      <p className="font-extrabold text-[10px]" style={{ color: currentTheme.textMain }}>{rep.title} • Our Dream Trip</p>
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 pt-0.5 text-[9.5px]">
                         <a href={`tel:${rep.phone.replace(/[^0-9+]/g, '')}`} className="font-bold hover:underline" style={{ color: currentTheme.textMain }}>📞 {rep.phone}</a>
                         <span>•</span>
@@ -2906,13 +2906,13 @@ const QuotationPreview: React.FC = () => {
                   <div className="text-right flex flex-col items-end space-y-1">
                     <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl border border-dashed" style={{ borderColor: `${currentTheme.accentGold}60`, backgroundColor: currentTheme.isDark ? 'rgba(255,255,255,0.02)' : `${currentTheme.accentGold}08` }}>
                       <img 
-                        src="/logo2.png" 
-                        alt="Royal Journey Official Seal" 
+                        src="/images/logo.png" 
+                        alt="Our Dream Trip Official Seal" 
                         className="w-10 h-10 object-contain rounded-full ring-1 ring-amber-400/50 p-0.5 bg-white/40 shrink-0"
                         crossOrigin="anonymous"
                       />
                       <div className="text-right">
-                        <p style={{ fontFamily: "'Great Vibes', cursive", color: currentTheme.accentGold }} className="text-2xl font-signature leading-none">Royal Journey</p>
+                        <p style={{ fontFamily: "'Great Vibes', cursive", color: currentTheme.accentGold }} className="text-2xl font-signature leading-none">Our Dream Trip</p>
                         <div className="mt-0.5 flex items-center justify-end gap-1 text-[8px] font-black uppercase tracking-wider text-emerald-700">
                           <span>🛡️</span> Digitally Certified &amp; Endorsed
                         </div>
@@ -2928,13 +2928,13 @@ const QuotationPreview: React.FC = () => {
                     <span>UDYAM: OD190018630</span>
                     <span>GSTN: 21LBKPS2015R1Z4</span>
                     <span>PAN: LBKPS2015R</span>
-                    <span className="text-amber-500 font-extrabold">GST Accounts: acctheroyaljourney@gmail.com</span>
+                    <span className="text-amber-500 font-extrabold">GST Accounts: ourdreamtrip1@gmail.com</span>
                   </div>
                   <div className="h-px my-1" style={{ backgroundColor: currentTheme.dividerColor }} />
                   <div className="text-[9px] leading-tight space-y-1 text-center font-bold" style={{ color: currentTheme.textMuted }}>
                     <p><span className="font-black" style={{ color: currentTheme.textMain }}>Bhubaneswar HQ:</span> Plot No. 114/12, Bhimpur, Near Naveen Niwas, Bhubaneswar, Odisha - 751020</p>
                     <p className="text-[9.5px] font-extrabold tracking-wide uppercase mt-1" style={{ color: currentTheme.accentGold }}>
-                      Royal Journey Tour &amp; Travels — Crafting Royal, Premium &amp; Unforgettable Travel Experiences Across Odisha &amp; Beyond
+                      Our Dream Trip - Holidays &amp; Tours — Crafting Royal, Premium &amp; Unforgettable Travel Experiences Across Odisha &amp; Beyond
                     </p>
                     <p className="text-[8.5px] font-medium text-slate-500">
                       24/7 Premium Fleet Services • Customized Tour Itineraries • Verified Govt. Approved Travel Partner
@@ -2951,7 +2951,7 @@ const QuotationPreview: React.FC = () => {
 
               {/* Footer strip */}
               <div className="flex items-center justify-between border-t pt-3 text-[10px] font-semibold uppercase tracking-wider" style={{ borderColor: currentTheme.dividerColor, color: currentTheme.textMuted }}>
-                <span>Royal Journey Tour &amp; Travels | Reference: {q.id}</span>
+                <span>Our Dream Trip - Holidays &amp; Tours | Reference: {q.id}</span>
                 <span>Page {totalPages} of {totalPages}</span>
               </div>
             </div>

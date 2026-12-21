@@ -9,19 +9,19 @@ import { toast } from 'sonner';
 export const SubAdminProfile: React.FC = () => {
   const { user, updateUser } = useAuth();
   
-  const isBandana = user?.email === 'bandana@gmail.com';
-  const isBalaram = user?.email === 'balaram@gmail.com';
-  const isBijaylaxmi = user?.email === 'bijaylaxmiroyaljourneytravels@gmail.com';
+  const isBandana = user?.email === 'ourdreamtrip1@gmail.com';
+  const isBalaram = user?.email === 'ourdreamtrip1@gmail.com';
+  const isBijaylaxmi = user?.email === 'ourdreamtrip1@gmail.com';
 
   const defaultAvatar = isBandana
-    ? '/team/bandana.jpg'
+    ? '/images/logo.png'
     : isBijaylaxmi
-    ? '/team/bijaylaxmi.jpg'
-    : '/team/balaram.png';
+    ? '/images/logo.png'
+    : '/images/logo.png';
 
-  const [name, setName] = useState(user?.name || (isBandana ? 'Ms. Bandana Sahoo' : isBijaylaxmi ? 'Ms. Bijaylaxmi' : 'Mr. Balaram Samantara'));
-  const [email] = useState(user?.email || (isBandana ? 'bandana@gmail.com' : isBijaylaxmi ? 'bijaylaxmiroyaljourneytravels@gmail.com' : 'balaram@gmail.com'));
-  const [phone, setPhone] = useState(user?.phone || (isBandana ? '+91 90901 30030' : isBijaylaxmi ? '+91 98270 77427' : '+91 73818 48252'));
+  const [name, setName] = useState(user?.name || (isBandana ? 'Odisha Heritage Desk' : isBijaylaxmi ? 'Fleet & Concierge Desk' : 'Our Dream Trip Desk'));
+  const [email] = useState(user?.email || (isBandana ? 'ourdreamtrip1@gmail.com' : isBijaylaxmi ? 'ourdreamtrip1@gmail.com' : 'ourdreamtrip1@gmail.com'));
+  const [phone, setPhone] = useState(user?.phone || (isBandana ? '+91 77900 08877' : isBijaylaxmi ? '+91 77900 08877' : '+91 77900 08877'));
   const [title, setTitle] = useState(isBandana ? 'Senior Tour Specialist' : isBijaylaxmi ? 'Senior Tour Specialist & Executive' : 'Senior Travel Consultant');
   const [avatarUrl, setAvatarUrl] = useState(user?.avatarUrl || defaultAvatar);
   
@@ -113,7 +113,7 @@ export const SubAdminProfile: React.FC = () => {
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black text-white">{name}</h1>
-            <p className="text-blue-200 text-xs font-semibold">{title} &bull; The Royal Journey Travel Logistics</p>
+            <p className="text-blue-200 text-xs font-semibold">{title} &bull; Our Dream Trip - Holidays & Tours (Patasahanipur, Odisha)</p>
             <p className="text-gray-400 text-[11px] font-mono">{email}</p>
           </div>
         </div>
@@ -328,12 +328,12 @@ export const SubAdminProfile: React.FC = () => {
             <div className="space-y-3.5 text-xs font-semibold">
               <div className="bg-white/5 p-3.5 rounded-2xl border border-white/10 flex justify-between items-center">
                 <span className="text-gray-400 text-[10px] uppercase font-bold">Member ID:</span>
-                <span className="font-mono font-black text-amber-300">{isBandana ? 'TRJ/OD-MEMBER/0988' : isBijaylaxmi ? 'TRJ/OD-MEMBER/0762' : 'TRJ/OD-MEMBER/0455'}</span>
+                <span className="font-mono font-black text-amber-300">{isBandana ? 'ODT/OD-MEMBER/0002' : isBijaylaxmi ? 'ODT/OD-MEMBER/0003' : 'ODT/OD-MEMBER/0001'}</span>
               </div>
 
               <div className="bg-white/5 p-3.5 rounded-2xl border border-white/10 flex justify-between items-center">
                 <span className="text-gray-400 text-[10px] uppercase font-bold">Assigned Representative:</span>
-                <span className="font-bold text-emerald-300">{isBandana ? 'Ms. Bandana Sahoo' : isBijaylaxmi ? 'Ms. Bijaylaxmi' : 'Mr. Balaram Samantara'}</span>
+                <span className="font-bold text-emerald-300">{isBandana ? 'Odisha Heritage Desk' : isBijaylaxmi ? 'Fleet & Concierge Desk' : 'Our Dream Trip Desk'}</span>
               </div>
 
               <div className="bg-white/5 p-3.5 rounded-2xl border border-white/10 flex justify-between items-center">

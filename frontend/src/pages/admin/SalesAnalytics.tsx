@@ -74,9 +74,9 @@ export const SalesAnalytics: React.FC<SalesAnalyticsProps> = ({
   const getRepName = (q: QuotationItem): string => {
     const rep = (q.representative || '').toLowerCase();
     const created = ((q as any).createdBy || '').toLowerCase();
-    if (rep.includes('balaram') || rep.includes('sidyanta') || created.includes('balaram')) return 'Mr. Balaram Samantara';
-    if (rep.includes('bandana') || rep.includes('sahoo') || created.includes('bandana')) return 'Ms. Bandana Sahoo';
-    if (rep.includes('bijaylaxmi') || created.includes('bijaylaxmi')) return 'Ms. Bijaylaxmi';
+    if (rep.includes('balaram') || rep.includes('sidyanta') || created.includes('balaram')) return 'Our Dream Trip Desk';
+    if (rep.includes('bandana') || rep.includes('sahoo') || created.includes('bandana')) return 'Odisha Heritage Desk';
+    if (rep.includes('bijaylaxmi') || created.includes('bijaylaxmi')) return 'Fleet & Concierge Desk';
     const rawRep = (q.representative || '').trim();
     if (rawRep && rawRep.toLowerCase() !== 'main admin' && rawRep.toLowerCase() !== 'admin') {
       return rawRep;
@@ -110,13 +110,13 @@ export const SalesAnalytics: React.FC<SalesAnalyticsProps> = ({
 
   // Dynamic list of all representatives
   const allRepNames = useMemo(() => {
-    const set = new Set<string>(['Main Admin', 'Mr. Balaram Samantara', 'Ms. Bandana Sahoo', 'Ms. Bijaylaxmi']);
+    const set = new Set<string>(['Main Admin', 'Our Dream Trip Desk', 'Odisha Heritage Desk', 'Fleet & Concierge Desk']);
     roleScopedQuotes.forEach(q => set.add(getRepName(q)));
     users.filter(u => u.role === 'subadmin' && u.name).forEach(u => {
       const l = u.name.toLowerCase();
-      if (l.includes('balaram')) set.add('Mr. Balaram Samantara');
-      else if (l.includes('bandana')) set.add('Ms. Bandana Sahoo');
-      else if (l.includes('bijaylaxmi')) set.add('Ms. Bijaylaxmi');
+      if (l.includes('balaram')) set.add('Our Dream Trip Desk');
+      else if (l.includes('bandana')) set.add('Odisha Heritage Desk');
+      else if (l.includes('bijaylaxmi')) set.add('Fleet & Concierge Desk');
       else set.add(u.name);
     });
     return Array.from(set);
@@ -1479,7 +1479,7 @@ export const SalesAnalytics: React.FC<SalesAnalyticsProps> = ({
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-500">Quotation Brand &amp; Type</span>
                   <span className="px-2 py-0.5 bg-slate-200 text-slate-800 text-[10px] font-bold rounded-md">
-                    {selectedQuoteDetail.quotationType || 'E-Tour'} ({selectedQuoteDetail.quotationBrand || 'Royal Journey'})
+                    {selectedQuoteDetail.quotationType || 'E-Tour'} ({selectedQuoteDetail.quotationBrand || 'Our Dream Trip'})
                   </span>
                 </div>
 
