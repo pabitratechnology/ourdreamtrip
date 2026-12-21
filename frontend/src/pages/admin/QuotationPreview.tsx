@@ -472,7 +472,7 @@ export default function QuotationPreview() {
       </div>
 
       {/* ── 4-PAGE A4 EDITORIAL PROPOSAL SHEETS ── */}
-      <div ref={pagesContainerRef} className="max-w-[920px] mx-auto space-y-6 print:space-y-0">
+      <div ref={pagesContainerRef} className="max-w-[960px] mx-auto space-y-4 print:space-y-0">
 
         {/* ==================== PAGE 1 OF 4: COVER, GUEST DOSSIER, HOSPITALITY & FLEET ==================== */}
         <section
@@ -616,6 +616,21 @@ export default function QuotationPreview() {
                 )}
               </div>
             </div>
+          </div>
+
+          {/* Why Travel With Our Dream Trip Trust Strip */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-2">
+            {[
+              { title: 'Govt. Regd. DMC', sub: 'DOT/ODISHA/2016-8941' },
+              { title: 'Verified Stays', sub: '3★ / 4★ Handpicked Hotels' },
+              { title: 'Sanitized AC Fleet', sub: 'Police-Verified Drivers' },
+              { title: '24×7 Concierge', sub: '+91 77900 08877' }
+            ].map((item, i) => (
+              <div key={i} className="rounded-xl p-3 border text-center" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
+                <strong className="block text-[11px] font-black" style={{ color: theme.primary }}>{item.title}</strong>
+                <span className="block text-[9.5px] font-semibold mt-0.5" style={{ color: theme.muted }}>{item.sub}</span>
+              </div>
+            ))}
           </div>
 
           <PageFooter pageNum={1} />
@@ -882,7 +897,7 @@ export default function QuotationPreview() {
           </div>
 
           {/* Legal Footnote & Head Office */}
-          <div className="rounded-2xl p-5 border space-y-2.5 text-center mt-auto mb-6" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
+          <div className="rounded-2xl p-5 border space-y-2.5 text-center mt-5 mb-2" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
             <div className="flex flex-wrap justify-between items-center gap-2 text-[10px] font-bold uppercase tracking-wider" style={{ color: theme.muted }}>
               <span>REGD: DOT/ODISHA/TOUR/2016-8941</span>
               <span>WEB: www.ourdreamtrip.com</span>
