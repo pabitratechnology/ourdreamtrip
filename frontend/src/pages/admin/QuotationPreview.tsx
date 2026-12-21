@@ -508,7 +508,7 @@ export default function QuotationPreview() {
       <div
         ref={pagesContainerRef}
         className="max-w-[920px] mx-auto space-y-5 print:space-y-0 tabular-nums"
-        style={{ fontFamily: "'Outfit', 'Poppins', sans-serif" }}
+        style={{ fontFamily: "'Plus Jakarta Sans', 'Poppins', sans-serif" }}
       >
 
         {/* ==================== PAGE 1 OF 4 ==================== */}
@@ -548,14 +548,14 @@ export default function QuotationPreview() {
                   />
                 </div>
                 <div>
-                  <h1 className="text-2xl sm:text-3xl font-black tracking-tight leading-none" style={{ color: theme.primary }}>
+                  <h1 className="text-3xl sm:text-4xl font-bold tracking-wide leading-none" style={{ fontFamily: "'Cormorant Garamond', 'Playfair Display', Georgia, serif", color: theme.primary }}>
                     OUR DREAM TRIP
                   </h1>
-                  <div className="h-0.5 w-16 my-1.5 rounded-full" style={{ backgroundColor: theme.accent }} />
-                  <p className="text-[11px] font-extrabold uppercase tracking-wider" style={{ color: theme.muted }}>
+                  <div className="h-0.5 w-20 my-2 rounded-full" style={{ backgroundColor: theme.accent }} />
+                  <p className="text-xs font-extrabold uppercase tracking-wider" style={{ color: theme.muted }}>
                     Holidays &amp; Tours · Premier DMC for Odisha &amp; India
                   </p>
-                  <p className="text-[10px] font-semibold mt-0.5" style={{ color: theme.muted }}>
+                  <p className="text-[11px] font-semibold mt-0.5" style={{ color: theme.muted }}>
                     🌐 www.ourdreamtrip.com &nbsp;•&nbsp; ✉️ ourdreamtrip1@gmail.com
                   </p>
                 </div>
@@ -609,9 +609,11 @@ export default function QuotationPreview() {
           </div>
 
           {/* Personalized Executive Greeting */}
-          <div className="mb-5 rounded-2xl p-4 sm:p-5 border-l-4 text-xs space-y-1.5 leading-relaxed" style={{ borderColor: theme.border, borderLeftColor: theme.accent, backgroundColor: theme.warmSoft, color: theme.muted }}>
-            <p className="text-sm font-black" style={{ color: theme.primary }}>Dear {q.guestName || 'Valued Guest'},</p>
-            <p className="font-extrabold uppercase tracking-wider text-[10px]" style={{ color: theme.accent }}>
+          <div className="mb-5 rounded-2xl p-5 sm:p-6 border-l-4 text-[13px] sm:text-sm space-y-2 leading-relaxed" style={{ borderColor: theme.border, borderLeftColor: theme.accent, backgroundColor: theme.warmSoft, color: theme.muted }}>
+            <p className="text-lg sm:text-xl font-bold" style={{ fontFamily: "'Cormorant Garamond', 'Playfair Display', Georgia, serif", color: theme.primary }}>
+              Dear {q.guestName || 'Valued Guest'},
+            </p>
+            <p className="font-extrabold uppercase tracking-wider text-[11px]" style={{ color: theme.accent }}>
               Warm Greetings from Our Dream Trip — Your Trusted DMC for Odisha &amp; Incredible India
             </p>
             <p>
@@ -625,12 +627,12 @@ export default function QuotationPreview() {
           {/* Guest Details & Contact Sheet */}
           <div className="rounded-2xl p-5 border mb-5" style={{ borderColor: theme.border }}>
             <div className="flex items-center justify-between pb-3 mb-3 border-b" style={{ borderColor: theme.border }}>
-              <h3 className="text-xs font-black uppercase tracking-wider flex items-center gap-2" style={{ color: theme.accent }}>
-                <Users size={14} /> Guest Details &amp; Contact Sheet
+              <h3 className="text-[13px] font-black uppercase tracking-wider flex items-center gap-2" style={{ color: theme.accent }}>
+                <Users size={15} /> Guest Details &amp; Contact Sheet
               </h3>
-              <span className="text-[9px] font-bold uppercase tracking-widest" style={{ color: theme.muted }}>Official Guest Profile</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest" style={{ color: theme.muted }}>Official Guest Profile</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-[13px]">
               <div className="flex justify-between py-1 border-b" style={{ borderColor: theme.border }}>
                 <span style={{ color: theme.muted }}>Guest Name:</span>
                 <strong style={{ color: theme.primary }}>{q.guestName}</strong>
@@ -672,10 +674,10 @@ export default function QuotationPreview() {
 
           {/* Pickup & Departure Coordinates */}
           <div className="rounded-2xl p-5 border" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
-            <h3 className="text-xs font-black uppercase tracking-wider flex items-center gap-2 pb-3 mb-3 border-b" style={{ color: theme.accent, borderColor: theme.border }}>
-              <Compass size={14} /> Pickup &amp; Departure Coordinates
+            <h3 className="text-[13px] font-black uppercase tracking-wider flex items-center gap-2 pb-3 mb-3 border-b" style={{ color: theme.accent, borderColor: theme.border }}>
+              <Compass size={15} /> Pickup &amp; Departure Coordinates
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-[13px]">
               <div>
                 <span className="text-[9px] font-black uppercase tracking-widest block mb-1" style={{ color: theme.accent }}>Arrival Pickup Details</span>
                 <strong className="text-sm block" style={{ color: theme.primary }}>{q.pickupAddress || 'Bhubaneswar / Puri'}</strong>
@@ -976,7 +978,7 @@ export default function QuotationPreview() {
           </div>
 
           {/* 3-Column: Payment Safeguards | Service Guidelines | Cancellation & Refund Policy */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5 text-[11px]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5 text-xs leading-relaxed">
             <div className="rounded-2xl p-4 border space-y-2" style={{ borderColor: theme.border }}>
               <h5 className="font-black uppercase text-xs" style={{ color: theme.primary }}>💳 Payment Safeguards</h5>
               <ul className="space-y-1.5" style={{ color: theme.muted }}>
