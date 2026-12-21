@@ -17,13 +17,28 @@ import {
   FaExternalLinkAlt,
   FaSync,
   FaArrowLeft,
-  FaCog
+  FaCog,
+  FaUserPlus,
+  FaFileInvoiceDollar,
+  FaCar,
+  FaIdBadge,
+  FaHotel,
+  FaMapMarkerAlt,
+  FaRupeeSign,
+  FaTag,
+  FaChartLine,
+  FaUsersCog
 } from 'react-icons/fa';
 import { packages as defaultPackages } from '../data/packages.js';
 
 // Modular Sub-components
 import DashboardTab from './admin/DashboardTab.jsx';
 import BookingsTab from './admin/BookingsTab.jsx';
+import LeadsTab from './admin/LeadsTab.jsx';
+import QuotationsTab from './admin/QuotationsTab.jsx';
+import OperationsTab from './admin/OperationsTab.jsx';
+import AnalyticsTab from './admin/AnalyticsTab.jsx';
+import UsersTab from './admin/UsersTab.jsx';
 import PackagesTab from './admin/PackagesTab.jsx';
 import GalleryTab from './admin/GalleryTab.jsx';
 import BlogsTab from './admin/BlogsTab.jsx';
@@ -64,6 +79,16 @@ export default function Admin() {
   const [gallery, setGallery] = useState([]);
   const [contacts, setContacts] = useState([]);
   const [packagesList, setPackagesList] = useState(defaultPackages);
+  const [leads, setLeads] = useState([]);
+  const [quotations, setQuotations] = useState([]);
+  const [vehicles, setVehicles] = useState([]);
+  const [drivers, setDrivers] = useState([]);
+  const [hotels, setHotels] = useState([]);
+  const [offers, setOffers] = useState([]);
+  const [pricing, setPricing] = useState([]);
+  const [locations, setLocations] = useState([]);
+  const [users, setUsers] = useState([]);
+  const [prefillQuoteLead, setPrefillQuoteLead] = useState(null);
 
   // Filter states
   const [bookingStatusFilter, setBookingStatusFilter] = useState('all');
@@ -215,6 +240,51 @@ export default function Admin() {
       fetch('/api/admin/smtp', { headers: authHeaders })
         .then(r => r.json())
         .then(d => d.success && setSmtpStatus(d.smtp))
+        .catch(console.warn);
+
+      fetch('/api/admin/leads', { headers: authHeaders })
+        .then(r => r.json())
+        .then(d => d.success && setLeads(d.leads || []))
+        .catch(console.warn);
+
+      fetch('/api/admin/quotations', { headers: authHeaders })
+        .then(r => r.json())
+        .then(d => d.success && setQuotations(d.quotations || []))
+        .catch(console.warn);
+
+      fetch('/api/admin/vehicles', { headers: authHeaders })
+        .then(r => r.json())
+        .then(d => d.success && setVehicles(d.vehicles || []))
+        .catch(console.warn);
+
+      fetch('/api/admin/drivers', { headers: authHeaders })
+        .then(r => r.json())
+        .then(d => d.success && setDrivers(d.drivers || []))
+        .catch(console.warn);
+
+      fetch('/api/admin/hotels', { headers: authHeaders })
+        .then(r => r.json())
+        .then(d => d.success && setHotels(d.hotels || []))
+        .catch(console.warn);
+
+      fetch('/api/admin/offers', { headers: authHeaders })
+        .then(r => r.json())
+        .then(d => d.success && setOffers(d.offers || []))
+        .catch(console.warn);
+
+      fetch('/api/admin/pricing', { headers: authHeaders })
+        .then(r => r.json())
+        .then(d => d.success && setPricing(d.pricing || []))
+        .catch(console.warn);
+
+      fetch('/api/admin/locations', { headers: authHeaders })
+        .then(r => r.json())
+        .then(d => d.success && setLocations(d.locations || []))
+        .catch(console.warn);
+
+      fetch('/api/admin/users', { headers: authHeaders })
+        .then(r => r.json())
+        .then(d => d.success && setUsers(d.users || []))
         .catch(console.warn);
     } catch (err) {
       console.warn('Error loading admin data:', err);
@@ -638,11 +708,12 @@ export default function Admin() {
         </div>
 
         <nav className="admin-nav-menu">
+          <div className="admin-nav-group-label">CRM &amp; Sales</div>
           <button
             className={`admin-nav-item ${activeTab === 'dashboard' ? 'active' : ''}`}
             onClick={() => { setActiveTab('dashboard'); setMobileSidebarOpen(false); }}
           >
-            <FaTachometerAlt /> Dashboard
+            <FaTachometerAlt /> Overview
           </button>
 
           <button
@@ -658,12 +729,77 @@ export default function Admin() {
           </button>
 
           <button
+            className={`admin-nav-item ${activeTab === 'leads' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('leads'); setMobileSidebarOpen(false); }}
+          >
+            <FaUserPlus /> Leads CRM ({leads.length})
+          </button>
+
+          <button
+            className={`admin-nav-item ${activeTab === 'quotations' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('quotations'); setMobileSidebarOpen(false); }}
+          >
+            <FaFileInvoiceDollar /> Quotations ({quotations.length})
+          </button>
+
+          <button
+            className={`admin-nav-item ${activeTab === 'analytics' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('analytics'); setMobileSidebarOpen(false); }}
+          >
+            <FaChartLine /> Sales Analytics
+          </button>
+
+          <div className="admin-nav-group-label">DMC Operations</div>
+          <button
             className={`admin-nav-item ${activeTab === 'packages' ? 'active' : ''}`}
             onClick={() => { setActiveTab('packages'); setMobileSidebarOpen(false); }}
           >
             <FaSuitcase /> Tour Packages ({packagesList.length})
           </button>
 
+          <button
+            className={`admin-nav-item ${activeTab === 'vehicles' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('vehicles'); setMobileSidebarOpen(false); }}
+          >
+            <FaCar /> Vehicles Fleet ({vehicles.length})
+          </button>
+
+          <button
+            className={`admin-nav-item ${activeTab === 'drivers' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('drivers'); setMobileSidebarOpen(false); }}
+          >
+            <FaIdBadge /> Drivers ({drivers.length})
+          </button>
+
+          <button
+            className={`admin-nav-item ${activeTab === 'hotels' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('hotels'); setMobileSidebarOpen(false); }}
+          >
+            <FaHotel /> Partner Hotels ({hotels.length})
+          </button>
+
+          <button
+            className={`admin-nav-item ${activeTab === 'locations' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('locations'); setMobileSidebarOpen(false); }}
+          >
+            <FaMapMarkerAlt /> Locations ({locations.length})
+          </button>
+
+          <button
+            className={`admin-nav-item ${activeTab === 'pricing' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('pricing'); setMobileSidebarOpen(false); }}
+          >
+            <FaRupeeSign /> Price Chart ({pricing.length})
+          </button>
+
+          <button
+            className={`admin-nav-item ${activeTab === 'offers' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('offers'); setMobileSidebarOpen(false); }}
+          >
+            <FaTag /> Offers &amp; Coupons ({offers.length})
+          </button>
+
+          <div className="admin-nav-group-label">Content &amp; System</div>
           <button
             className={`admin-nav-item ${activeTab === 'gallery' ? 'active' : ''}`}
             onClick={() => { setActiveTab('gallery'); setMobileSidebarOpen(false); }}
@@ -683,6 +819,13 @@ export default function Admin() {
             onClick={() => { setActiveTab('contacts'); setMobileSidebarOpen(false); }}
           >
             <FaEnvelope /> Contact Inquiries ({contacts.length})
+          </button>
+
+          <button
+            className={`admin-nav-item ${activeTab === 'users' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('users'); setMobileSidebarOpen(false); }}
+          >
+            <FaUsersCog /> Team Users ({users.length})
           </button>
 
           <button
@@ -741,10 +884,20 @@ export default function Admin() {
               <h2 style={{ margin: 0 }}>
                 {activeTab === 'dashboard' && 'Dashboard Overview'}
                 {activeTab === 'bookings' && 'Tour Bookings & Email Enquiries Desk'}
+                {activeTab === 'leads' && 'CRM Leads & Follow-up Pipeline'}
+                {activeTab === 'quotations' && 'Proforma Quotations & Itinerary Builder'}
+                {activeTab === 'analytics' && 'Sales Analytics & DMC Ecosystem'}
                 {activeTab === 'packages' && 'Tour Package Tariffs & Itineraries'}
+                {activeTab === 'vehicles' && 'Vehicles & Fleet Registry'}
+                {activeTab === 'drivers' && 'Verified Chauffeurs & Drivers'}
+                {activeTab === 'hotels' && 'Partner Hotels & Resorts'}
+                {activeTab === 'locations' && 'Destinations & Pickup Hubs'}
+                {activeTab === 'pricing' && 'Route & Cab Tariff Chart'}
+                {activeTab === 'offers' && 'Promo Coupons & Seasonal Offers'}
                 {activeTab === 'gallery' && 'Real Destination Photography Gallery'}
                 {activeTab === 'blogs' && 'Travel Guides & Tourism Articles'}
                 {activeTab === 'contacts' && 'Contact Us Form Messages'}
+                {activeTab === 'users' && 'Team & Sub-Admin Staff'}
                 {activeTab === 'settings' && 'Email Notifications & Nodemailer Setup'}
               </h2>
               <span className="topbar-breadcrumb">
@@ -779,6 +932,36 @@ export default function Admin() {
             {bookings.filter(b => b.status === 'new').length > 0 && (
               <span className="badge-num">{bookings.filter(b => b.status === 'new').length}</span>
             )}
+          </button>
+          <button
+            className={`admin-mobile-tab-btn ${activeTab === 'leads' ? 'active' : ''}`}
+            onClick={() => setActiveTab('leads')}
+          >
+            <FaUserPlus /> Leads ({leads.length})
+          </button>
+          <button
+            className={`admin-mobile-tab-btn ${activeTab === 'quotations' ? 'active' : ''}`}
+            onClick={() => setActiveTab('quotations')}
+          >
+            <FaFileInvoiceDollar /> Quotes ({quotations.length})
+          </button>
+          <button
+            className={`admin-mobile-tab-btn ${activeTab === 'analytics' ? 'active' : ''}`}
+            onClick={() => setActiveTab('analytics')}
+          >
+            <FaChartLine /> Analytics
+          </button>
+          <button
+            className={`admin-mobile-tab-btn ${activeTab === 'vehicles' ? 'active' : ''}`}
+            onClick={() => setActiveTab('vehicles')}
+          >
+            <FaCar /> Fleet
+          </button>
+          <button
+            className={`admin-mobile-tab-btn ${activeTab === 'hotels' ? 'active' : ''}`}
+            onClick={() => setActiveTab('hotels')}
+          >
+            <FaHotel /> Hotels
           </button>
           <button
             className={`admin-mobile-tab-btn ${activeTab === 'packages' ? 'active' : ''}`}
@@ -833,6 +1016,70 @@ export default function Admin() {
             handleUpdateBookingStatus={handleUpdateBookingStatus}
             handleDeleteBooking={handleDeleteBooking}
             setEditingBooking={setEditingBooking}
+          />
+        )}
+
+        {/* 2B. LEADS CRM TAB */}
+        {activeTab === 'leads' && (
+          <LeadsTab
+            leads={leads}
+            authHeaders={authHeaders}
+            onReload={loadAdminData}
+            onConvertToQuotation={(lead) => {
+              setPrefillQuoteLead(lead);
+              setActiveTab('quotations');
+            }}
+          />
+        )}
+
+        {/* 2C. QUOTATIONS BUILDER & PREVIEW TAB */}
+        {activeTab === 'quotations' && (
+          <QuotationsTab
+            quotations={quotations}
+            packagesList={packagesList}
+            vehicles={vehicles}
+            authHeaders={authHeaders}
+            onReload={loadAdminData}
+            prefillLead={prefillQuoteLead}
+            onClearPrefill={() => setPrefillQuoteLead(null)}
+          />
+        )}
+
+        {/* 2D. SALES ANALYTICS & ECOSYSTEM OVERVIEW TAB */}
+        {activeTab === 'analytics' && (
+          <AnalyticsTab
+            stats={stats || {}}
+            bookings={bookings}
+            leads={leads}
+            quotations={quotations}
+            vehicles={vehicles}
+            hotels={hotels}
+            drivers={drivers}
+          />
+        )}
+
+        {/* 2E. OPERATIONS HUB (Vehicles, Drivers, Hotels, Locations, Pricing, Offers) */}
+        {['vehicles', 'drivers', 'hotels', 'locations', 'pricing', 'offers'].includes(activeTab) && (
+          <OperationsTab
+            section={activeTab}
+            items={
+              activeTab === 'vehicles' ? vehicles :
+              activeTab === 'drivers' ? drivers :
+              activeTab === 'hotels' ? hotels :
+              activeTab === 'locations' ? locations :
+              activeTab === 'pricing' ? pricing : offers
+            }
+            authHeaders={authHeaders}
+            onReload={loadAdminData}
+          />
+        )}
+
+        {/* 2F. TEAM USERS TAB */}
+        {activeTab === 'users' && (
+          <UsersTab
+            users={users}
+            authHeaders={authHeaders}
+            onReload={loadAdminData}
           />
         )}
 

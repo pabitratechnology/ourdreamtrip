@@ -95,12 +95,20 @@ router.get('/stats', requireAdminAuth, (req, res) => {
   const blogs = db.blogs || [];
   const gallery = db.gallery || [];
   const contacts = db.contacts || [];
+  const leads = db.leads || [];
+  const quotations = (db.quotations || []).filter(q => !q.isTrashed);
 
   const totalBookings = bookings.length;
   const newBookings = bookings.filter(b => b.status === 'new').length;
   const confirmedBookings = bookings.filter(b => b.status === 'confirmed').length;
   const totalRevenue = bookings.reduce((sum, b) => sum + (Number(b.estimatedCost) || 0), 0);
   const newContacts = contacts.filter(c => c.status === 'new').length;
+
+  const quotedTotal = quotations.reduce((sum, q) => sum + (Number(q.totalAmount) || 0), 0);
+  const confirmedQuotationRevenue = quotations
+    .filter(q => q.status === 'confirmed')
+    .reduce((sum, q) => sum + (Number(q.totalAmount) || 0), 0);
+  const advanceCollected = quotations.reduce((sum, q) => sum + (Number(q.advancePaid) || 0), 0);
 
   res.json({
     success: true,
@@ -112,7 +120,17 @@ router.get('/stats', requireAdminAuth, (req, res) => {
       totalBlogs: blogs.length,
       totalGallery: gallery.length,
       totalContacts: contacts.length,
-      newContacts
+      newContacts,
+      totalLeads: leads.length,
+      newLeads: leads.filter(l => l.status === 'new').length,
+      totalQuotations: quotations.length,
+      quotedTotal,
+      confirmedQuotationRevenue,
+      advanceCollected,
+      totalVehicles: (db.vehicles || []).length,
+      totalDrivers: (db.drivers || []).length,
+      totalHotels: (db.hotels || []).length,
+      totalOffers: (db.offers || []).length
     }
   });
 });
@@ -598,6 +616,134 @@ router.post('/test-email', requireAdminAuth, async (req, res) => {
       error: `Failed to send test email: ${err.message}`
     });
   }
+});
+
+// ==========================================
+// 7. ROYAL-GRADE CRM, QUOTATIONS & OPERATIONS CRUD
+// ==========================================
+
+/**
+ * Registers standard GET / POST / PUT / PATCH / DELETE routes for an array collection in db.json.
+ */
+function registerCrudRoutes(collectionKey, idPrefix) {
+  router.get(`/${collectionKey}`, requireAdminAuth, (req, res) => {
+    const db = getDb();
+    res.json({ success: true, [collectionKey]: db[collectionKey] || [] });
+  });
+
+  router.post(`/${collectionKey}`, requireAdminAuth, (req, res) => {
+    const db = getDb();
+    if (!Array.isArray(db[collectionKey])) db[collectionKey] = [];
+    const item = {
+      id: `${idPrefix}-${Date.now()}`,
+      ...req.body,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+    db[collectionKey].unshift(item);
+    saveDb(db);
+    res.status(201).json({ success: true, item, [collectionKey]: db[collectionKey] });
+  });
+
+  const handleUpdate = (req, res) => {
+    const { id } = req.params;
+    const db = getDb();
+    const list = db[collectionKey] || [];
+    const idx = list.findIndex(x => String(x.id) === String(id));
+    if (idx === -1) return res.status(404).json({ success: false, error: `${collectionKey} record not found` });
+    list[idx] = { ...list[idx], ...req.body, id: list[idx].id, updatedAt: new Date().toISOString() };
+    saveDb(db);
+    res.json({ success: true, item: list[idx], [collectionKey]: list });
+  };
+
+  router.put(`/${collectionKey}/:id`, requireAdminAuth, handleUpdate);
+  router.patch(`/${collectionKey}/:id`, requireAdminAuth, handleUpdate);
+
+  router.delete(`/${collectionKey}/:id`, requireAdminAuth, (req, res) => {
+    const { id } = req.params;
+    const db = getDb();
+    db[collectionKey] = (db[collectionKey] || []).filter(x => String(x.id) !== String(id));
+    saveDb(db);
+    res.json({ success: true, message: 'Deleted successfully' });
+  });
+}
+
+registerCrudRoutes('leads', 'lead');
+registerCrudRoutes('vehicles', 'veh');
+registerCrudRoutes('drivers', 'drv');
+registerCrudRoutes('hotels', 'htl');
+registerCrudRoutes('offers', 'ofr');
+registerCrudRoutes('pricing', 'prc');
+registerCrudRoutes('locations', 'loc');
+registerCrudRoutes('users', 'usr');
+
+// --- Quotations Manager (with Trash & Restore + Public Share View) ---
+router.get('/quotations/view/:id', (req, res) => {
+  const db = getDb();
+  const q = (db.quotations || []).find(item => String(item.id) === String(req.params.id));
+  if (!q) return res.status(404).json({ success: false, error: 'Quotation not found' });
+  res.json({ success: true, quotation: q });
+});
+
+router.get('/quotations', requireAdminAuth, (req, res) => {
+  const db = getDb();
+  const showTrash = req.query.trash === 'true';
+  const list = (db.quotations || []).filter(q => Boolean(q.isTrashed) === showTrash);
+  res.json({ success: true, quotations: list });
+});
+
+router.post('/quotations', requireAdminAuth, (req, res) => {
+  const db = getDb();
+  if (!Array.isArray(db.quotations)) db.quotations = [];
+  const count = db.quotations.length + 1;
+  const quoteNo = req.body.quoteNo || `ODT-Q-${new Date().getFullYear()}-${String(count).padStart(4, '0')}`;
+  const quotation = {
+    id: `qt-${Date.now()}`,
+    quoteNo,
+    isTrashed: false,
+    status: 'draft',
+    ...req.body,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+  db.quotations.unshift(quotation);
+  saveDb(db);
+  res.status(201).json({ success: true, quotation });
+});
+
+router.put('/quotations/:id', requireAdminAuth, (req, res) => {
+  const db = getDb();
+  const idx = (db.quotations || []).findIndex(q => String(q.id) === String(req.params.id));
+  if (idx === -1) return res.status(404).json({ success: false, error: 'Quotation not found' });
+  db.quotations[idx] = { ...db.quotations[idx], ...req.body, id: db.quotations[idx].id, updatedAt: new Date().toISOString() };
+  saveDb(db);
+  res.json({ success: true, quotation: db.quotations[idx] });
+});
+
+router.delete('/quotations/:id', requireAdminAuth, (req, res) => {
+  const db = getDb();
+  const idx = (db.quotations || []).findIndex(q => String(q.id) === String(req.params.id));
+  if (idx === -1) return res.status(404).json({ success: false, error: 'Quotation not found' });
+  db.quotations[idx].isTrashed = true;
+  db.quotations[idx].trashedAt = new Date().toISOString();
+  saveDb(db);
+  res.json({ success: true, message: 'Moved to trash' });
+});
+
+router.post('/quotations/:id/restore', requireAdminAuth, (req, res) => {
+  const db = getDb();
+  const idx = (db.quotations || []).findIndex(q => String(q.id) === String(req.params.id));
+  if (idx === -1) return res.status(404).json({ success: false, error: 'Quotation not found' });
+  db.quotations[idx].isTrashed = false;
+  saveDb(db);
+  res.json({ success: true, quotation: db.quotations[idx] });
+});
+
+router.delete('/quotations/:id/permanent', requireAdminAuth, (req, res) => {
+  const db = getDb();
+  db.quotations = (db.quotations || []).filter(q => String(q.id) !== String(req.params.id));
+  saveDb(db);
+  res.json({ success: true, message: 'Permanently deleted' });
 });
 
 export default router;

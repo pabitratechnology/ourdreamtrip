@@ -339,6 +339,60 @@ export function getDb() {
   if (!Array.isArray(db.gallery)) db.gallery = [];
   if (!Array.isArray(db.packages)) db.packages = [];
   if (!Array.isArray(db.contacts)) db.contacts = [];
+  if (!Array.isArray(db.leads)) db.leads = [];
+  if (!Array.isArray(db.quotations)) db.quotations = [];
+  if (!Array.isArray(db.vehicles)) {
+    db.vehicles = [
+      { id: 'veh-1', name: 'Maruti Suzuki Swift Dzire AC', category: 'Sedan', capacity: '4+1', ratePerKm: 12, baseFare: 1800, regNumber: 'OD-02-BT-4120', status: 'available' },
+      { id: 'veh-2', name: 'Maruti Suzuki Ertiga AC', category: 'MUV', capacity: '6+1', ratePerKm: 15, baseFare: 2400, regNumber: 'OD-02-CK-7845', status: 'available' },
+      { id: 'veh-3', name: 'Toyota Innova Crysta AC', category: 'Premium SUV', capacity: '7+1', ratePerKm: 19, baseFare: 3200, regNumber: 'OD-02-DM-9012', status: 'available' },
+      { id: 'veh-4', name: 'Toyota Fortuner 4x4 VIP', category: 'Luxury SUV', capacity: '6+1', ratePerKm: 34, baseFare: 5500, regNumber: 'OD-02-VIP-0077', status: 'available' },
+      { id: 'veh-5', name: 'Force Tempo Traveller AC', category: 'Tempo Traveller', capacity: '12+1', ratePerKm: 26, baseFare: 4200, regNumber: 'OD-02-TT-3318', status: 'available' },
+      { id: 'veh-6', name: 'Force Urbania Luxury Van', category: 'Luxury Coach', capacity: '17+1', ratePerKm: 36, baseFare: 6200, regNumber: 'OD-02-UR-8877', status: 'available' },
+      { id: 'veh-7', name: 'Volvo / BharatBenz AC Coach', category: 'Bus / Coach', capacity: '40+1', ratePerKm: 55, baseFare: 12500, regNumber: 'OD-02-VB-5501', status: 'available' }
+    ];
+  }
+  if (!Array.isArray(db.drivers)) {
+    db.drivers = [
+      { id: 'drv-1', name: 'Bikash Chandra Nayak', phone: '+91 94370 11223', licenseNo: 'OD02-20160045123', experience: '10 Years', assignedVehicle: 'Toyota Innova Crysta AC', status: 'available' },
+      { id: 'drv-2', name: 'Suresh Kumar Behera', phone: '+91 98610 44556', licenseNo: 'OD02-20180078910', experience: '8 Years', assignedVehicle: 'Maruti Suzuki Swift Dzire AC', status: 'available' },
+      { id: 'drv-3', name: 'Prakash Mohanty', phone: '+91 99371 77889', licenseNo: 'OD02-20150032198', experience: '12 Years', assignedVehicle: 'Force Urbania Luxury Van', status: 'on_trip' }
+    ];
+  }
+  if (!Array.isArray(db.hotels)) {
+    db.hotels = [
+      { id: 'htl-1', name: 'Mayfair Heritage Puri', city: 'Puri', stars: 4, roomType: 'Deluxe Sea-View', mealPlan: 'CP (Breakfast)', b2bRate: 4800, rackRate: 6500, phone: '+91 6752 227800', status: 'active' },
+      { id: 'htl-2', name: 'Swosti Grand Bhubaneswar', city: 'Bhubaneswar', stars: 4, roomType: 'Executive Room', mealPlan: 'CP (Breakfast)', b2bRate: 3600, rackRate: 5200, phone: '+91 674 2535771', status: 'active' },
+      { id: 'htl-3', name: 'Lotus Eco Resort Konark', city: 'Konark', stars: 3, roomType: 'Eco Cottage', mealPlan: 'MAP (Breakfast + Dinner)', b2bRate: 4200, rackRate: 5800, phone: '+91 6758 236888', status: 'active' },
+      { id: 'htl-4', name: 'Deers Eco Home Daringbadi', city: 'Daringbadi', stars: 3, roomType: 'Pine Valley Suite', mealPlan: 'MAP (Breakfast + Dinner)', b2bRate: 2800, rackRate: 3900, phone: '+91 94370 55443', status: 'active' }
+    ];
+  }
+  if (!Array.isArray(db.offers)) {
+    db.offers = [
+      { id: 'ofr-1', title: 'Early Bird Odisha Golden Triangle', code: 'ODISHA500', discountType: 'flat', discountValue: 500, minOrder: 8000, validUntil: '2027-03-31', active: true },
+      { id: 'ofr-2', title: 'Family Group Holiday Saver', code: 'FAMILY10', discountType: 'percent', discountValue: 10, minOrder: 20000, validUntil: '2027-03-31', active: true }
+    ];
+  }
+  if (!Array.isArray(db.pricing)) {
+    db.pricing = [
+      { id: 'prc-1', route: 'Bhubaneswar Airport → Puri Hotel (Drop)', vehicleType: 'Sedan (Dzire)', distanceKm: 65, oneWayRate: 1600, roundTripRate: 2600, driverBatta: 300, notes: 'Includes toll & parking' },
+      { id: 'prc-2', route: 'Puri – Konark – Puri Sightseeing (Full Day)', vehicleType: 'Innova Crysta', distanceKm: 110, oneWayRate: 2800, roundTripRate: 3400, driverBatta: 400, notes: '8 hrs / 110 km limit' },
+      { id: 'prc-3', route: 'Bhubaneswar – Chilika Satapada – Puri', vehicleType: 'Ertiga AC', distanceKm: 160, oneWayRate: 3200, roundTripRate: 3800, driverBatta: 350, notes: 'Boating extra at actuals' }
+    ];
+  }
+  if (!Array.isArray(db.locations)) {
+    db.locations = [
+      { id: 'loc-1', name: 'Puri Jagannath Dham', district: 'Puri', state: 'Odisha', category: 'Spiritual & Beach', distanceFromBbsr: '60 km' },
+      { id: 'loc-2', name: 'Konark Sun Temple', district: 'Puri', state: 'Odisha', category: 'UNESCO Heritage', distanceFromBbsr: '65 km' },
+      { id: 'loc-3', name: 'Chilika Lake (Satapada)', district: 'Puri', state: 'Odisha', category: 'Lagoon & Dolphins', distanceFromBbsr: '105 km' },
+      { id: 'loc-4', name: 'Daringbadi Hill Station', district: 'Kandhamal', state: 'Odisha', category: 'Hills & Pine Forests', distanceFromBbsr: '250 km' }
+    ];
+  }
+  if (!Array.isArray(db.users)) {
+    db.users = [
+      { id: 'usr-1', name: 'Our Dream Trip Super Admin', username: 'odt_manager', email: 'ourdreamtrip1@gmail.com', phone: '+91 77900 08877', role: 'superadmin', status: 'active', createdAt: '2026-01-01T00:00:00.000Z' }
+    ];
+  }
   if (!db.admin) {
     db.admin = {
       id: 'admin-1',
