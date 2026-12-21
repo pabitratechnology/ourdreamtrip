@@ -404,7 +404,7 @@ export default function QuotationPreview() {
 
   const PageFooter = ({ pageNum }: { pageNum: number }) => (
     <div
-      className="mt-auto pt-4 border-t flex items-center justify-between text-[10px] font-bold uppercase tracking-wider"
+      className="mt-6 pt-3.5 border-t flex items-center justify-between text-[10px] font-bold uppercase tracking-wider"
       style={{ borderColor: theme.border, color: theme.muted }}
     >
       <span>Our Dream Trip - Holidays &amp; Tours &nbsp;|&nbsp; Ref: {displayId}</span>
@@ -472,11 +472,11 @@ export default function QuotationPreview() {
       </div>
 
       {/* ── 4-PAGE A4 EDITORIAL PROPOSAL SHEETS ── */}
-      <div ref={pagesContainerRef} className="max-w-[920px] mx-auto space-y-8 print:space-y-0">
+      <div ref={pagesContainerRef} className="max-w-[920px] mx-auto space-y-6 print:space-y-0">
 
         {/* ==================== PAGE 1 OF 4: COVER, GUEST DOSSIER, HOSPITALITY & FLEET ==================== */}
         <section
-          className="a4-sheet-page relative rounded-2xl shadow-2xl overflow-hidden flex flex-col min-h-[1120px] p-8 sm:p-10 pl-10 sm:pl-12 border print:shadow-none print:rounded-none print:break-after-page"
+          className="a4-sheet-page relative rounded-2xl shadow-2xl overflow-hidden flex flex-col p-6 sm:p-8 pl-9 sm:pl-11 border print:shadow-none print:rounded-none print:break-after-page"
           style={{ backgroundColor: theme.sheetBg, borderColor: theme.border }}
         >
           {/* Left Vertical Brand Accent Strip */}
@@ -608,9 +608,10 @@ export default function QuotationPreview() {
                 <div className="flex justify-between"><span style={{ color: theme.muted }}>Plate / Class</span><strong style={{ color: theme.primary }}>{vehicleNumber}</strong></div>
                 <div className="flex justify-between"><span style={{ color: theme.muted }}>Chauffeur</span><strong style={{ color: theme.primary }}>{driverName}</strong></div>
                 <div className="flex justify-between"><span style={{ color: theme.muted }}>Driver Helpline</span><strong style={{ color: theme.primary }}>{driverPhone}</strong></div>
-                {(q.kmLimit || q.extraKmRate) && (
+                {q.driverLicense && <div className="flex justify-between"><span style={{ color: theme.muted }}>License / Exp</span><strong style={{ color: theme.primary }}>{q.driverLicense} {q.driverExperience ? `(${q.driverExperience})` : ''}</strong></div>}
+                {(q.kmLimit || q.extraKmRate || q.rentalLocationNote) && (
                   <p className="text-[11px] pt-1 border-t" style={{ color: theme.muted, borderColor: theme.border }}>
-                    KM Limit: {q.kmLimit || 'As per plan'} {q.extraKmRate ? `• Extra KM: ₹${q.extraKmRate}/km` : ''}
+                    KM Limit: {q.kmLimit || 'As per plan'} {q.extraKmRate ? `• Extra KM: ₹${q.extraKmRate}/km` : ''} {q.rentalLocationNote ? `• ${q.rentalLocationNote}` : ''}
                   </p>
                 )}
               </div>
@@ -622,7 +623,7 @@ export default function QuotationPreview() {
 
         {/* ==================== PAGE 2 OF 4: DAY-WISE CURATED ITINERARY ==================== */}
         <section
-          className="a4-sheet-page relative rounded-2xl shadow-2xl overflow-hidden flex flex-col min-h-[1120px] p-8 sm:p-10 pl-10 sm:pl-12 border print:shadow-none print:rounded-none print:break-after-page"
+          className="a4-sheet-page relative rounded-2xl shadow-2xl overflow-hidden flex flex-col p-6 sm:p-8 pl-9 sm:pl-11 border print:shadow-none print:rounded-none print:break-after-page"
           style={{ backgroundColor: theme.sheetBg, borderColor: theme.border }}
         >
           <div className="absolute left-0 top-0 bottom-0 w-2.5" style={{ background: theme.accentBar }} />
@@ -698,7 +699,7 @@ export default function QuotationPreview() {
 
         {/* ==================== PAGE 3 OF 4: INVESTMENT LEDGER & INCLUSIONS/EXCLUSIONS ==================== */}
         <section
-          className="a4-sheet-page relative rounded-2xl shadow-2xl overflow-hidden flex flex-col min-h-[1120px] p-8 sm:p-10 pl-10 sm:pl-12 border print:shadow-none print:rounded-none print:break-after-page"
+          className="a4-sheet-page relative rounded-2xl shadow-2xl overflow-hidden flex flex-col p-6 sm:p-8 pl-9 sm:pl-11 border print:shadow-none print:rounded-none print:break-after-page"
           style={{ backgroundColor: theme.sheetBg, borderColor: theme.border }}
         >
           <div className="absolute left-0 top-0 bottom-0 w-2.5" style={{ background: theme.accentBar }} />
@@ -805,7 +806,7 @@ export default function QuotationPreview() {
 
         {/* ==================== PAGE 4 OF 4: PAYMENT DESK, TERMS, SIGNATORY & LEGAL HQ ==================== */}
         <section
-          className="a4-sheet-page relative rounded-2xl shadow-2xl overflow-hidden flex flex-col min-h-[1120px] p-8 sm:p-10 pl-10 sm:pl-12 border print:shadow-none print:rounded-none"
+          className="a4-sheet-page relative rounded-2xl shadow-2xl overflow-hidden flex flex-col p-6 sm:p-8 pl-9 sm:pl-11 border print:shadow-none print:rounded-none"
           style={{ backgroundColor: theme.sheetBg, borderColor: theme.border }}
         >
           <div className="absolute left-0 top-0 bottom-0 w-2.5" style={{ background: theme.accentBar }} />
