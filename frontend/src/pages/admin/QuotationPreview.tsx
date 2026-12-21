@@ -505,7 +505,11 @@ export default function QuotationPreview() {
       </div>
 
       {/* ── 4-PAGE A4 PROPOSAL DECK ── */}
-      <div ref={pagesContainerRef} className="max-w-[920px] mx-auto space-y-5 print:space-y-0">
+      <div
+        ref={pagesContainerRef}
+        className="max-w-[920px] mx-auto space-y-5 print:space-y-0 tabular-nums"
+        style={{ fontFamily: "'Outfit', 'Poppins', sans-serif" }}
+      >
 
         {/* ==================== PAGE 1 OF 4 ==================== */}
         <section
@@ -574,14 +578,17 @@ export default function QuotationPreview() {
             </div>
           </div>
 
-          {/* Personalized Greeting */}
-          <div className="mb-5 text-xs space-y-2 leading-relaxed" style={{ color: theme.muted }}>
+          {/* Personalized Executive Greeting */}
+          <div className="mb-5 rounded-2xl p-4 sm:p-5 border-l-4 text-xs space-y-1.5 leading-relaxed" style={{ borderColor: theme.border, borderLeftColor: theme.accent, backgroundColor: theme.warmSoft, color: theme.muted }}>
             <p className="text-sm font-black" style={{ color: theme.primary }}>Dear {q.guestName || 'Valued Guest'},</p>
-            <p className="font-extrabold" style={{ color: theme.accent }}>Greetings from OUR DREAM TRIP !!!</p>
+            <p className="font-extrabold uppercase tracking-wider text-[10px]" style={{ color: theme.accent }}>
+              Warm Greetings from Our Dream Trip — Your Trusted DMC for Odisha &amp; Incredible India
+            </p>
             <p>
-              Thank you for your enquiry with us. Please find enclosed our quotation for your requested Cab / Coach / Hotel / Tour Package ({q.packageTitle || q.destination || 'Odisha Holiday'}).
-              Kindly note that sharing of a quotation does not imply reservation or confirmation of the services. All bookings are subject to availability at the time of confirmation.
-              To confirm the booking, please proceed by making the advance payment through our official bank account or UPI desk. Upon receipt of payment, we shall issue the confirmation immediately.
+              Thank you for choosing <strong>Our Dream Trip</strong>. Please find enclosed your tailor-made travel proposal for{' '}
+              <strong style={{ color: theme.primary }}>{q.packageTitle || q.destination || 'your upcoming Odisha & India holiday'}</strong>.
+              Every hotel, sanitized AC vehicle, and sightseeing milestone is curated for safety, comfort, and 100% transparent billing.
+              This quotation is valid for 7 days (subject to room &amp; fleet availability); your booking is guaranteed immediately upon receipt of the advance deposit via our official UPI or bank desk.
             </p>
           </div>
 
@@ -840,11 +847,11 @@ export default function QuotationPreview() {
             </div>
 
             <div className="rounded-xl p-4 border text-[11px]" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
-              <h5 className="font-black uppercase mb-2" style={{ color: theme.primary }}>Payment Policy</h5>
+              <h5 className="font-black uppercase mb-2" style={{ color: theme.primary }}>Booking &amp; Payment Terms</h5>
               <ul className="space-y-1.5" style={{ color: theme.muted }}>
-                <li>• Minimum <strong>₹{advanceRequired.toLocaleString('en-IN')}.00</strong> Advance Deposit required to confirm booking.</li>
-                <li>• Estimated Net Balance of <strong>₹{balanceDue.toLocaleString('en-IN')}.00</strong> payable upon guest pickup.</li>
-                <li>• All toll &amp; parking covered as per itinerary.</li>
+                <li>• <strong>₹{advanceRequired.toLocaleString('en-IN')}.00</strong> advance deposit confirms hotels &amp; dedicated cab.</li>
+                <li>• Balance <strong>₹{balanceDue.toLocaleString('en-IN')}.00</strong> payable 7 days prior or upon arrival pickup.</li>
+                <li>• Free rescheduling available up to 7 days before journey start.</li>
               </ul>
             </div>
           </div>
@@ -918,46 +925,45 @@ export default function QuotationPreview() {
             </div>
           </div>
 
-          {/* 3-Column: Important Payment Terms | General Guidelines | Cancellation & Refund Schedule */}
+          {/* 3-Column: Payment Safeguards | Service Guidelines | Cancellation & Refund Policy */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5 text-[11px]">
             <div className="rounded-2xl p-4 border space-y-2" style={{ borderColor: theme.border }}>
-              <h5 className="font-black uppercase text-xs" style={{ color: theme.primary }}>💳 Important Payment Terms</h5>
+              <h5 className="font-black uppercase text-xs" style={{ color: theme.primary }}>💳 Payment Safeguards</h5>
               <ul className="space-y-1.5" style={{ color: theme.muted }}>
-                <li><strong className="text-rose-600">• No Cash:</strong> No cash transactions are permitted under any circumstances.</li>
-                <li><strong className="text-amber-700">• Staff Pay Prohibited:</strong> Direct payments to drivers or helpers are prohibited.</li>
-                <li><strong style={{ color: theme.primary }}>• Official Account:</strong> Payments are valid only when credited to Our Dream Trip official account or UPI.</li>
-                <li><strong style={{ color: theme.primary }}>• Invoice Ref:</strong> Kindly mention Quotation Ref <strong>{displayId}</strong> when paying.</li>
+                <li><strong style={{ color: theme.primary }}>• Official Channels Only:</strong> Valid only when paid to Our Dream Trip UPI (<span className="font-mono">7790008877@ybl</span>) or bank account.</li>
+                <li><strong className="text-rose-600">• No Cash to Drivers:</strong> Direct cash settlements with drivers or field staff are strictly prohibited.</li>
+                <li><strong style={{ color: theme.primary }}>• Instant Receipt:</strong> Quote Ref <strong>{displayId}</strong> must be mentioned for immediate voucher issuance.</li>
+                <li><strong style={{ color: theme.primary }}>• Zero Hidden Fees:</strong> All quoted tolls, state permits &amp; driver allowances are transparently itemized.</li>
               </ul>
             </div>
 
             <div className="rounded-2xl p-4 border space-y-2" style={{ borderColor: theme.border }}>
-              <h5 className="font-black uppercase text-xs" style={{ color: theme.primary }}>📌 General Guidelines &amp; Terms</h5>
+              <h5 className="font-black uppercase text-xs" style={{ color: theme.primary }}>📌 Service &amp; Travel Guidelines</h5>
               <ul className="space-y-1.5" style={{ color: theme.muted }}>
-                <li><strong style={{ color: theme.primary }}>• Hotel Schedule:</strong> Check-in 11:00 AM &amp; Check-out 08:00 AM at Puri.</li>
-                <li><strong style={{ color: theme.primary }}>• Vehicle Duty:</strong> 12 Hours per day disposal basis. Standing A/C strictly prohibited while parked.</li>
-                <li><strong style={{ color: theme.primary }}>• Private Fleet:</strong> Dedicated vehicle exclusively for your group.</li>
-                <li><strong style={{ color: theme.primary }}>• Closed Days:</strong> Nandankanan Zoo &amp; State Museums remain CLOSED on Mondays.</li>
+                <li><strong style={{ color: theme.primary }}>• Hotel Timings:</strong> Standard Check-in 12:00 PM &amp; Check-out 10:00 AM (coastal resorts may follow 11 AM / 8 AM).</li>
+                <li><strong style={{ color: theme.primary }}>• Sanitized Fleet:</strong> Dedicated AC vehicle with police-verified chauffeur (12 hrs/day duty; standing A/C off while parked).</li>
+                <li><strong style={{ color: theme.primary }}>• Sightseeing Closures:</strong> Nandankanan Zoo &amp; State Museums remain closed on Mondays.</li>
+                <li><strong style={{ color: theme.primary }}>• Temple Darshan:</strong> Traditional modest attire recommended for Puri Jagannath &amp; Lingaraj Temples.</li>
               </ul>
             </div>
 
             <div className="rounded-2xl p-4 border space-y-2" style={{ borderColor: theme.border }}>
-              <h5 className="font-black uppercase text-xs" style={{ color: theme.primary }}>🗓️ Cancellation &amp; Refund Schedule</h5>
+              <h5 className="font-black uppercase text-xs" style={{ color: theme.primary }}>🗓️ Cancellation &amp; Refund Policy</h5>
               <div className="space-y-1.5">
                 {[
-                  ['45 Days prior to arrival:', '30% Deduction'],
-                  ['30 Days prior to arrival:', '45% Deduction'],
-                  ['15 Days prior to arrival:', '60% Deduction'],
-                  ['07 Days prior to arrival:', '75% Deduction'],
-                  ['03 Days prior to arrival:', '100% Deduction (No Refund)']
+                  ['15+ Days Prior to Arrival', '100% Full Refund'],
+                  ['7 – 14 Days Prior', '20% Retention'],
+                  ['3 – 6 Days Prior', '50% Retention'],
+                  ['Under 48 Hrs / No-Show', 'Non-Refundable']
                 ].map(([d, r], i) => (
                   <div key={i} className="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-amber-50/70 border border-amber-100 text-[10px]">
                     <span className="font-semibold text-slate-700">{d}</span>
-                    <strong className="text-amber-900 text-right">{r}</strong>
+                    <strong className={i === 0 ? 'text-emerald-700 text-right' : 'text-amber-900 text-right'}>{r}</strong>
                   </div>
                 ))}
               </div>
               <p className="text-[9px] italic pt-1" style={{ color: theme.muted }}>
-                Cancellation notices must be submitted in writing. Disputes subject to Odisha jurisdiction.
+                Free date rescheduling up to 7 days prior (subject to tariff difference). Written cancellation requests processed within 5–7 working days; Odisha jurisdiction applies.
               </p>
             </div>
           </div>
