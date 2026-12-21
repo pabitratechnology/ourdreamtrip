@@ -105,6 +105,8 @@ interface Quotation {
   agencyContactPerson?: string;
   agencyPhone?: string;
   baseAmount?: number;
+  totalAmount?: number;
+  itineraryDescription?: string;
   vehicleType?: string;
   hotelCategory?: string;
 }
@@ -307,7 +309,12 @@ export default function QuotationPreview() {
     );
   }
 
-  const itinerary = safeJSON(q.itinerary) as ItineraryDay[];
+  const rawItinerary = safeJSON(q.itinerary) as ItineraryDay[];
+  const itinerary: ItineraryDay[] = rawItinerary.length > 0
+    ? rawItinerary
+    : (q.itineraryDescription
+        ? [{ date: q.pickupDate || '', title: q.packageTitle || q.destination || 'Tour Itinerary', description: q.itineraryDescription }]
+        : []);
   const hotels = safeJSON(q.hotelDetails) as HotelItem[];
   const inclusions = safeJSON(q.inclusions) as string[];
   const exclusions = safeJSON(q.exclusions) as string[];
@@ -316,7 +323,7 @@ export default function QuotationPreview() {
 
   const computedSubtotal = rates.length > 0
     ? rates.reduce((sum, r) => sum + (Number(r.qty) || 1) * (Number(r.rate) || 0), 0)
-    : Number(q.baseAmount) || 0;
+    : (Number(q.baseAmount) || Number(q.totalAmount) || 0);
 
   const subtotal = q.manualSubtotalOverride !== undefined && q.manualSubtotalOverride !== ''
     ? Number(q.manualSubtotalOverride)
@@ -502,42 +509,43 @@ export default function QuotationPreview() {
 
         {/* ==================== PAGE 1 OF 4 ==================== */}
         <section
-          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-7 sm:p-9 border-t-4 border print:shadow-none print:rounded-none print:break-after-page"
-          style={{ backgroundColor: theme.sheetBg, borderColor: theme.border, borderTopColor: theme.accent }}
+          className="a4-sheet-page relative rounded-3xl shadow-2xl overflow-hidden p-7 sm:p-9 border print:shadow-none print:rounded-none print:break-after-page"
+          style={{ backgroundColor: theme.sheetBg, borderColor: theme.border }}
         >
-          {/* Dark Ocean-Sapphire Top Banner */}
-          <div className="rounded-2xl p-5 sm:p-6 text-white mb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border border-amber-400/30" style={{ background: theme.bannerBg }}>
-            <div className="flex items-center gap-4">
-              <img src="/images/logo.png" alt="Our Dream Trip" className="w-16 h-16 rounded-2xl bg-white p-1 object-contain shadow-md shrink-0" crossOrigin="anonymous" />
+          {/* Top Signature Accent Bar */}
+          <div className="absolute top-0 left-0 right-0 h-2" style={{ background: 'linear-gradient(90deg, #06245f 0%, #0d9488 50%, #f59e0b 100%)' }} />
+
+          {/* Luxury Glassmorphic Ribbon Hero Header */}
+          <div className="rounded-3xl p-6 sm:p-7 text-white mb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative overflow-hidden shadow-xl" style={{ background: theme.bannerBg }}>
+            <div className="absolute -right-12 -bottom-12 w-48 h-48 rounded-full bg-amber-400/10 pointer-events-none" />
+            <div className="flex items-center gap-4 relative z-10">
+              <img src="/images/logo.png" alt="Our Dream Trip" className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 object-contain shadow-lg ring-2 ring-amber-400/60 shrink-0" crossOrigin="anonymous" />
               <div>
-                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">OUR DREAM TRIP</h1>
-                <p className="text-[11px] font-extrabold text-amber-300 uppercase tracking-widest">Holidays &amp; Tours · DMC for Odisha &amp; India</p>
-                <p className="text-[10px] text-blue-100/80 mt-0.5">Govt. Regd. Tour Operator • +91 77900 08877</p>
+                <span className="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-[9px] font-black uppercase tracking-widest mb-1">
+                  {isConfirmed ? 'CONFIRMED BOOKING VOUCHER' : 'OFFICIAL TOUR PROPOSAL'}
+                </span>
+                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">OUR DREAM TRIP</h1>
+                <p className="text-[11px] font-bold text-teal-200 uppercase tracking-wider">Holidays &amp; Tours · DMC for Odisha &amp; India</p>
+                <p className="text-[10px] text-blue-100/80 mt-0.5">Govt. Regd. Tour Operator • +91 77900 08877 • www.ourdreamtrip.com</p>
               </div>
             </div>
 
-            <div className="text-left lg:text-center">
-              <span className="text-[10px] font-black uppercase tracking-widest text-amber-300 block">
-                {isConfirmed ? 'OFFICIAL BOOKING CONFIRMATION' : 'OFFICIAL TOUR PROPOSAL'}
-              </span>
-              <strong className="text-lg sm:text-xl font-black tracking-wide text-white uppercase block">
-                {q.quotationType || 'TOUR PACKAGE'}
-              </strong>
-              <span className="text-[10px] text-white/75 uppercase tracking-widest">Quotation Document</span>
-            </div>
-
-            <div className="bg-white/10 border border-white/20 rounded-xl p-3 text-right min-w-[180px] space-y-1 text-[10px]">
-              <div className="border-b border-white/15 pb-1">
-                <span className="text-amber-300 font-bold uppercase block text-[8px]">Quotation Ref</span>
+            <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 text-right min-w-[205px] space-y-1.5 text-[10px] relative z-10">
+              <div className="flex justify-between gap-4 border-b border-white/15 pb-1">
+                <span className="text-amber-300 font-bold uppercase">Quotation Ref</span>
                 <strong className="font-mono text-white">{displayId}</strong>
               </div>
-              <div className="border-b border-white/15 pb-1">
-                <span className="text-amber-300 font-bold uppercase block text-[8px]">Document Date</span>
+              <div className="flex justify-between gap-4 border-b border-white/15 pb-1">
+                <span className="text-amber-300 font-bold uppercase">Document Date</span>
                 <strong className="text-white">{new Date(q.createdAt || Date.now()).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}</strong>
               </div>
-              <div>
-                <span className="text-amber-300 font-bold uppercase block text-[8px]">Prepared For</span>
+              <div className="flex justify-between gap-4 border-b border-white/15 pb-1">
+                <span className="text-amber-300 font-bold uppercase">Prepared For</span>
                 <strong className="text-white">{q.guestName || 'Valued Guest'}</strong>
+              </div>
+              <div className="flex justify-between items-baseline gap-4 pt-0.5">
+                <span className="text-teal-200 font-bold uppercase">Total Quote</span>
+                <strong className="text-base font-black text-amber-300">₹{grandTotal.toLocaleString('en-IN')}</strong>
               </div>
             </div>
           </div>
@@ -658,57 +666,60 @@ export default function QuotationPreview() {
             TOUR ITINERARY — {q.packageTitle || q.destination || 'CUSTOMIZED ODISHA CIRCUIT'}
           </h3>
 
-          <div className="space-y-4">
+          <div className="space-y-4 relative before:absolute before:left-5 before:top-4 before:bottom-4 before:w-0.5 before:bg-gradient-to-b before:from-blue-900 before:to-amber-500">
             {itinerary.length > 0 ? itinerary.map((day, idx) => (
-              <div key={idx} className="rounded-2xl border overflow-hidden" style={{ borderColor: theme.border }}>
-                <div className="px-4 py-3 text-white flex flex-wrap items-center justify-between gap-2" style={{ backgroundColor: theme.barBg }}>
-                  <div className="flex items-center gap-3">
-                    <span className="px-2 py-1 rounded-md bg-white/15 text-amber-300 text-xs font-black font-mono">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
+              <div key={idx} className="relative pl-14">
+                <div
+                  className="absolute left-0 top-2 w-10 h-10 rounded-full flex items-center justify-center text-xs font-black text-white shadow-lg ring-4 ring-white"
+                  style={{ background: theme.bannerBg }}
+                >
+                  {String(idx + 1).padStart(2, '0')}
+                </div>
+                <div className="rounded-2xl border overflow-hidden shadow-xs" style={{ borderColor: theme.border }}>
+                  <div className="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b" style={{ backgroundColor: theme.accentSoft, borderColor: theme.border }}>
                     <div>
-                      {day.date && <span className="text-[9px] font-bold uppercase tracking-widest text-amber-300 block">DAY {idx + 1} · {day.date}</span>}
-                      <h4 className="text-xs sm:text-sm font-black uppercase tracking-wide text-white">
+                      {day.date && <span className="text-[9px] font-black uppercase tracking-widest block" style={{ color: theme.accent }}>DAY {idx + 1} · {day.date}</span>}
+                      <h4 className="text-xs sm:text-sm font-black uppercase tracking-wide" style={{ color: theme.primary }}>
                         {day.title || `Day ${idx + 1} Sightseeing`}
                       </h4>
                     </div>
-                  </div>
-                  <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[10px] font-bold text-amber-200 inline-flex items-center gap-1">
-                    <Clock size={11} /> {day.pickupTime || '09:00 AM'} – {day.dropTime || '07:00 PM'}
-                  </span>
-                </div>
-                <div className="p-4 text-xs space-y-2" style={{ backgroundColor: theme.sheetBg }}>
-                  <div className="flex flex-wrap gap-2 items-center">
-                    <span className="px-2.5 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-900 text-[10px] font-black uppercase">
-                      🌅 Sightseeing &amp; Transfers
+                    <span className="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[10px] font-bold inline-flex items-center gap-1" style={{ color: theme.primary }}>
+                      <Clock size={11} style={{ color: theme.accent }} /> {day.pickupTime || '09:00 AM'} – {day.dropTime || '07:00 PM'}
                     </span>
-                    {day.stay && (
-                      <span className="px-2.5 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-blue-900 text-[10px] font-bold inline-flex items-center gap-1">
-                        <BedDouble size={11} /> {day.stay}
+                  </div>
+                  <div className="p-4 text-xs space-y-2" style={{ backgroundColor: theme.sheetBg }}>
+                    <div className="flex flex-wrap gap-2 items-center">
+                      <span className="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-[10px] font-black uppercase">
+                        🌅 Sightseeing &amp; Transfers
                       </span>
+                      {day.stay && (
+                        <span className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-[10px] font-bold inline-flex items-center gap-1">
+                          <BedDouble size={11} /> {day.stay}
+                        </span>
+                      )}
+                      {day.meals && (
+                        <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-[10px] font-bold inline-flex items-center gap-1">
+                          <Utensils size={11} /> {day.meals}
+                        </span>
+                      )}
+                    </div>
+                    {day.description && (
+                      <p className="leading-relaxed whitespace-pre-line" style={{ color: theme.muted }}>{day.description}</p>
                     )}
-                    {day.meals && (
-                      <span className="px-2.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-900 text-[10px] font-bold inline-flex items-center gap-1">
-                        <Utensils size={11} /> {day.meals}
-                      </span>
+                    {Array.isArray(day.locations) && day.locations.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 pt-2 border-t" style={{ borderColor: theme.border }}>
+                        {day.locations.map((loc, lIdx) => (
+                          <span key={lIdx} className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold">
+                            📍 {loc.name}
+                          </span>
+                        ))}
+                      </div>
                     )}
                   </div>
-                  {day.description && (
-                    <p className="leading-relaxed whitespace-pre-line" style={{ color: theme.muted }}>{day.description}</p>
-                  )}
-                  {Array.isArray(day.locations) && day.locations.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 pt-2 border-t" style={{ borderColor: theme.border }}>
-                      {day.locations.map((loc, lIdx) => (
-                        <span key={lIdx} className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">
-                          📍 {loc.name}
-                        </span>
-                      ))}
-                    </div>
-                  )}
                 </div>
               </div>
             )) : (
-              <p className="text-xs py-6 text-center" style={{ color: theme.muted }}>Custom itinerary will be coordinated upon confirmation.</p>
+              <p className="text-xs py-6 text-center pl-0" style={{ color: theme.muted }}>Custom itinerary will be coordinated upon confirmation.</p>
             )}
           </div>
 
