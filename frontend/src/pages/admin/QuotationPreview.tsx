@@ -4,7 +4,7 @@ import {
   ArrowLeft, Copy, CheckCircle, Send, Printer, Download, Mail,
   Users, Clock, BedDouble, FileText, Compass, Check, X,
   Building2, Utensils, Car, Phone, MapPin, ShieldCheck, Calendar,
-  CreditCard, Sparkles, MessageCircle
+  CreditCard, Sparkles, MessageCircle, AlertTriangle, QrCode
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '../../context/AuthContext';
@@ -80,6 +80,7 @@ interface Quotation {
   manualDiscountOverride?: number | string;
   manualTaxOverride?: number | string;
   advancePaid?: number;
+  advancePercent?: number;
   paymentMode?: string;
   paymentRef?: string;
   paymentDate?: string;
@@ -118,6 +119,29 @@ const safeJSON = (s: any): any[] => {
   } catch {
     return [];
   }
+};
+
+const numberToIndianWords = (num: number): string => {
+  const n = Math.round(Math.max(0, Number(num) || 0));
+  if (n === 0) return 'ZERO RUPEES ONLY';
+  const ones = ['', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE', 'TEN', 'ELEVEN', 'TWELVE', 'THIRTEEN', 'FOURTEEN', 'FIFTEEN', 'SIXTEEN', 'SEVENTEEN', 'EIGHTEEN', 'NINETEEN'];
+  const tens = ['', '', 'TWENTY', 'THIRTY', 'FORTY', 'FIFTY', 'SIXTY', 'SEVENTY', 'EIGHTY', 'NINETY'];
+  const twoDigits = (x: number) => x < 20 ? ones[x] : `${tens[Math.floor(x / 10)]}${x % 10 ? ' ' + ones[x % 10] : ''}`.trim();
+  const threeDigits = (x: number) => {
+    const h = Math.floor(x / 100);
+    const r = x % 100;
+    return `${h ? ones[h] + ' HUNDRED' : ''}${h && r ? ' ' : ''}${r ? twoDigits(r) : ''}`.trim();
+  };
+  const crore = Math.floor(n / 10000000);
+  const lakh = Math.floor((n % 10000000) / 100000);
+  const thousand = Math.floor((n % 100000) / 1000);
+  const rest = n % 1000;
+  const parts: string[] = [];
+  if (crore) parts.push(`${twoDigits(crore)} CRORE`);
+  if (lakh) parts.push(`${twoDigits(lakh)} LAKH`);
+  if (thousand) parts.push(`${twoDigits(thousand)} THOUSAND`);
+  if (rest) parts.push(threeDigits(rest));
+  return `${parts.join(' ')} RUPEES ONLY`;
 };
 
 const getRepresentativeDetails = (name?: string) => {
@@ -167,23 +191,25 @@ const PAGE_THEMES = {
     label: '🌊 Ocean Sapphire & Gold',
     shellBg: '#e2e8f0',
     sheetBg: '#ffffff',
-    accentBar: 'linear-gradient(180deg, #031538 0%, #06245f 60%, #f59e0b 100%)',
-    headerBg: '#06245f',
+    bannerBg: 'linear-gradient(135deg, #031538 0%, #06245f 55%, #0d3885 100%)',
+    barBg: '#06245f',
     accent: '#f59e0b',
-    accentSoft: '#fffbeb',
+    accentSoft: '#f0f7ff',
+    warmSoft: '#fffbeb',
     primary: '#06245f',
     muted: '#64748b',
-    border: '#e2e8f0',
+    border: '#dbeafe',
     isDark: false
   },
   temple_gold: {
     label: '🛕 Konark Temple Gold',
     shellBg: '#fef3c7',
     sheetBg: '#fffdf9',
-    accentBar: 'linear-gradient(180deg, #78350f 0%, #b45309 60%, #f59e0b 100%)',
-    headerBg: '#78350f',
+    bannerBg: 'linear-gradient(135deg, #451a03 0%, #78350f 60%, #b45309 100%)',
+    barBg: '#78350f',
     accent: '#d97706',
-    accentSoft: '#fef3c7',
+    accentSoft: '#fffbeb',
+    warmSoft: '#fef3c7',
     primary: '#451a03',
     muted: '#78716c',
     border: '#fde68a',
@@ -193,10 +219,11 @@ const PAGE_THEMES = {
     label: '🌿 Chilika Emerald',
     shellBg: '#d1fae5',
     sheetBg: '#ffffff',
-    accentBar: 'linear-gradient(180deg, #022c22 0%, #065f46 60%, #10b981 100%)',
-    headerBg: '#064e3b',
+    bannerBg: 'linear-gradient(135deg, #022c22 0%, #064e3b 60%, #047857 100%)',
+    barBg: '#064e3b',
     accent: '#10b981',
     accentSoft: '#ecfdf5',
+    warmSoft: '#f0fdf4',
     primary: '#064e3b',
     muted: '#475569',
     border: '#a7f3d0',
@@ -206,10 +233,11 @@ const PAGE_THEMES = {
     label: '🖤 Obsidian Executive',
     shellBg: '#020617',
     sheetBg: '#0f172a',
-    accentBar: 'linear-gradient(180deg, #09090b 0%, #1e293b 60%, #fbbf24 100%)',
-    headerBg: '#1e293b',
+    bannerBg: 'linear-gradient(135deg, #09090b 0%, #18181b 60%, #27272a 100%)',
+    barBg: '#1e293b',
     accent: '#fbbf24',
     accentSoft: '#1e293b',
+    warmSoft: '#1e293b',
     primary: '#f8fafc',
     muted: '#94a3b8',
     border: '#334155',
@@ -258,7 +286,7 @@ export default function QuotationPreview() {
       <div className="min-h-screen bg-slate-100 flex items-center justify-center p-6">
         <div className="bg-white rounded-3xl p-8 shadow-xl text-center space-y-3">
           <div className="w-10 h-10 border-4 border-amber-500 border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="font-bold text-slate-700 text-sm">Preparing 4-Page Executive Proposal...</p>
+          <p className="font-bold text-slate-700 text-sm">Loading 4-Page Executive Proposal...</p>
         </div>
       </div>
     );
@@ -284,7 +312,6 @@ export default function QuotationPreview() {
   const inclusions = safeJSON(q.inclusions) as string[];
   const exclusions = safeJSON(q.exclusions) as string[];
   const rates = safeJSON(q.rates) as RateItem[];
-  const paymentHistory = safeJSON(q.paymentHistory);
   const rep = getRepresentativeDetails(q.representative);
 
   const computedSubtotal = rates.length > 0
@@ -305,20 +332,22 @@ export default function QuotationPreview() {
 
   const taxable = Math.max(0, subtotal - discount);
   const gstRate = Number(q.gstRate ?? 5);
+  const halfGst = gstRate / 2;
   const gstAmount = q.manualTaxOverride !== undefined && q.manualTaxOverride !== ''
     ? Number(q.manualTaxOverride)
     : Math.round((taxable * gstRate) / 100);
+  const cgstAmount = Math.round(gstAmount / 2);
+  const sgstAmount = gstAmount - cgstAmount;
 
   const grandTotal = taxable + gstAmount;
-  const advancePaid = Number(q.advancePaid) || 0;
-  const balanceDue = Math.max(0, grandTotal - advancePaid);
+  const advanceRequired = Number(q.advancePaid) > 0
+    ? Number(q.advancePaid)
+    : Math.round((grandTotal * (Number(q.advancePercent) || 35)) / 100);
+  const balanceDue = Math.max(0, grandTotal - advanceRequired);
 
   const isConfirmed = q.status === 'confirmed';
   const displayId = q.quoteNo || q.id;
-  const driverName = q.customDriverName || q.driverName || 'Assigned Prior to Departure';
-  const driverPhone = q.customDriverPhone || q.driverPhone || '+91 77900 08877';
   const vehicleModel = q.customVehicleModel || q.driverCabType || q.vehicleType || (rates[0]?.cabName) || 'Sanitized Private AC Cab';
-  const vehicleNumber = q.customVehicleNumber || q.driverCabNo || 'Verified Commercial Plate';
   const totalPages = 4;
 
   const handleCopyLink = () => {
@@ -334,10 +363,10 @@ export default function QuotationPreview() {
       `Dear *${q.guestName}*,\n` +
       `Package: *${q.packageTitle || q.destination || 'Custom Odisha Tour'}*\n` +
       `Duration: ${q.durationDays || itinerary.length || 1} Days | Guests: ${q.paxCount || 2} Pax\n` +
-      `Total Investment: *₹${grandTotal.toLocaleString('en-IN')}* (incl. GST)\n` +
-      (advancePaid > 0 ? `Advance Paid: ₹${advancePaid.toLocaleString('en-IN')} | Balance Due: ₹${balanceDue.toLocaleString('en-IN')}\n` : '') +
+      `Total Package Value: *₹${grandTotal.toLocaleString('en-IN')}* (incl. GST)\n` +
+      `Advance Deposit: ₹${advanceRequired.toLocaleString('en-IN')} | Balance on Pickup: ₹${balanceDue.toLocaleString('en-IN')}\n` +
       `\nView Full 4-Page Proposal:\n${window.location.href}\n\n` +
-      `Desk: +91 77900 08877 | www.ourdreamtrip.com`
+      `Helpline: +91 77900 08877 | www.ourdreamtrip.com`
     );
     window.open(waNum ? `https://wa.me/${waNum}?text=${msg}` : `https://wa.me/?text=${msg}`, '_blank');
   };
@@ -369,7 +398,7 @@ export default function QuotationPreview() {
   const handleDownloadPdf = async () => {
     if (!pagesContainerRef.current) return;
     setDownloadingPdf(true);
-    toast.loading('Exporting 4-Page A4 PDF...', { id: 'pdf-gen' });
+    toast.loading('Generating 4-Page A4 PDF...', { id: 'pdf-gen' });
     try {
       const [{ default: html2canvas }, { default: jsPDF }] = await Promise.all([
         import('html2canvas-pro'),
@@ -402,44 +431,41 @@ export default function QuotationPreview() {
     }
   };
 
-  const PageFooter = ({ pageNum }: { pageNum: number }) => (
-    <div
-      className="mt-6 pt-3.5 border-t flex items-center justify-between text-[10px] font-bold uppercase tracking-wider"
-      style={{ borderColor: theme.border, color: theme.muted }}
-    >
-      <span>Our Dream Trip - Holidays &amp; Tours &nbsp;|&nbsp; Ref: {displayId}</span>
-      <span className="px-2.5 py-0.5 rounded-full border text-[9px]" style={{ borderColor: theme.border }}>
-        Page {pageNum} of {totalPages}
+  const SubPageTop = ({ step, badge }: { step: string; badge: string }) => (
+    <div className="flex items-center justify-between pb-3.5 mb-5 border-b" style={{ borderColor: theme.border }}>
+      <div className="flex items-center gap-3">
+        <img src="/images/logo.png" alt="Our Dream Trip" className="w-9 h-9 rounded-xl object-contain bg-white border p-0.5" crossOrigin="anonymous" />
+        <div>
+          <strong className="block text-xs font-black tracking-wide uppercase" style={{ color: theme.primary }}>OUR DREAM TRIP</strong>
+          <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: theme.muted }}>{step}</span>
+        </div>
+      </div>
+      <span
+        className="px-3.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border"
+        style={{ backgroundColor: theme.accentSoft, color: theme.primary, borderColor: theme.border }}
+      >
+        {badge}
       </span>
     </div>
   );
 
-  const PageHeaderMini = ({ title, subtitle }: { title: string; subtitle: string }) => (
-    <div className="flex items-center justify-between pb-4 mb-5 border-b-2" style={{ borderColor: theme.accent }}>
-      <div className="flex items-center gap-3">
-        <img src="/images/logo.png" alt="Our Dream Trip" className="w-10 h-10 rounded-xl object-contain bg-white border p-1" crossOrigin="anonymous" />
-        <div>
-          <h3 className="text-base font-black tracking-tight" style={{ color: theme.primary }}>{title}</h3>
-          <p className="text-[11px] font-semibold" style={{ color: theme.muted }}>{subtitle}</p>
-        </div>
-      </div>
-      <div className="text-right">
-        <span className="text-[10px] font-black uppercase tracking-widest block" style={{ color: theme.accent }}>OUR DREAM TRIP</span>
-        <span className="text-[11px] font-mono font-bold" style={{ color: theme.muted }}>#{displayId}</span>
-      </div>
+  const PageBottomBar = ({ pageNum }: { pageNum: number }) => (
+    <div
+      className="mt-6 pt-3 border-t flex items-center justify-between text-[10px] font-bold uppercase tracking-wider"
+      style={{ borderColor: theme.border, color: theme.muted }}
+    >
+      <span>OUR DREAM TRIP - HOLIDAYS &amp; TOURS {pageNum === 4 ? `| REFERENCE: ${displayId}` : ''}</span>
+      <span>PAGE {pageNum} OF {totalPages}</span>
     </div>
   );
 
   return (
-    <div className="min-h-screen py-6 px-3 sm:px-6 transition-colors" style={{ backgroundColor: theme.shellBg }}>
-      {/* ── FLOATING ACTION TOOLBAR (NO-PRINT) ── */}
-      <div className="no-print max-w-[920px] mx-auto mb-6 bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl p-3.5 shadow-xl flex flex-wrap items-center justify-between gap-3 sticky top-3 z-50">
-        <div className="flex items-center gap-2.5 flex-wrap">
-          <Link
-            to="/admin#quotations"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold"
-          >
-            <ArrowLeft size={14} /> Back to Admin
+    <div className="min-h-screen py-5 px-3 sm:px-6 transition-colors" style={{ backgroundColor: theme.shellBg }}>
+      {/* ── FLOATING EXECUTIVE CONTROL BAR (NO-PRINT) ── */}
+      <div className="no-print max-w-[920px] mx-auto mb-5 bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl p-3 shadow-lg flex flex-wrap items-center justify-between gap-2.5 sticky top-3 z-50">
+        <div className="flex items-center gap-2 flex-wrap">
+          <Link to="/admin#quotations" className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
+            <ArrowLeft size={14} /> Back
           </Link>
           <select
             value={themeKey}
@@ -465,463 +491,521 @@ export default function QuotationPreview() {
           <button type="button" onClick={handleDownloadPdf} disabled={downloadingPdf} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black">
             <Download size={13} /> Download 4-Page PDF
           </button>
-          <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+          <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
             <Printer size={13} /> Print
           </button>
         </div>
       </div>
 
-      {/* ── 4-PAGE A4 EDITORIAL PROPOSAL SHEETS ── */}
-      <div ref={pagesContainerRef} className="max-w-[960px] mx-auto space-y-4 print:space-y-0">
+      {/* ── 4-PAGE A4 PROPOSAL DECK ── */}
+      <div ref={pagesContainerRef} className="max-w-[920px] mx-auto space-y-5 print:space-y-0">
 
-        {/* ==================== PAGE 1 OF 4: COVER, GUEST DOSSIER, HOSPITALITY & FLEET ==================== */}
+        {/* ==================== PAGE 1 OF 4 ==================== */}
         <section
-          className="a4-sheet-page relative rounded-2xl shadow-2xl overflow-hidden flex flex-col p-6 sm:p-8 pl-9 sm:pl-11 border print:shadow-none print:rounded-none print:break-after-page"
-          style={{ backgroundColor: theme.sheetBg, borderColor: theme.border }}
+          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-7 sm:p-9 border-t-4 border print:shadow-none print:rounded-none print:break-after-page"
+          style={{ backgroundColor: theme.sheetBg, borderColor: theme.border, borderTopColor: theme.accent }}
         >
-          {/* Left Vertical Brand Accent Strip */}
-          <div className="absolute left-0 top-0 bottom-0 w-2.5" style={{ background: theme.accentBar }} />
-
-          {/* Split Editorial Cover Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pb-6 border-b-2" style={{ borderColor: theme.border }}>
+          {/* Dark Ocean-Sapphire Top Banner */}
+          <div className="rounded-2xl p-5 sm:p-6 text-white mb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border border-amber-400/30" style={{ background: theme.bannerBg }}>
             <div className="flex items-center gap-4">
-              <img
-                src="/images/logo.png"
-                alt="Our Dream Trip Logo"
-                className="w-20 h-20 rounded-2xl object-contain bg-white border shadow-sm p-1.5 shrink-0"
-                crossOrigin="anonymous"
-              />
+              <img src="/images/logo.png" alt="Our Dream Trip" className="w-16 h-16 rounded-2xl bg-white p-1 object-contain shadow-md shrink-0" crossOrigin="anonymous" />
               <div>
-                <span
-                  className="inline-block px-3 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest mb-1.5"
-                  style={{ backgroundColor: theme.accentSoft, color: theme.accent, border: `1px solid ${theme.border}` }}
-                >
-                  {isConfirmed ? 'CONFIRMED BOOKING VOUCHER' : (q.quotationType || 'OFFICIAL TOUR PROPOSAL')}
-                </span>
-                <h1 className="text-2xl sm:text-3xl font-black tracking-tight" style={{ color: theme.primary }}>
-                  OUR DREAM TRIP
-                </h1>
-                <p className="text-xs font-bold" style={{ color: theme.muted }}>
-                  Holidays &amp; Tours · Premier Govt. Regd. DMC for Odisha &amp; India
-                </p>
-                <p className="text-[11px] mt-1 font-medium" style={{ color: theme.muted }}>
-                  📞 +91 77900 08877 &nbsp;|&nbsp; ✉️ ourdreamtrip1@gmail.com &nbsp;|&nbsp; 🌐 www.ourdreamtrip.com
-                </p>
+                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">OUR DREAM TRIP</h1>
+                <p className="text-[11px] font-extrabold text-amber-300 uppercase tracking-widest">Holidays &amp; Tours · DMC for Odisha &amp; India</p>
+                <p className="text-[10px] text-blue-100/80 mt-0.5">Govt. Regd. Tour Operator • +91 77900 08877</p>
               </div>
             </div>
 
-            <div className="rounded-2xl p-4 text-white min-w-[210px] shadow-lg" style={{ backgroundColor: theme.headerBg }}>
-              <span className="text-[9px] font-black uppercase tracking-widest text-amber-300 block">Proposal Reference</span>
-              <strong className="text-sm font-mono block mt-0.5">#{displayId}</strong>
-              <span className="text-[10px] text-white/75 block mt-1">
-                Date: {new Date(q.createdAt || Date.now()).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
+            <div className="text-left lg:text-center">
+              <span className="text-[10px] font-black uppercase tracking-widest text-amber-300 block">
+                {isConfirmed ? 'OFFICIAL BOOKING CONFIRMATION' : 'OFFICIAL TOUR PROPOSAL'}
               </span>
-              <div className="mt-2.5 pt-2 border-t border-white/15 flex items-baseline justify-between">
-                <span className="text-[10px] text-amber-300 font-bold uppercase">Package Total</span>
-                <strong className="text-xl font-black">₹{grandTotal.toLocaleString('en-IN')}</strong>
+              <strong className="text-lg sm:text-xl font-black tracking-wide text-white uppercase block">
+                {q.quotationType || 'TOUR PACKAGE'}
+              </strong>
+              <span className="text-[10px] text-white/75 uppercase tracking-widest">Quotation Document</span>
+            </div>
+
+            <div className="bg-white/10 border border-white/20 rounded-xl p-3 text-right min-w-[180px] space-y-1 text-[10px]">
+              <div className="border-b border-white/15 pb-1">
+                <span className="text-amber-300 font-bold uppercase block text-[8px]">Quotation Ref</span>
+                <strong className="font-mono text-white">{displayId}</strong>
+              </div>
+              <div className="border-b border-white/15 pb-1">
+                <span className="text-amber-300 font-bold uppercase block text-[8px]">Document Date</span>
+                <strong className="text-white">{new Date(q.createdAt || Date.now()).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}</strong>
+              </div>
+              <div>
+                <span className="text-amber-300 font-bold uppercase block text-[8px]">Prepared For</span>
+                <strong className="text-white">{q.guestName || 'Valued Guest'}</strong>
               </div>
             </div>
           </div>
 
-          {/* Warm Personalized Welcome */}
-          <div className="my-6 rounded-2xl p-5 border" style={{ backgroundColor: theme.accentSoft, borderColor: theme.border }}>
-            <p className="text-xs font-black uppercase tracking-wider mb-1" style={{ color: theme.accent }}>
-              Namaste &amp; Warm Greetings from Our Dream Trip!
+          {/* Enquiry + Arrival + Departure + Stamp Strip */}
+          <div className="rounded-2xl p-4 sm:p-5 border mb-5 flex flex-wrap items-center justify-between gap-4" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
+            <div>
+              <span className="text-[9px] font-black uppercase tracking-widest block" style={{ color: theme.muted }}>Enquiry ID</span>
+              <strong className="text-sm font-mono font-black" style={{ color: theme.accent }}>{displayId}</strong>
+            </div>
+            <div>
+              <span className="text-[9px] font-black uppercase tracking-widest block" style={{ color: theme.muted }}>Arrival Date</span>
+              <strong className="text-sm font-black block" style={{ color: theme.primary }}>{q.pickupDate || 'Flexible'}</strong>
+              <span className="text-[10px]" style={{ color: theme.muted }}>{q.pickupAddress || 'As per itinerary'}</span>
+            </div>
+            <div>
+              <span className="text-[9px] font-black uppercase tracking-widest block" style={{ color: theme.muted }}>Departure Date</span>
+              <strong className="text-sm font-black block" style={{ color: theme.primary }}>{q.returnDate || 'As per schedule'}</strong>
+              <span className="text-[10px]" style={{ color: theme.muted }}>{q.returnAddress || 'Drop transfer'}</span>
+            </div>
+            <div className={`px-4 py-1.5 rounded-xl border-2 -rotate-3 text-center font-black uppercase tracking-wider text-[10px] ${
+              isConfirmed ? 'border-emerald-600 text-emerald-700 bg-emerald-50' : 'border-sky-600 text-sky-700 bg-sky-50'
+            }`}>
+              <span className="block text-[8px] opacity-80">Official</span>
+              {isConfirmed ? 'CONFIRMED' : 'INQUIRY'}
+            </div>
+          </div>
+
+          {/* Personalized Greeting */}
+          <div className="mb-5 text-xs space-y-2 leading-relaxed" style={{ color: theme.muted }}>
+            <p className="text-sm font-black" style={{ color: theme.primary }}>Dear {q.guestName || 'Valued Guest'},</p>
+            <p className="font-extrabold" style={{ color: theme.accent }}>Greetings from OUR DREAM TRIP !!!</p>
+            <p>
+              Thank you for your enquiry with us. Please find enclosed our quotation for your requested Cab / Coach / Hotel / Tour Package ({q.packageTitle || q.destination || 'Odisha Holiday'}).
+              Kindly note that sharing of a quotation does not imply reservation or confirmation of the services. All bookings are subject to availability at the time of confirmation.
+              To confirm the booking, please proceed by making the advance payment through our official bank account or UPI desk. Upon receipt of payment, we shall issue the confirmation immediately.
             </p>
-            <p className="text-sm leading-relaxed" style={{ color: theme.primary }}>
-              Dear <strong>{q.guestName || 'Valued Guest'}</strong>, thank you for choosing <strong>Our Dream Trip</strong>. We have crafted a customized, transparent, and comfort-first holiday proposal for <strong>{q.packageTitle || q.destination || 'your upcoming journey'}</strong>.
-            </p>
           </div>
 
-          {/* 2-Column Guest & Trip Specification */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
-            <div className="rounded-2xl p-5 border space-y-3" style={{ borderColor: theme.border }}>
-              <h3 className="text-xs font-black uppercase tracking-wider flex items-center gap-2 pb-2 border-b" style={{ color: theme.primary, borderColor: theme.border }}>
-                <Users size={14} style={{ color: theme.accent }} /> Guest &amp; Contact Dossier
+          {/* Guest Details & Contact Sheet */}
+          <div className="rounded-2xl p-5 border mb-5" style={{ borderColor: theme.border }}>
+            <div className="flex items-center justify-between pb-3 mb-3 border-b" style={{ borderColor: theme.border }}>
+              <h3 className="text-xs font-black uppercase tracking-wider flex items-center gap-2" style={{ color: theme.accent }}>
+                <Users size={14} /> Guest Details &amp; Contact Sheet
               </h3>
-              <div className="space-y-2 text-xs">
-                <div className="flex justify-between"><span style={{ color: theme.muted }}>Guest Name</span><strong style={{ color: theme.primary }}>{q.guestName}</strong></div>
-                <div className="flex justify-between"><span style={{ color: theme.muted }}>Mobile / WhatsApp</span><strong style={{ color: theme.primary }}>{q.guestPhone}</strong></div>
-                <div className="flex justify-between"><span style={{ color: theme.muted }}>Email Address</span><strong style={{ color: theme.primary }}>{q.guestEmail || '—'}</strong></div>
-                {q.companyName && <div className="flex justify-between"><span style={{ color: theme.muted }}>Company / GSTIN</span><strong style={{ color: theme.primary }}>{q.companyName} {q.gstin ? `(${q.gstin})` : ''}</strong></div>}
-                {q.agencyName && <div className="flex justify-between"><span style={{ color: theme.muted }}>B2B Agency</span><strong style={{ color: theme.primary }}>{q.agencyName}</strong></div>}
-                <div className="flex justify-between">
-                  <span style={{ color: theme.muted }}>Group Size</span>
-                  <strong style={{ color: theme.primary }}>
-                    {q.adultCount ? `${q.adultCount} Adults` : `${q.paxCount || 2} Guests`}
-                    {q.childCount ? ` + ${q.childCount} Kids` : ''}
-                  </strong>
-                </div>
-                {q.kidsNote && <p className="text-[11px] italic" style={{ color: theme.muted }}>Kids Note: {q.kidsNote}</p>}
-              </div>
+              <span className="text-[9px] font-bold uppercase tracking-widest" style={{ color: theme.muted }}>Official Guest Profile</span>
             </div>
-
-            <div className="rounded-2xl p-5 border space-y-3" style={{ borderColor: theme.border }}>
-              <h3 className="text-xs font-black uppercase tracking-wider flex items-center gap-2 pb-2 border-b" style={{ color: theme.primary, borderColor: theme.border }}>
-                <Calendar size={14} style={{ color: theme.accent }} /> Journey Schedule &amp; Route
-              </h3>
-              <div className="space-y-2 text-xs">
-                <div className="flex justify-between gap-2"><span style={{ color: theme.muted }}>Package</span><strong className="text-right" style={{ color: theme.primary }}>{q.packageTitle || q.destination}</strong></div>
-                <div className="flex justify-between"><span style={{ color: theme.muted }}>Duration</span><strong style={{ color: theme.primary }}>{q.durationDays || itinerary.length || 1} Days</strong></div>
-                <div className="flex justify-between"><span style={{ color: theme.muted }}>Pickup Date</span><strong style={{ color: theme.primary }}>{q.pickupDate || 'Flexible'}</strong></div>
-                <div className="flex justify-between gap-2"><span style={{ color: theme.muted }}>Pickup Point</span><strong className="text-right" style={{ color: theme.primary }}>{q.pickupAddress || 'Bhubaneswar Airport / Station'}</strong></div>
-                <div className="flex justify-between"><span style={{ color: theme.muted }}>Return Date</span><strong style={{ color: theme.primary }}>{q.returnDate || 'As per schedule'}</strong></div>
-                <div className="flex justify-between gap-2"><span style={{ color: theme.muted }}>Drop Point</span><strong className="text-right" style={{ color: theme.primary }}>{q.returnAddress || 'Bhubaneswar Airport / Station'}</strong></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-xs">
+              <div className="flex justify-between py-1 border-b" style={{ borderColor: theme.border }}>
+                <span style={{ color: theme.muted }}>Guest Name:</span>
+                <strong style={{ color: theme.primary }}>{q.guestName}</strong>
               </div>
-            </div>
-          </div>
-
-          {/* Hospitality & Fleet Assignment Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
-            <div className="rounded-2xl p-5 border space-y-3" style={{ borderColor: theme.border }}>
-              <h3 className="text-xs font-black uppercase tracking-wider flex items-center gap-2 pb-2 border-b" style={{ color: theme.primary, borderColor: theme.border }}>
-                <Building2 size={14} style={{ color: theme.accent }} /> Accommodation Plan
-              </h3>
-              {hotels.length > 0 ? (
-                <div className="space-y-2.5">
-                  {hotels.map((h, i) => (
-                    <div key={i} className="p-2.5 rounded-xl border text-xs" style={{ borderColor: theme.border }}>
-                      <div className="flex justify-between font-black" style={{ color: theme.primary }}>
-                        <span>{h.hotelName}</span>
-                        <span>{h.nights || 1} Nights</span>
-                      </div>
-                      <p className="text-[11px] mt-0.5" style={{ color: theme.muted }}>
-                        {h.roomCategory || h.roomType || 'Deluxe Room'} • {h.mealPlan || 'Breakfast Included'}
-                        {h.roomsCount ? ` • ${h.roomsCount} Room(s)` : ''}
-                      </p>
-                    </div>
-                  ))}
+              <div className="flex justify-between py-1 border-b" style={{ borderColor: theme.border }}>
+                <span style={{ color: theme.muted }}>Contact No.:</span>
+                <strong style={{ color: theme.primary }}>{q.guestPhone}</strong>
+              </div>
+              <div className="flex justify-between py-1 border-b" style={{ borderColor: theme.border }}>
+                <span style={{ color: theme.muted }}>Guest Email ID:</span>
+                <strong style={{ color: theme.primary }}>{q.guestEmail || '—'}</strong>
+              </div>
+              <div className="flex justify-between py-1 border-b" style={{ borderColor: theme.border }}>
+                <span style={{ color: theme.muted }}>No of Passengers:</span>
+                <strong style={{ color: theme.primary }}>
+                  {q.paxCount || 2} Pax {q.adultCount ? `(${q.adultCount} Adults${q.childCount ? `, ${q.childCount} Child/Kid` : ''})` : ''}
+                </strong>
+              </div>
+              <div className="flex justify-between py-1 border-b" style={{ borderColor: theme.border }}>
+                <span style={{ color: theme.muted }}>Total Duration:</span>
+                <strong style={{ color: theme.primary }}>{q.durationDays || itinerary.length || 1} Days</strong>
+              </div>
+              <div className="flex justify-between py-1 border-b" style={{ borderColor: theme.border }}>
+                <span style={{ color: theme.muted }}>GSTIN Reg No:</span>
+                <strong style={{ color: theme.primary }}>{q.gstin || 'N/A'}</strong>
+              </div>
+              <div className="flex justify-between py-1">
+                <span style={{ color: theme.muted }}>GST Accounts:</span>
+                <strong style={{ color: theme.accent }}>ourdreamtrip1@gmail.com</strong>
+              </div>
+              {q.agencyName && (
+                <div className="flex justify-between py-1">
+                  <span style={{ color: theme.muted }}>B2B Agency:</span>
+                  <strong style={{ color: theme.primary }}>{q.agencyName}</strong>
                 </div>
-              ) : (
-                <p className="text-xs" style={{ color: theme.muted }}>
-                  <strong style={{ color: theme.primary }}>Category:</strong> {q.hotelCategory || 'Handpicked 3★ / 4★ Verified Stays with Breakfast'}
-                </p>
               )}
             </div>
+          </div>
 
-            <div className="rounded-2xl p-5 border space-y-3" style={{ borderColor: theme.border }}>
-              <h3 className="text-xs font-black uppercase tracking-wider flex items-center gap-2 pb-2 border-b" style={{ color: theme.primary, borderColor: theme.border }}>
-                <Car size={14} style={{ color: theme.accent }} /> Fleet &amp; Chauffeur Assignment
-              </h3>
-              <div className="space-y-2 text-xs">
-                <div className="flex justify-between"><span style={{ color: theme.muted }}>Vehicle Model</span><strong style={{ color: theme.primary }}>{vehicleModel}</strong></div>
-                <div className="flex justify-between"><span style={{ color: theme.muted }}>Plate / Class</span><strong style={{ color: theme.primary }}>{vehicleNumber}</strong></div>
-                <div className="flex justify-between"><span style={{ color: theme.muted }}>Chauffeur</span><strong style={{ color: theme.primary }}>{driverName}</strong></div>
-                <div className="flex justify-between"><span style={{ color: theme.muted }}>Driver Helpline</span><strong style={{ color: theme.primary }}>{driverPhone}</strong></div>
-                {q.driverLicense && <div className="flex justify-between"><span style={{ color: theme.muted }}>License / Exp</span><strong style={{ color: theme.primary }}>{q.driverLicense} {q.driverExperience ? `(${q.driverExperience})` : ''}</strong></div>}
-                {(q.kmLimit || q.extraKmRate || q.rentalLocationNote) && (
-                  <p className="text-[11px] pt-1 border-t" style={{ color: theme.muted, borderColor: theme.border }}>
-                    KM Limit: {q.kmLimit || 'As per plan'} {q.extraKmRate ? `• Extra KM: ₹${q.extraKmRate}/km` : ''} {q.rentalLocationNote ? `• ${q.rentalLocationNote}` : ''}
-                  </p>
-                )}
+          {/* Pickup & Departure Coordinates */}
+          <div className="rounded-2xl p-5 border" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
+            <h3 className="text-xs font-black uppercase tracking-wider flex items-center gap-2 pb-3 mb-3 border-b" style={{ color: theme.accent, borderColor: theme.border }}>
+              <Compass size={14} /> Pickup &amp; Departure Coordinates
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs">
+              <div>
+                <span className="text-[9px] font-black uppercase tracking-widest block mb-1" style={{ color: theme.accent }}>Arrival Pickup Details</span>
+                <strong className="text-sm block" style={{ color: theme.primary }}>{q.pickupAddress || 'Bhubaneswar / Puri'}</strong>
+                <span className="text-[11px]" style={{ color: theme.muted }}>Date: {q.pickupDate || 'Flexible'}</span>
+              </div>
+              <div>
+                <span className="text-[9px] font-black uppercase tracking-widest block mb-1" style={{ color: theme.accent }}>Return Drop Details</span>
+                <strong className="text-sm block" style={{ color: theme.primary }}>{q.returnAddress || 'Bhubaneswar / Puri'}</strong>
+                <span className="text-[11px]" style={{ color: theme.muted }}>Date: {q.returnDate || 'As per itinerary'}</span>
               </div>
             </div>
           </div>
 
-          {/* Why Travel With Our Dream Trip Trust Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-2">
-            {[
-              { title: 'Govt. Regd. DMC', sub: 'DOT/ODISHA/2016-8941' },
-              { title: 'Verified Stays', sub: '3★ / 4★ Handpicked Hotels' },
-              { title: 'Sanitized AC Fleet', sub: 'Police-Verified Drivers' },
-              { title: '24×7 Concierge', sub: '+91 77900 08877' }
-            ].map((item, i) => (
-              <div key={i} className="rounded-xl p-3 border text-center" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
-                <strong className="block text-[11px] font-black" style={{ color: theme.primary }}>{item.title}</strong>
-                <span className="block text-[9.5px] font-semibold mt-0.5" style={{ color: theme.muted }}>{item.sub}</span>
-              </div>
-            ))}
-          </div>
-
-          <PageFooter pageNum={1} />
+          <PageBottomBar pageNum={1} />
         </section>
 
-        {/* ==================== PAGE 2 OF 4: DAY-WISE CURATED ITINERARY ==================== */}
+        {/* ==================== PAGE 2 OF 4 ==================== */}
         <section
-          className="a4-sheet-page relative rounded-2xl shadow-2xl overflow-hidden flex flex-col p-6 sm:p-8 pl-9 sm:pl-11 border print:shadow-none print:rounded-none print:break-after-page"
-          style={{ backgroundColor: theme.sheetBg, borderColor: theme.border }}
+          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-7 sm:p-9 border-t-4 border print:shadow-none print:rounded-none print:break-after-page"
+          style={{ backgroundColor: theme.sheetBg, borderColor: theme.border, borderTopColor: theme.accent }}
         >
-          <div className="absolute left-0 top-0 bottom-0 w-2.5" style={{ background: theme.accentBar }} />
-          <PageHeaderMini
-            title="Curated Day-Wise Tour Itinerary"
-            subtitle={`${q.packageTitle || q.destination || 'Odisha Tour'} · ${itinerary.length || q.durationDays || 1} Days Plan`}
-          />
+          <SubPageTop step="02 / TRAVEL ITINERARY ROADMAP" badge="DETAILED ITINERARY" />
 
-          {itinerary.length > 0 ? (
-            <div className="space-y-4 flex-1">
-              {itinerary.map((day, idx) => (
-                <div
-                  key={idx}
-                  className="rounded-2xl p-4 border relative overflow-hidden"
-                  style={{ borderColor: theme.border }}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <div className="flex items-center gap-2.5">
-                      <span
-                        className="px-2.5 py-1 rounded-lg text-[10px] font-black text-white uppercase tracking-wider"
-                        style={{ backgroundColor: theme.headerBg }}
-                      >
-                        Day {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <h4 className="text-sm font-black" style={{ color: theme.primary }}>
-                        {day.title || `Day ${idx + 1} Exploration`}
+          <h3 className="text-xs font-black uppercase tracking-widest text-rose-600 mb-4 pb-1.5 border-b border-rose-200">
+            TOUR ITINERARY — {q.packageTitle || q.destination || 'CUSTOMIZED ODISHA CIRCUIT'}
+          </h3>
+
+          <div className="space-y-4">
+            {itinerary.length > 0 ? itinerary.map((day, idx) => (
+              <div key={idx} className="rounded-2xl border overflow-hidden" style={{ borderColor: theme.border }}>
+                <div className="px-4 py-3 text-white flex flex-wrap items-center justify-between gap-2" style={{ backgroundColor: theme.barBg }}>
+                  <div className="flex items-center gap-3">
+                    <span className="px-2 py-1 rounded-md bg-white/15 text-amber-300 text-xs font-black font-mono">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <div>
+                      {day.date && <span className="text-[9px] font-bold uppercase tracking-widest text-amber-300 block">DAY {idx + 1} · {day.date}</span>}
+                      <h4 className="text-xs sm:text-sm font-black uppercase tracking-wide text-white">
+                        {day.title || `Day ${idx + 1} Sightseeing`}
                       </h4>
                     </div>
-                    <div className="flex flex-wrap gap-1.5 text-[10px] font-bold">
-                      {day.date && <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">{day.date}</span>}
-                      {(day.pickupTime || day.dropTime) && (
-                        <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 inline-flex items-center gap-1">
-                          <Clock size={10} /> {day.pickupTime || '09:00 AM'} – {day.dropTime || '07:00 PM'}
-                        </span>
-                      )}
-                      {day.stay && (
-                        <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 inline-flex items-center gap-1">
-                          <BedDouble size={10} /> {day.stay}
-                        </span>
-                      )}
-                      {day.meals && (
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 inline-flex items-center gap-1">
-                          <Utensils size={10} /> {day.meals}
-                        </span>
-                      )}
-                    </div>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[10px] font-bold text-amber-200 inline-flex items-center gap-1">
+                    <Clock size={11} /> {day.pickupTime || '09:00 AM'} – {day.dropTime || '07:00 PM'}
+                  </span>
+                </div>
+                <div className="p-4 text-xs space-y-2" style={{ backgroundColor: theme.sheetBg }}>
+                  <div className="flex flex-wrap gap-2 items-center">
+                    <span className="px-2.5 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-900 text-[10px] font-black uppercase">
+                      🌅 Sightseeing &amp; Transfers
+                    </span>
+                    {day.stay && (
+                      <span className="px-2.5 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-blue-900 text-[10px] font-bold inline-flex items-center gap-1">
+                        <BedDouble size={11} /> {day.stay}
+                      </span>
+                    )}
+                    {day.meals && (
+                      <span className="px-2.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-900 text-[10px] font-bold inline-flex items-center gap-1">
+                        <Utensils size={11} /> {day.meals}
+                      </span>
+                    )}
                   </div>
                   {day.description && (
-                    <p className="text-xs leading-relaxed whitespace-pre-line" style={{ color: theme.muted }}>
-                      {day.description}
-                    </p>
+                    <p className="leading-relaxed whitespace-pre-line" style={{ color: theme.muted }}>{day.description}</p>
                   )}
                   {Array.isArray(day.locations) && day.locations.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 mt-2.5 pt-2 border-t" style={{ borderColor: theme.border }}>
+                    <div className="flex flex-wrap gap-1.5 pt-2 border-t" style={{ borderColor: theme.border }}>
                       {day.locations.map((loc, lIdx) => (
-                        <span key={lIdx} className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-bold">
+                        <span key={lIdx} className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">
                           📍 {loc.name}
                         </span>
                       ))}
                     </div>
                   )}
                 </div>
-              ))}
-            </div>
-          ) : (
-            <div className="flex-1 flex items-center justify-center text-sm" style={{ color: theme.muted }}>
-              Custom itinerary will be finalized with your assigned tour coordinator.
-            </div>
-          )}
+              </div>
+            )) : (
+              <p className="text-xs py-6 text-center" style={{ color: theme.muted }}>Custom itinerary will be coordinated upon confirmation.</p>
+            )}
+          </div>
 
-          <PageFooter pageNum={2} />
+          <PageBottomBar pageNum={2} />
         </section>
 
-        {/* ==================== PAGE 3 OF 4: INVESTMENT LEDGER & INCLUSIONS/EXCLUSIONS ==================== */}
+        {/* ==================== PAGE 3 OF 4 ==================== */}
         <section
-          className="a4-sheet-page relative rounded-2xl shadow-2xl overflow-hidden flex flex-col p-6 sm:p-8 pl-9 sm:pl-11 border print:shadow-none print:rounded-none print:break-after-page"
-          style={{ backgroundColor: theme.sheetBg, borderColor: theme.border }}
+          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-7 sm:p-9 border-t-4 border print:shadow-none print:rounded-none print:break-after-page"
+          style={{ backgroundColor: theme.sheetBg, borderColor: theme.border, borderTopColor: theme.accent }}
         >
-          <div className="absolute left-0 top-0 bottom-0 w-2.5" style={{ background: theme.accentBar }} />
-          <PageHeaderMini
-            title="Investment Ledger & Package Scope"
-            subtitle="100% Transparent Billing · Zero Hidden Charges"
-          />
+          <SubPageTop step="03 / HOTEL & PACKAGE RATES" badge="RATES & ACCOMMODATIONS" />
 
-          {/* Itemized Rates Table */}
-          {rates.length > 0 && (
-            <div className="mb-6">
-              <h4 className="text-xs font-black uppercase tracking-wider mb-2.5 flex items-center gap-2" style={{ color: theme.primary }}>
-                <FileText size={14} style={{ color: theme.accent }} /> Itemized Services &amp; Vehicle Tariff
-              </h4>
-              <div className="overflow-x-auto rounded-2xl border" style={{ borderColor: theme.border }}>
-                <table className="w-full text-left text-xs">
-                  <thead className="text-white text-[10px] uppercase font-black" style={{ backgroundColor: theme.headerBg }}>
-                    <tr>
-                      <th className="px-4 py-3">Description / Vehicle</th>
-                      <th className="px-4 py-3 text-center">Qty</th>
-                      <th className="px-4 py-3 text-right">Unit Rate</th>
-                      <th className="px-4 py-3 text-right">Line Total</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y" style={{ borderColor: theme.border }}>
-                    {rates.map((r, i) => (
-                      <tr key={i}>
-                        <td className="px-4 py-3 font-bold" style={{ color: theme.primary }}>{r.cabName}</td>
-                        <td className="px-4 py-3 text-center" style={{ color: theme.muted }}>{r.qty}</td>
-                        <td className="px-4 py-3 text-right" style={{ color: theme.muted }}>₹{Number(r.rate).toLocaleString('en-IN')}</td>
-                        <td className="px-4 py-3 text-right font-black" style={{ color: theme.primary }}>
-                          ₹{((Number(r.qty) || 1) * (Number(r.rate) || 0)).toLocaleString('en-IN')}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          )}
-
-          {/* Financial Summary Box */}
-          <div className="rounded-2xl p-5 border mb-6" style={{ backgroundColor: theme.accentSoft, borderColor: theme.border }}>
-            <h4 className="text-xs font-black uppercase tracking-wider mb-3 flex items-center gap-2" style={{ color: theme.primary }}>
-              <CreditCard size={14} style={{ color: theme.accent }} /> Financial &amp; Tax Summary
+          {/* Proposed Accommodation Hotel Details */}
+          <div className="mb-5">
+            <h4 className="text-xs font-black uppercase tracking-wider mb-2.5 flex items-center gap-2" style={{ color: theme.accent }}>
+              <Building2 size={14} /> Proposed Accommodation Hotel Details ({hotels.length || 1} Options / Stays)
             </h4>
-            <div className="space-y-2 text-xs">
-              <div className="flex justify-between"><span style={{ color: theme.muted }}>Package / Fleet Subtotal</span><strong style={{ color: theme.primary }}>₹{subtotal.toLocaleString('en-IN')}</strong></div>
-              {discount > 0 && (
-                <div className="flex justify-between text-emerald-700 font-bold">
-                  <span>Special Discount {q.couponCode ? `(${q.couponCode})` : ''}</span>
-                  <span>- ₹{discount.toLocaleString('en-IN')}</span>
-                </div>
-              )}
-              <div className="flex justify-between"><span style={{ color: theme.muted }}>GST ({gstRate}%)</span><strong style={{ color: theme.primary }}>₹{gstAmount.toLocaleString('en-IN')}</strong></div>
-              <div className="border-t pt-2.5 mt-2 flex justify-between text-lg font-black" style={{ borderColor: theme.border, color: theme.primary }}>
-                <span>Grand Total</span>
-                <span>₹{grandTotal.toLocaleString('en-IN')}</span>
+            {hotels.length > 0 ? (
+              <div className="space-y-2.5">
+                {hotels.map((h, i) => (
+                  <div key={i} className="rounded-xl p-4 border text-xs" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
+                    <div className="flex flex-wrap justify-between items-center gap-2 pb-2 mb-2 border-b" style={{ borderColor: theme.border }}>
+                      <strong className="text-sm" style={{ color: theme.primary }}>Option {i + 1}: {h.hotelName}</strong>
+                      <span className="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 font-black text-[10px] uppercase">
+                        {h.roomsCount ? `${h.roomsCount} ` : ''}{h.roomType || h.roomCategory || 'Deluxe Room'}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]" style={{ color: theme.muted }}>
+                      <div>Check In: <strong style={{ color: theme.primary }}>{h.checkIn || q.pickupDate || '—'}</strong><br />Check Out: <strong style={{ color: theme.primary }}>{h.checkOut || q.returnDate || '—'}</strong></div>
+                      <div>Nights: <strong style={{ color: theme.primary }}>{h.nights || 1} Nights</strong><br />Room Type: <strong style={{ color: theme.primary }}>{h.roomCategory || h.roomType || 'Deluxe'}</strong></div>
+                      <div>Meal Plan: <strong className="text-emerald-700">{h.mealPlan || 'CP PLAN (Breakfast)'}</strong><br />Category: <strong style={{ color: theme.primary }}>{h.category || q.hotelCategory || '3★ / 4★ Verified'}</strong></div>
+                    </div>
+                  </div>
+                ))}
               </div>
-              <div className="flex justify-between text-emerald-700 font-bold">
-                <span>Advance Paid {q.paymentMode ? `(${q.paymentMode})` : ''}</span>
-                <span>₹{advancePaid.toLocaleString('en-IN')}</span>
+            ) : (
+              <div className="rounded-xl p-4 border text-xs" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
+                <strong style={{ color: theme.primary }}>{q.hotelCategory || 'Handpicked 3★ / 4★ Verified Hotel Stays with Daily Breakfast'}</strong>
               </div>
-              <div className="flex justify-between text-rose-600 font-black text-sm pt-1.5 border-t border-dashed" style={{ borderColor: theme.border }}>
-                <span>Balance Due</span>
-                <span>₹{balanceDue.toLocaleString('en-IN')}</span>
+            )}
+          </div>
+
+          {/* Taxi / Package Tariff Table + CGST/SGST */}
+          <div className="rounded-2xl border overflow-hidden mb-4" style={{ borderColor: theme.border }}>
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-100 text-slate-600 uppercase text-[10px] font-black">
+                <tr>
+                  <th className="px-4 py-3">Taxi / Package Inclusions</th>
+                  <th className="px-4 py-3 text-center">Qty / Fleet</th>
+                  <th className="px-4 py-3 text-right">Inclusion &amp; Rate Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y" style={{ borderColor: theme.border }}>
+                {rates.length > 0 ? rates.map((r, i) => (
+                  <tr key={i}>
+                    <td className="px-4 py-3 font-bold" style={{ color: theme.primary }}>• {r.cabName}</td>
+                    <td className="px-4 py-3 text-center font-bold" style={{ color: theme.muted }}>{r.qty} Vehicle(s)</td>
+                    <td className="px-4 py-3 text-right font-black text-emerald-700">
+                      {Number(r.rate) > 0 ? `₹${((Number(r.qty) || 1) * Number(r.rate)).toLocaleString('en-IN')}` : '✓ PACKAGE INCLUDED'}
+                    </td>
+                  </tr>
+                )) : (
+                  <tr>
+                    <td className="px-4 py-3 font-bold" style={{ color: theme.primary }}>• {vehicleModel}</td>
+                    <td className="px-4 py-3 text-center font-bold" style={{ color: theme.muted }}>1 Vehicle(s)</td>
+                    <td className="px-4 py-3 text-right font-black text-emerald-700">✓ PACKAGE INCLUDED</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+
+            <div className="divide-y border-t text-xs" style={{ borderColor: theme.border }}>
+              <div className="px-4 py-2.5 flex justify-between"><span className="font-bold" style={{ color: theme.muted }}>ALL-INCLUSIVE PACKAGE BASE:</span><strong style={{ color: theme.primary }}>₹{subtotal.toLocaleString('en-IN')}.00</strong></div>
+              {discount > 0 && <div className="px-4 py-2.5 flex justify-between text-emerald-700 font-bold"><span>DISCOUNT {q.couponCode ? `(${q.couponCode})` : ''}:</span><span>- ₹{discount.toLocaleString('en-IN')}.00</span></div>}
+              <div className="px-4 py-2.5 flex justify-between"><span className="font-bold" style={{ color: theme.muted }}>CGST ({halfGst}%):</span><strong style={{ color: theme.primary }}>₹{cgstAmount.toLocaleString('en-IN')}.00</strong></div>
+              <div className="px-4 py-2.5 flex justify-between"><span className="font-bold" style={{ color: theme.muted }}>SGST ({halfGst}%):</span><strong style={{ color: theme.primary }}>₹{sgstAmount.toLocaleString('en-IN')}.00</strong></div>
+              <div className="px-4 py-3 flex justify-between text-sm font-black" style={{ backgroundColor: theme.accentSoft, color: theme.primary }}>
+                <span>TOTAL PACKAGE VALUE (ROUND):</span>
+                <span style={{ color: theme.accent }}>₹{grandTotal.toLocaleString('en-IN')}.00</span>
+              </div>
+              <div className="px-4 py-2.5 flex justify-between font-bold text-amber-700">
+                <span>MINIMUM ADVANCE REQUIRED TO BOOK:</span>
+                <span>₹{advanceRequired.toLocaleString('en-IN')}.00</span>
+              </div>
+              <div className="px-4 py-2.5 flex justify-between font-black" style={{ color: theme.primary }}>
+                <span>ESTIMATED BALANCE PAYABLE UPON PICKUP:</span>
+                <span>₹{balanceDue.toLocaleString('en-IN')}.00</span>
               </div>
             </div>
           </div>
 
-          {/* Inclusions & Exclusions Split */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 flex-1">
-            <div className="rounded-2xl p-5 border border-emerald-200 bg-emerald-50/50">
-              <h4 className="text-xs font-black text-emerald-900 uppercase tracking-wider mb-3 flex items-center gap-2">
-                <CheckCircle size={14} className="text-emerald-600" /> What&apos;s Included
-              </h4>
-              <ul className="space-y-2 text-xs text-slate-700">
-                {(inclusions.length > 0 ? inclusions : ['Private AC Vehicle for all sightseeing & transfers', 'Toll tax, parking, fuel & driver allowance', 'Handpicked hotel stay with breakfast']).map((inc, i) => (
-                  <li key={i} className="flex items-start gap-2">
-                    <Check size={14} className="text-emerald-600 shrink-0 mt-0.5" />
-                    <span>{inc}</span>
-                  </li>
+          {/* Amount in Words */}
+          <div className="text-[10px] font-bold uppercase tracking-wide space-y-0.5 mb-5" style={{ color: theme.muted }}>
+            <p>TOTAL IN WORDS: <span style={{ color: theme.accent }}>{numberToIndianWords(grandTotal)}</span></p>
+            <p>REQUIRED ADVANCE DEPOSIT IN WORDS: <span className="text-emerald-700">{numberToIndianWords(advanceRequired)}</span></p>
+            <p>ESTIMATED BALANCE DUE IN WORDS: <span style={{ color: theme.primary }}>{numberToIndianWords(balanceDue)}</span></p>
+          </div>
+
+          {/* 3-Column: Package Includes | Package Excludes | Payment Policy */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 mb-5">
+            <div className="rounded-xl p-4 border border-emerald-200 bg-emerald-50/40 text-[11px]">
+              <h5 className="font-black uppercase text-emerald-900 mb-2">Package Includes</h5>
+              <ul className="space-y-1.5 text-slate-700">
+                {(inclusions.length > 0 ? inclusions : ['All Transfer & sightseeing by Personalized AC Vehicle', 'Fuel, Driver Allowance & Night Halt', 'Toll Tax and Parking charges']).map((inc, i) => (
+                  <li key={i} className="flex items-start gap-1.5"><Check size={12} className="text-emerald-600 shrink-0 mt-0.5" /><span>{inc}</span></li>
                 ))}
               </ul>
             </div>
 
-            <div className="rounded-2xl p-5 border border-rose-200 bg-rose-50/50">
-              <h4 className="text-xs font-black text-rose-900 uppercase tracking-wider mb-3 flex items-center gap-2">
-                <X size={14} className="text-rose-600" /> What&apos;s Excluded
-              </h4>
-              <ul className="space-y-2 text-xs text-slate-700">
-                {(exclusions.length > 0 ? exclusions : ['Airfare / Train tickets', 'Monument entry, safari & boating fees', 'Personal expenses & meals not listed']).map((exc, i) => (
-                  <li key={i} className="flex items-start gap-2">
-                    <X size={14} className="text-rose-500 shrink-0 mt-0.5" />
-                    <span>{exc}</span>
-                  </li>
+            <div className="rounded-xl p-4 border border-rose-200 bg-rose-50/40 text-[11px]">
+              <h5 className="font-black uppercase text-rose-900 mb-2">Package Excludes</h5>
+              <ul className="space-y-1.5 text-slate-700">
+                {(exclusions.length > 0 ? exclusions : ['Interstate Tax Charges (If Any)', 'Airfare / Train Fare / Boating charges', 'Monument Entrance Fees & Guide']).map((exc, i) => (
+                  <li key={i} className="flex items-start gap-1.5"><X size={12} className="text-rose-500 shrink-0 mt-0.5" /><span>{exc}</span></li>
                 ))}
+              </ul>
+            </div>
+
+            <div className="rounded-xl p-4 border text-[11px]" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
+              <h5 className="font-black uppercase mb-2" style={{ color: theme.primary }}>Payment Policy</h5>
+              <ul className="space-y-1.5" style={{ color: theme.muted }}>
+                <li>• Minimum <strong>₹{advanceRequired.toLocaleString('en-IN')}.00</strong> Advance Deposit required to confirm booking.</li>
+                <li>• Estimated Net Balance of <strong>₹{balanceDue.toLocaleString('en-IN')}.00</strong> payable upon guest pickup.</li>
+                <li>• All toll &amp; parking covered as per itinerary.</li>
               </ul>
             </div>
           </div>
 
-          <PageFooter pageNum={3} />
+          {/* 3 Milestone Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-4">
+            <div className="rounded-xl p-3.5 border border-emerald-200 bg-emerald-50/60">
+              <span className="text-[9px] font-black uppercase text-emerald-700 block">Milestone 1 (Deposit)</span>
+              <strong className="text-lg font-black text-slate-900 block">₹{advanceRequired.toLocaleString('en-IN')}.00</strong>
+              <span className="text-[10px] font-bold text-emerald-700">Due to Confirm Booking</span>
+            </div>
+            <div className="rounded-xl p-3.5 border border-blue-200 bg-blue-50/60">
+              <span className="text-[9px] font-black uppercase text-blue-700 block">Milestone 2 (Arrival)</span>
+              <strong className="text-lg font-black text-slate-900 block">₹{balanceDue.toLocaleString('en-IN')}.00</strong>
+              <span className="text-[10px] font-bold text-blue-700">Remaining Balance (Due on Arrival)</span>
+            </div>
+            <div className="rounded-xl p-3.5 border border-amber-200 bg-amber-50/70">
+              <span className="text-[9px] font-black uppercase text-amber-800 block">Total Package</span>
+              <strong className="text-lg font-black text-slate-900 block">₹{grandTotal.toLocaleString('en-IN')}.00</strong>
+              <span className="text-[10px] font-bold text-amber-800">All-Inclusive Net Payable</span>
+            </div>
+          </div>
+
+          {/* Official Payment Warning */}
+          <div className="rounded-xl p-3.5 border border-amber-300 bg-amber-50 text-center text-[11px] font-bold text-amber-950">
+            <AlertTriangle size={13} className="inline mr-1.5 text-amber-600" />
+            <strong>OFFICIAL PAYMENT POLICY — OUR DREAM TRIP:</strong> All payments must be made only in favour of <strong>OUR DREAM TRIP</strong> through authorised company payment modes. Direct cash payments to drivers or vehicle staff are strictly non-permitted.
+          </div>
+
+          <PageBottomBar pageNum={3} />
         </section>
 
-        {/* ==================== PAGE 4 OF 4: PAYMENT DESK, TERMS, SIGNATORY & LEGAL HQ ==================== */}
+        {/* ==================== PAGE 4 OF 4 ==================== */}
         <section
-          className="a4-sheet-page relative rounded-2xl shadow-2xl overflow-hidden flex flex-col p-6 sm:p-8 pl-9 sm:pl-11 border print:shadow-none print:rounded-none"
-          style={{ backgroundColor: theme.sheetBg, borderColor: theme.border }}
+          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-7 sm:p-9 border-t-4 border print:shadow-none print:rounded-none"
+          style={{ backgroundColor: theme.sheetBg, borderColor: theme.border, borderTopColor: theme.accent }}
         >
-          <div className="absolute left-0 top-0 bottom-0 w-2.5" style={{ background: theme.accentBar }} />
-          <PageHeaderMini
-            title="Payment Desk, Booking Terms & Authorization"
-            subtitle="Official Booking Confirmation & DMC Certification"
-          />
+          <SubPageTop step="04 / SETTLEMENTS & ACCREDITATIONS" badge="TERMS & SIGN-OFF" />
 
-          {/* UPI & Payment Policy */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
-            <div className="rounded-2xl p-5 border space-y-2.5" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
-              <h4 className="text-xs font-black uppercase tracking-wider flex items-center gap-2" style={{ color: theme.primary }}>
-                <CreditCard size={14} style={{ color: theme.accent }} /> Instant UPI &amp; Payment Desk
-              </h4>
-              <p className="text-xs" style={{ color: theme.muted }}>Pay booking advance securely via UPI / GPay / PhonePe:</p>
-              <div className="flex items-center justify-between bg-white rounded-xl px-3.5 py-2.5 border border-slate-200">
-                <strong className="font-mono text-sm text-slate-900">7790008877@ybl</strong>
-                <button
-                  type="button"
-                  onClick={() => {
-                    navigator.clipboard.writeText('7790008877@ybl');
-                    toast.success('UPI ID (7790008877@ybl) copied!');
-                  }}
-                  className="no-print px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-[10px] font-black"
-                >
-                  Copy UPI
-                </button>
-              </div>
-              <p className="text-[11px]" style={{ color: theme.muted }}>
-                24×7 Billing Helpline: <strong>+91 77900 08877</strong> • Email: <strong>ourdreamtrip1@gmail.com</strong>
-              </p>
-              {paymentHistory.length > 0 && (
-                <p className="text-[11px] font-bold text-emerald-700">✓ {paymentHistory.length} payment receipt(s) recorded</p>
-              )}
+          {/* Official UPI Scan & Pay + Direct Desk */}
+          <div className="rounded-2xl p-5 border mb-5 grid grid-cols-1 md:grid-cols-2 gap-5 items-center" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
+            <div className="space-y-1.5 text-xs">
+              <span className="text-[10px] font-black uppercase tracking-widest block" style={{ color: theme.accent }}>Corporate Payment &amp; Booking Desk</span>
+              <h4 className="text-sm font-black" style={{ color: theme.primary }}>OUR DREAM TRIP - HOLIDAYS &amp; TOURS</h4>
+              <p style={{ color: theme.muted }}>Official Support: <strong style={{ color: theme.primary }}>+91 77900 08877</strong></p>
+              <p style={{ color: theme.muted }}>Accounts Email: <strong style={{ color: theme.primary }}>ourdreamtrip1@gmail.com</strong></p>
+              <p style={{ color: theme.muted }}>Regd. ID: <strong style={{ color: theme.primary }}>DOT/ODISHA/TOUR/2016-8941</strong></p>
             </div>
 
-            <div className="rounded-2xl p-5 border space-y-2" style={{ borderColor: theme.border }}>
-              <h4 className="text-xs font-black uppercase tracking-wider pb-2 border-b" style={{ color: theme.primary, borderColor: theme.border }}>
-                Booking &amp; Cancellation Policy
-              </h4>
-              <ul className="space-y-1.5 text-xs" style={{ color: theme.muted }}>
-                <li>• 25% advance to confirm booking; balance upon arrival or 7 days prior.</li>
-                <li>• 100% full refund for cancellations made 15+ days before travel date.</li>
-                <li>• Free rescheduling available up to 7 days prior to journey start.</li>
-                <li>• All vehicles are deep-cleaned, sanitized &amp; driven by verified chauffeurs.</li>
-              </ul>
+            <div className="rounded-xl p-4 bg-white border border-amber-200 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 shrink-0">
+                  <QrCode size={26} />
+                </div>
+                <div>
+                  <span className="text-[9px] font-black uppercase text-amber-700 block">GPay / PhonePe / Paytm UPI</span>
+                  <strong className="text-sm font-black text-slate-900 block">₹{advanceRequired.toLocaleString('en-IN')}.00</strong>
+                  <span className="text-xs font-mono font-bold text-slate-700">7790008877@ybl</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard.writeText('7790008877@ybl');
+                  toast.success('UPI ID (7790008877@ybl) copied!');
+                }}
+                className="no-print px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-[10px] font-black shrink-0"
+              >
+                Copy UPI
+              </button>
             </div>
           </div>
 
-          {/* Prepared By & Digital Signatory */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6 items-center">
-            <div className="rounded-2xl p-5 border flex items-center gap-4" style={{ borderColor: theme.border }}>
-              <img src={rep.avatarUrl} alt={rep.name} className="w-16 h-16 rounded-2xl object-contain bg-white border p-1 shrink-0" crossOrigin="anonymous" />
+          {/* 3-Column: Important Payment Terms | General Guidelines | Cancellation & Refund Schedule */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5 text-[11px]">
+            <div className="rounded-2xl p-4 border space-y-2" style={{ borderColor: theme.border }}>
+              <h5 className="font-black uppercase text-xs" style={{ color: theme.primary }}>💳 Important Payment Terms</h5>
+              <ul className="space-y-1.5" style={{ color: theme.muted }}>
+                <li><strong className="text-rose-600">• No Cash:</strong> No cash transactions are permitted under any circumstances.</li>
+                <li><strong className="text-amber-700">• Staff Pay Prohibited:</strong> Direct payments to drivers or helpers are prohibited.</li>
+                <li><strong style={{ color: theme.primary }}>• Official Account:</strong> Payments are valid only when credited to Our Dream Trip official account or UPI.</li>
+                <li><strong style={{ color: theme.primary }}>• Invoice Ref:</strong> Kindly mention Quotation Ref <strong>{displayId}</strong> when paying.</li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl p-4 border space-y-2" style={{ borderColor: theme.border }}>
+              <h5 className="font-black uppercase text-xs" style={{ color: theme.primary }}>📌 General Guidelines &amp; Terms</h5>
+              <ul className="space-y-1.5" style={{ color: theme.muted }}>
+                <li><strong style={{ color: theme.primary }}>• Hotel Schedule:</strong> Check-in 11:00 AM &amp; Check-out 08:00 AM at Puri.</li>
+                <li><strong style={{ color: theme.primary }}>• Vehicle Duty:</strong> 12 Hours per day disposal basis. Standing A/C strictly prohibited while parked.</li>
+                <li><strong style={{ color: theme.primary }}>• Private Fleet:</strong> Dedicated vehicle exclusively for your group.</li>
+                <li><strong style={{ color: theme.primary }}>• Closed Days:</strong> Nandankanan Zoo &amp; State Museums remain CLOSED on Mondays.</li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl p-4 border space-y-2" style={{ borderColor: theme.border }}>
+              <h5 className="font-black uppercase text-xs" style={{ color: theme.primary }}>🗓️ Cancellation &amp; Refund Schedule</h5>
+              <div className="space-y-1.5">
+                {[
+                  ['45 Days prior to arrival:', '30% Deduction'],
+                  ['30 Days prior to arrival:', '45% Deduction'],
+                  ['15 Days prior to arrival:', '60% Deduction'],
+                  ['07 Days prior to arrival:', '75% Deduction'],
+                  ['03 Days prior to arrival:', '100% Deduction (No Refund)']
+                ].map(([d, r], i) => (
+                  <div key={i} className="flex justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-amber-50/70 border border-amber-100 text-[10px]">
+                    <span className="font-semibold text-slate-700">{d}</span>
+                    <strong className="text-amber-900 text-right">{r}</strong>
+                  </div>
+                ))}
+              </div>
+              <p className="text-[9px] italic pt-1" style={{ color: theme.muted }}>
+                Cancellation notices must be submitted in writing. Disputes subject to Odisha jurisdiction.
+              </p>
+            </div>
+          </div>
+
+          {/* Feedback & Escalation */}
+          <div className="rounded-xl p-3 border text-center mb-5" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
+            <span className="text-[10px] font-black uppercase tracking-widest block" style={{ color: theme.muted }}>Feedback &amp; Escalation</span>
+            <p className="text-xs font-black mt-0.5" style={{ color: theme.primary }}>
+              Direct Helpline: <span style={{ color: theme.accent }}>+91 77900 08877</span> &nbsp;|&nbsp; <span className="font-semibold">We value your feedback!</span>
+            </p>
+          </div>
+
+          {/* Representative & Digital Signatory */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5 items-center">
+            <div className="rounded-2xl p-4 border flex items-center gap-3.5" style={{ borderColor: theme.border }}>
+              <img src={rep.avatarUrl} alt={rep.name} className="w-14 h-14 rounded-2xl object-contain bg-white border p-1 shrink-0" crossOrigin="anonymous" />
               <div className="text-xs">
-                <span className="text-[9px] font-black uppercase tracking-widest block" style={{ color: theme.accent }}>
-                  Prepared By (Executive Tour Representative)
-                </span>
-                <strong className="text-sm block mt-0.5" style={{ color: theme.primary }}>{rep.name}</strong>
-                <span className="block font-semibold" style={{ color: theme.muted }}>{rep.title} • {rep.licNo}</span>
-                <span className="block mt-1" style={{ color: theme.muted }}>📞 {rep.phone} • ✉️ {rep.email}</span>
+                <span className="text-[9px] font-black uppercase tracking-widest block" style={{ color: theme.accent }}>Thanks &amp; Regards,</span>
+                <strong className="text-sm block" style={{ color: theme.primary }}>{rep.name}</strong>
+                <span className="text-[11px] font-semibold block" style={{ color: theme.muted }}>{rep.title} · Our Dream Trip</span>
+                <span className="text-[11px] block mt-0.5" style={{ color: theme.muted }}>📞 {rep.phone} • ✉️ {rep.email}</span>
+                <span className="text-[9px] font-mono font-bold block mt-0.5" style={{ color: theme.accent }}>Official Executive ID: {rep.licNo}</span>
               </div>
             </div>
 
-            <div className="rounded-2xl p-5 border text-right" style={{ borderColor: theme.border }}>
+            <div className="rounded-2xl p-4 border text-right" style={{ borderColor: theme.border }}>
               <p className="text-3xl font-bold italic" style={{ fontFamily: "'Playfair Display', serif", color: theme.accent }}>
                 Our Dream Trip
               </p>
               <div className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-emerald-700 mt-1">
                 <ShieldCheck size={14} /> Digitally Certified &amp; Endorsed
               </div>
-              <p className="text-[10px] font-mono mt-0.5" style={{ color: theme.muted }}>Authorized Signatory: {rep.name}</p>
+              <p className="text-[10px] font-mono mt-0.5" style={{ color: theme.muted }}>Signatory: {rep.name}</p>
             </div>
           </div>
 
-          {/* Legal Footnote & Head Office */}
-          <div className="rounded-2xl p-5 border space-y-2.5 text-center mt-5 mb-2" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
-            <div className="flex flex-wrap justify-between items-center gap-2 text-[10px] font-bold uppercase tracking-wider" style={{ color: theme.muted }}>
+          {/* Legal & Head Office Footer */}
+          <div className="rounded-2xl p-4 border space-y-2 text-center" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
+            <div className="flex flex-wrap justify-between items-center gap-2 text-[9.5px] font-bold uppercase tracking-wider" style={{ color: theme.muted }}>
               <span>REGD: DOT/ODISHA/TOUR/2016-8941</span>
               <span>WEB: www.ourdreamtrip.com</span>
               <span>HELPLINE: +91 77900 08877</span>
-              <span className="font-extrabold" style={{ color: theme.accent }}>Accounts: ourdreamtrip1@gmail.com</span>
+              <span className="font-extrabold" style={{ color: theme.accent }}>ACCOUNTS: ourdreamtrip1@gmail.com</span>
             </div>
             <div className="h-px" style={{ backgroundColor: theme.border }} />
-            <p className="text-[11px] font-bold" style={{ color: theme.muted }}>
+            <p className="text-[10.5px] font-bold" style={{ color: theme.muted }}>
               <strong style={{ color: theme.primary }}>Head Office:</strong> 1850, Jaishpatna, Plot No. 478, Near Paat Sahanipur Toll Plaza, ଜଇଶିପାଟଣା, Patasahanipur, Odisha 752104
             </p>
-            <p className="text-[10px] font-extrabold uppercase tracking-wider" style={{ color: theme.accent }}>
-              Our Dream Trip - Holidays &amp; Tours — Crafting Memorable Travel Experiences Across Odisha &amp; Incredible India
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-              <img src="/images/logo.png" alt="Our Dream Trip Logo" className="h-7 w-auto object-contain rounded" crossOrigin="anonymous" />
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+              <img src="/images/logo.png" alt="Our Dream Trip Logo" className="h-6 w-auto object-contain rounded" crossOrigin="anonymous" />
               {['🏛️ Govt. Regd. DMC', '🚗 Sanitized AC Fleet', '🏨 Verified Stays', '📞 24×7 Concierge'].map((b, i) => (
-                <span key={i} className="px-3 py-1 rounded-full bg-white border border-slate-200 text-[9px] font-extrabold text-slate-700">
+                <span key={i} className="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[9px] font-extrabold text-slate-700">
                   {b}
                 </span>
               ))}
             </div>
           </div>
 
-          <PageFooter pageNum={4} />
+          <PageBottomBar pageNum={4} />
         </section>
       </div>
     </div>
