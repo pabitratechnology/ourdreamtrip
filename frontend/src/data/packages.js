@@ -43,7 +43,12 @@ export const packages = [
       '/images/real/bhubaneswar-dhauli-stupa-real.jpg',
       '/images/real/bhubaneswar-lingaraj-temple-real.jpg',
       '/images/real/puri-golden-beach-sunset-real.jpg',
-      '/images/hero-konark-golden-temple.jpg'
+      '/images/real/bhubaneswar-mukteswar-temple-real.jpg',
+      '/images/real/puri-temple-golden-gate-real.jpg',
+      '/images/real/pipili-applique-crafts-real.jpg',
+      '/images/real/bhubaneswar-rajarani-temple-real.jpg',
+      '/images/real/puri-golden-beach-cabanas-real.jpg',
+      '/images/real/puri-sea-mouth-boating-real.jpg'
     ],
     galleryDetails: [
           {
@@ -71,10 +76,40 @@ export const packages = [
                 "tag": "Beach & Coastal"
           },
           {
-                "url": "/images/hero-konark-golden-temple.jpg",
-                "title": "Konark Sun Temple",
-                "caption": "13th century UNESCO World Heritage Sun Chariot with 24 carved stone wheels",
-                "tag": "UNESCO Monument"
+                "url": "/images/real/bhubaneswar-mukteswar-temple-real.jpg",
+                "title": "Mukteswar Temple & Carved Torana",
+                "caption": "10th-century gem of Kalinga temple architecture with ornate stone archway",
+                "tag": "Heritage Temple"
+          },
+          {
+                "url": "/images/real/puri-temple-golden-gate-real.jpg",
+                "title": "Sacred Temple Golden Entrance",
+                "caption": "Traditional white-and-gold shrine doorway framed by Puri palm trees",
+                "tag": "Spiritual Shrine"
+          },
+          {
+                "url": "/images/real/pipili-applique-crafts-real.jpg",
+                "title": "Pipili Chandua Appliqué Market",
+                "caption": "Colorful handcrafted Pipili appliqué bags, canopies, and Odisha folk art",
+                "tag": "Artisan Village"
+          },
+          {
+                "url": "/images/real/bhubaneswar-rajarani-temple-real.jpg",
+                "title": "Rajarani Temple Gardens, Bhubaneswar",
+                "caption": "11th-century sandstone monument set amid lush manicured lawns",
+                "tag": "UNESCO Heritage"
+          },
+          {
+                "url": "/images/real/puri-golden-beach-cabanas-real.jpg",
+                "title": "Puri Golden Beach Cabanas",
+                "caption": "Relaxing coastal sit-outs along the pristine Puri–Konark Marine Drive",
+                "tag": "Marine Drive"
+          },
+          {
+                "url": "/images/real/puri-sea-mouth-boating-real.jpg",
+                "title": "Puri–Konark Sea Mouth Boating",
+                "caption": "Scenic backwater & river-mouth boat rides along the coastal belt",
+                "tag": "Coastal Cruise"
           }
     ],
     overview: 'The quintessential Odisha experience covering the holy Jagannath Dham Puri, UNESCO World Heritage Konark Sun Temple, and the Temple City Bhubaneswar.',
@@ -99,19 +134,37 @@ export const packages = [
     badge: 'Weekend Special',
     rating: 4.8,
     reviewsCount: 220,
-    img: '/images/real/chilika-sunset-boat-cruise-real.jpg',
+    img: '/images/real/chilika-irrawaddy-dolphins-real.jpg',
     gallery: [
+      '/images/real/chilika-irrawaddy-dolphins-real.jpg',
       '/images/real/chilika-sunset-boat-cruise-real.jpg',
+      '/images/real/chilika-kalijai-island-seagulls-real.jpg',
       '/images/real/chilika-migratory-birds-real.jpg',
-      '/images/real/chilika-seagulls-flock-real.jpg',
-      '/images/hero-chilika-lake-lagoon.jpg'
+      '/images/real/chilika-boat-safari-real.jpg',
+      '/images/real/chilika-satapada-boats-real.jpg',
+      '/images/real/chilika-kalijai-temple-real.jpg',
+      '/images/real/chilika-satapada-viewpoint-real.jpg',
+      '/images/real/chilika-dolphin-surface-real.jpg',
+      '/images/real/chilika-seagulls-flock-real.jpg'
     ],
     galleryDetails: [
+          {
+                "url": "/images/real/chilika-irrawaddy-dolphins-real.jpg",
+                "title": "Rare Irrawaddy Dolphins in Chilika",
+                "caption": "Playful Irrawaddy dolphins surfacing in the brackish waters of Satapada",
+                "tag": "Dolphin Spotting"
+          },
           {
                 "url": "/images/real/chilika-sunset-boat-cruise-real.jpg",
                 "title": "Chilika Lake Sunset Boat Cruise",
                 "caption": "Wooden catamaran cruise across Asia’s largest brackish lagoon at golden hour",
                 "tag": "Lagoon Cruise"
+          },
+          {
+                "url": "/images/real/chilika-kalijai-island-seagulls-real.jpg",
+                "title": "Maa Kalijai Island & Seagulls",
+                "caption": "Sacred island temple framed by soaring migratory gulls at dusk",
+                "tag": "Spiritual Island"
           },
           {
                 "url": "/images/real/chilika-migratory-birds-real.jpg",
@@ -120,16 +173,40 @@ export const packages = [
                 "tag": "Wildlife Safari"
           },
           {
+                "url": "/images/real/chilika-boat-safari-real.jpg",
+                "title": "Satapada Private Boat Jetty",
+                "caption": "Colorful motorized tourist boats ready for Satapada & Sea Mouth excursions",
+                "tag": "Boat Safari"
+          },
+          {
+                "url": "/images/real/chilika-satapada-boats-real.jpg",
+                "title": "Traditional Blue Boats of Chilika",
+                "caption": "Serene morning at Chilika boat harbour before island hopping",
+                "tag": "Lagoon"
+          },
+          {
+                "url": "/images/real/chilika-kalijai-temple-real.jpg",
+                "title": "Maa Kalijai Island Shrine",
+                "caption": "Revered island shrine of Goddess Kalijai in the heart of Chilika Lake",
+                "tag": "Island Temple"
+          },
+          {
+                "url": "/images/real/chilika-satapada-viewpoint-real.jpg",
+                "title": "Chilika Waterfront Promenade",
+                "caption": "Iconic Konark-wheel monument along the Satapada lakeside promenade",
+                "tag": "Landmark"
+          },
+          {
+                "url": "/images/real/chilika-dolphin-surface-real.jpg",
+                "title": "Satapada Dolphin Sanctuary",
+                "caption": "Close-up sightings of Chilika's protected Irrawaddy dolphin pods",
+                "tag": "Eco Wonder"
+          },
+          {
                 "url": "/images/real/chilika-seagulls-flock-real.jpg",
                 "title": "Mangalajodi & Satapada Birding",
                 "caption": "Winter migratory birds gliding over tranquil Chilika brackish waters",
                 "tag": "Bird Sanctuary"
-          },
-          {
-                "url": "/images/hero-chilika-lake-lagoon.jpg",
-                "title": "Satapada Dolphin Point & Sea Mouth",
-                "caption": "Scenic islands where Chilika Lake merges with the Bay of Bengal ocean",
-                "tag": "Sea Mouth Beach"
           }
     ],
     overview: 'Asia’s largest brackish water lagoon, home to playful rare Irrawaddy dolphins, sea-mouth beaches, fresh crab delicacies, and the holy island shrine of Maa Kalijai.',

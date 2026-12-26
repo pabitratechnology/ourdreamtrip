@@ -142,7 +142,7 @@ const HERO_BACKGROUND_SLIDES = [
     shortName: 'Chilika & Dolphins',
     badge: '🐬 Irrawaddy Dolphins & Pink Flamingos',
     location: 'Chilika Lake & Satapada Lagoon',
-    img: '/images/hero-chilika-lake-lagoon.jpg',
+    img: '/images/real/chilika-irrawaddy-dolphins-real.jpg',
     icon: FaTree,
     tagline: 'Asia\'s largest brackish lagoon, island cruises & migratory birds'
   },
