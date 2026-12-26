@@ -2,28 +2,29 @@ import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { 
   User, Mail, Phone, Shield, Camera, Lock, CheckCircle, Award, 
-  Sparkles, Key, FileText, BadgeCheck, Save
+  Sparkles, Key, FileText, BadgeCheck, Save, Upload
 } from 'lucide-react';
 import { toast } from 'sonner';
 
 export const SubAdminProfile: React.FC = () => {
-  const { user, updateUser } = useAuth();
+  const { user, token, updateUser } = useAuth();
   
-  const isBandana = user?.email === 'ourdreamtrip1@gmail.com';
-  const isBalaram = user?.email === 'ourdreamtrip1@gmail.com';
-  const isBijaylaxmi = user?.email === 'ourdreamtrip1@gmail.com';
+  const defaultAvatar = '/images/owner-priti-ranjan.jpg';
 
-  const defaultAvatar = isBandana
-    ? '/images/logo.png'
-    : isBijaylaxmi
-    ? '/images/logo.png'
-    : '/images/logo.png';
-
-  const [name, setName] = useState(user?.name || (isBandana ? 'Odisha Heritage Desk' : isBijaylaxmi ? 'Fleet & Concierge Desk' : 'Our Dream Trip Desk'));
-  const [email] = useState(user?.email || (isBandana ? 'ourdreamtrip1@gmail.com' : isBijaylaxmi ? 'ourdreamtrip1@gmail.com' : 'ourdreamtrip1@gmail.com'));
-  const [phone, setPhone] = useState(user?.phone || (isBandana ? '+91 77900 08877' : isBijaylaxmi ? '+91 77900 08877' : '+91 77900 08877'));
-  const [title, setTitle] = useState(isBandana ? 'Senior Tour Specialist' : isBijaylaxmi ? 'Senior Tour Specialist & Executive' : 'Senior Travel Consultant');
-  const [avatarUrl, setAvatarUrl] = useState(user?.avatarUrl || defaultAvatar);
+  const [name, setName] = useState(
+    user?.name && user.name !== 'Our Dream Trip Administrator'
+      ? user.name
+      : 'Priti Ranjan Behera'
+  );
+  const [email] = useState(user?.email || 'ourdreamtrip1@gmail.com');
+  const [phone, setPhone] = useState(user?.phone || '+91 77900 08877');
+  const [title, setTitle] = useState((user as any)?.title || 'Founder & Managing Director');
+  const [avatarUrl, setAvatarUrl] = useState(
+    user?.avatarUrl && user.avatarUrl !== '/images/logo.png'
+      ? user.avatarUrl
+      : defaultAvatar
+  );
+  const [uploadingAvatar, setUploadingAvatar] = useState(false);
   
   const [oldPassword, setOldPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -76,11 +77,42 @@ export const SubAdminProfile: React.FC = () => {
     }, 800);
   };
 
+  const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploadingAvatar(true);
+    const formData = new FormData();
+    formData.append('image', file);
+
+    try {
+      const res = await fetch('/api/admin/upload', {
+        method: 'POST',
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+        body: formData
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.url) {
+        throw new Error(data?.error || 'Photo upload failed');
+      }
+      setAvatarUrl(data.url);
+      if (user) {
+        updateUser({ ...user, avatarUrl: data.url } as any);
+      }
+      toast.success('Profile photo uploaded & updated!');
+    } catch (err: any) {
+      toast.error(err?.message || 'Failed to upload profile photo');
+    } finally {
+      setUploadingAvatar(false);
+      e.target.value = '';
+    }
+  };
+
   const PRESET_AVATARS = [
+    '/images/owner-priti-ranjan.jpg',
+    '/images/quotation-logo.jpg',
     'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80',
     'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80',
-    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
-    'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80',
     'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80'
   ];
 
@@ -134,32 +166,59 @@ export const SubAdminProfile: React.FC = () => {
               </div>
             </div>
 
-            {/* Profile Avatar Selection */}
-            <div>
-              <label className="text-xs font-black text-gray-600 uppercase tracking-wider block mb-2">
-                Choose Profile Photo Avatar
-              </label>
-              <div className="flex items-center gap-3 flex-wrap mb-3">
-                {PRESET_AVATARS.map((url, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => setAvatarUrl(url)}
-                    className={`w-12 h-12 rounded-xl overflow-hidden border-2 transition-all ${
-                      avatarUrl === url ? 'border-orange-500 ring-2 ring-orange-500/30 scale-105' : 'border-gray-200 opacity-60 hover:opacity-100'
-                    }`}
-                  >
-                    <img src={url} alt={`Avatar ${i}`} className="w-full h-full object-cover" />
-                  </button>
-                ))}
+            {/* Profile Avatar Selection & Direct Upload */}
+            <div className="rounded-2xl p-4 bg-slate-50 border border-slate-200/80 space-y-3">
+              <div className="flex items-center justify-between flex-wrap gap-3">
+                <div className="flex items-center gap-3.5">
+                  <img
+                    src={avatarUrl}
+                    alt={name}
+                    className="w-16 h-16 rounded-2xl object-cover object-top border-2 border-amber-400 shadow-md bg-white shrink-0"
+                  />
+                  <div>
+                    <span className="text-[10px] font-black uppercase tracking-widest text-emerald-700 block">Current Profile Photo</span>
+                    <strong className="text-xs font-extrabold text-blue-950 block">{name}</strong>
+                    <span className="text-[10px] text-gray-500 block">Shown on Officer Profile &amp; Proposals</span>
+                  </div>
+                </div>
+
+                <label className="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-700 hover:to-amber-600 text-white text-xs font-black shadow-md transition-all">
+                  <Upload className="w-4 h-4" />
+                  <span>{uploadingAvatar ? 'Uploading...' : 'Upload Photo'}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    disabled={uploadingAvatar}
+                    onChange={handleAvatarUpload}
+                    className="hidden"
+                  />
+                </label>
               </div>
-              <div className="flex items-center gap-2">
+
+              <div>
+                <label className="text-[10px] font-black text-gray-500 uppercase tracking-wider block mb-2">
+                  Or Choose Saved Avatar / Logo
+                </label>
+                <div className="flex items-center gap-3 flex-wrap mb-2.5">
+                  {PRESET_AVATARS.map((url, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => setAvatarUrl(url)}
+                      className={`w-12 h-12 rounded-xl overflow-hidden border-2 transition-all ${
+                        avatarUrl === url ? 'border-orange-500 ring-2 ring-orange-500/30 scale-105' : 'border-gray-200 opacity-75 hover:opacity-100'
+                      }`}
+                    >
+                      <img src={url} alt={`Avatar ${i}`} className="w-full h-full object-cover object-top" />
+                    </button>
+                  ))}
+                </div>
                 <input
                   type="text"
                   value={avatarUrl}
                   onChange={e => setAvatarUrl(e.target.value)}
                   placeholder="Or paste custom image URL..."
-                  className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-orange-500"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:border-orange-500"
                 />
               </div>
             </div>
@@ -328,12 +387,12 @@ export const SubAdminProfile: React.FC = () => {
             <div className="space-y-3.5 text-xs font-semibold">
               <div className="bg-white/5 p-3.5 rounded-2xl border border-white/10 flex justify-between items-center">
                 <span className="text-gray-400 text-[10px] uppercase font-bold">Member ID:</span>
-                <span className="font-mono font-black text-amber-300">{isBandana ? 'ODT/OD-MEMBER/0002' : isBijaylaxmi ? 'ODT/OD-MEMBER/0003' : 'ODT/OD-MEMBER/0001'}</span>
+                <span className="font-mono font-black text-amber-300">ODT/OD-MEMBER/0001</span>
               </div>
 
               <div className="bg-white/5 p-3.5 rounded-2xl border border-white/10 flex justify-between items-center">
                 <span className="text-gray-400 text-[10px] uppercase font-bold">Assigned Representative:</span>
-                <span className="font-bold text-emerald-300">{isBandana ? 'Odisha Heritage Desk' : isBijaylaxmi ? 'Fleet & Concierge Desk' : 'Our Dream Trip Desk'}</span>
+                <span className="font-bold text-emerald-300">{name || 'Priti Ranjan Behera'}</span>
               </div>
 
               <div className="bg-white/5 p-3.5 rounded-2xl border border-white/10 flex justify-between items-center">
