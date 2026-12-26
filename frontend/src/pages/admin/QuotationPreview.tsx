@@ -199,7 +199,7 @@ const PAGE_THEMES = {
     accentSoft: '#f0f7ff',
     warmSoft: '#fffbeb',
     primary: '#06245f',
-    muted: '#64748b',
+    muted: '#334155',
     border: '#dbeafe',
     isDark: false
   },
@@ -213,7 +213,7 @@ const PAGE_THEMES = {
     accentSoft: '#fffbeb',
     warmSoft: '#fef3c7',
     primary: '#451a03',
-    muted: '#78716c',
+    muted: '#57534e',
     border: '#fde68a',
     isDark: false
   },
@@ -227,7 +227,7 @@ const PAGE_THEMES = {
     accentSoft: '#ecfdf5',
     warmSoft: '#f0fdf4',
     primary: '#064e3b',
-    muted: '#475569',
+    muted: '#334155',
     border: '#a7f3d0',
     isDark: false
   },
@@ -241,7 +241,7 @@ const PAGE_THEMES = {
     accentSoft: '#1e293b',
     warmSoft: '#1e293b',
     primary: '#f8fafc',
-    muted: '#94a3b8',
+    muted: '#cbd5e1',
     border: '#334155',
     isDark: true
   }
@@ -572,10 +572,10 @@ export default function QuotationPreview() {
                     Issued: {new Date(q.createdAt || Date.now()).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
                   </span>
                 </div>
-                <span className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border ${
-                  isConfirmed ? 'border-emerald-600 text-emerald-700 bg-emerald-50' : 'border-amber-500 text-amber-700 bg-amber-50'
+                <span className={`px-3 py-1 rounded-full text-[9.5px] font-black uppercase tracking-widest border ${
+                  isConfirmed ? 'border-emerald-600 text-emerald-800 bg-emerald-50' : 'border-amber-500 text-amber-800 bg-amber-50'
                 }`}>
-                  {isConfirmed ? '✓ Confirmed Voucher' : '● Official Inquiry'}
+                  {isConfirmed ? '✓ Booking Confirmed' : '✓ Inquiry Confirmed'}
                 </span>
               </div>
             </div>
@@ -585,34 +585,43 @@ export default function QuotationPreview() {
               className="px-5 sm:px-7 py-4 text-white grid grid-cols-2 lg:grid-cols-4 gap-4 items-center"
               style={{ background: theme.bannerBg }}
             >
-              <div className="border-r border-white/15 pr-3">
-                <span className="text-[9px] font-bold uppercase tracking-widest text-teal-200 block">Prepared For</span>
-                <strong className="text-xs sm:text-sm font-black text-white block truncate mt-0.5">{q.guestName || 'Valued Guest'}</strong>
-                <span className="text-[10px] text-white/75 block">{q.paxCount || 2} Pax · {q.durationDays || itinerary.length || 1} Days</span>
+              <div className="border-r border-white/20 pr-3">
+                <span className="text-[9.5px] font-black uppercase tracking-widest text-teal-200 block">Prepared For</span>
+                <strong className="text-sm font-black text-white block truncate mt-0.5">{q.guestName || 'Valued Guest'}</strong>
+                <span className="text-[11px] font-semibold text-white/95 block">{q.paxCount || 2} Pax · {q.durationDays || itinerary.length || 1} Days</span>
               </div>
-              <div className="lg:border-r lg:border-white/15 pr-3">
-                <span className="text-[9px] font-bold uppercase tracking-widest text-teal-200 block">Arrival Schedule</span>
-                <strong className="text-xs sm:text-sm font-black text-white block truncate mt-0.5">{q.pickupDate || 'Flexible'}</strong>
-                <span className="text-[10px] text-white/75 block truncate">{q.pickupAddress || 'As per itinerary'}</span>
+              <div className="lg:border-r lg:border-white/20 pr-3">
+                <span className="text-[9.5px] font-black uppercase tracking-widest text-teal-200 block">Arrival Schedule</span>
+                <strong className="text-sm font-black text-white block truncate mt-0.5">{q.pickupDate || 'Flexible'}</strong>
+                <span className="text-[11px] font-semibold text-white/95 block truncate">{q.pickupAddress || 'As per itinerary'}</span>
               </div>
-              <div className="border-r border-white/15 pr-3">
-                <span className="text-[9px] font-bold uppercase tracking-widest text-teal-200 block">Departure Schedule</span>
-                <strong className="text-xs sm:text-sm font-black text-white block truncate mt-0.5">{q.returnDate || 'As per schedule'}</strong>
-                <span className="text-[10px] text-white/75 block truncate">{q.returnAddress || 'Drop transfer'}</span>
+              <div className="border-r border-white/20 pr-3">
+                <span className="text-[9.5px] font-black uppercase tracking-widest text-teal-200 block">Departure Schedule</span>
+                <strong className="text-sm font-black text-white block truncate mt-0.5">{q.returnDate || 'As per schedule'}</strong>
+                <span className="text-[11px] font-semibold text-white/95 block truncate">{q.returnAddress || 'Drop transfer'}</span>
               </div>
-              <div className="lg:text-right">
-                <span className="text-[9px] font-bold uppercase tracking-widest text-amber-300 block">
+              <div className="lg:text-right flex flex-col lg:items-end justify-center gap-1">
+                <span className="text-[9.5px] font-black uppercase tracking-widest text-amber-300 block">
                   Total Investment ({gstRate > 0 ? `Incl. ${gstRate}% GST` : 'Net'})
                 </span>
-                <strong className="text-xl sm:text-2xl font-black text-amber-300 leading-none block mt-0.5">
-                  ₹{grandTotal.toLocaleString('en-IN')}
-                </strong>
+                <div className="flex lg:justify-end items-center gap-2 flex-wrap">
+                  <strong className="text-xl sm:text-2xl font-black text-amber-300 leading-none">
+                    {grandTotal > 0 ? `₹${grandTotal.toLocaleString('en-IN')}` : 'Custom Quote'}
+                  </strong>
+                  <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider border ${
+                    isConfirmed
+                      ? 'bg-emerald-500/20 border-emerald-300 text-emerald-200'
+                      : 'bg-amber-400/20 border-amber-300 text-amber-200'
+                  }`}>
+                    {isConfirmed ? '✓ Confirmed' : '✓ Inquiry Confirmed'}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
 
           {/* Personalized Executive Greeting */}
-          <div className="mb-5 rounded-2xl p-5 sm:p-6 border-l-4 text-[13px] sm:text-sm space-y-2 leading-relaxed" style={{ borderColor: theme.border, borderLeftColor: theme.accent, backgroundColor: theme.warmSoft, color: theme.muted }}>
+          <div className="mb-5 rounded-2xl p-5 sm:p-6 border-l-4 text-[13px] sm:text-sm font-medium space-y-2 leading-relaxed" style={{ borderColor: theme.border, borderLeftColor: theme.accent, backgroundColor: theme.warmSoft, color: theme.muted }}>
             <p className="text-lg sm:text-xl font-bold" style={{ fontFamily: "'Cormorant Garamond', 'Playfair Display', Georgia, serif", color: theme.primary }}>
               Dear {q.guestName || 'Valued Guest'},
             </p>
