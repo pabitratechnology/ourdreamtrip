@@ -329,6 +329,57 @@ export function PackageDetails({ cat }) {
   const [openDay, setOpenDay] = useState(0);
   const [allDaysOpen, setAllDaysOpen] = useState(false);
   const [guestsCount, setGuestsCount] = useState(2);
+  const [bookingForm, setBookingForm] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    travelDate: '',
+    pickupCity: 'Bhubaneswar Airport / Railway Station',
+    notes: ''
+  });
+  const [bookingSubmitting, setBookingSubmitting] = useState(false);
+  const [bookingError, setBookingError] = useState('');
+  const [bookingSuccess, setBookingSuccess] = useState(null);
+
+  const handleDirectBookingSubmit = async (e) => {
+    e.preventDefault();
+    if (!bookingForm.name.trim() || !bookingForm.phone.trim()) {
+      setBookingError('Please enter your name and mobile number.');
+      return;
+    }
+    setBookingSubmitting(true);
+    setBookingError('');
+    try {
+      const res = await fetch('/api/bookings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'Tour Package',
+          name: bookingForm.name.trim(),
+          phone: bookingForm.phone.trim(),
+          email: bookingForm.email.trim(),
+          destination: pkg.title,
+          packageTitle: pkg.title,
+          packageSlug: pkg.slug,
+          packageId: pkg.id,
+          date: bookingForm.travelDate || 'Flexible',
+          pickup: bookingForm.pickupCity || 'Bhubaneswar / Puri',
+          guests: guestsCount,
+          estimatedTotal: totalCost,
+          details: `Package: ${pkg.title} (${pkg.days}) | Guests: ${guestsCount} | Estimated Total: ₹${totalCost.toLocaleString('en-IN')} | Pickup: ${bookingForm.pickupCity || 'Bhubaneswar / Puri'}${bookingForm.notes ? ` | Notes: ${bookingForm.notes}` : ''}`
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Could not submit booking. Please try again.');
+      }
+      setBookingSuccess(data.booking || { id: 'CONFIRMED' });
+    } catch (err) {
+      setBookingError(err.message || 'Network error while submitting booking.');
+    } finally {
+      setBookingSubmitting(false);
+    }
+  };
 
   useEffect(() => {
     // 1. Initial display from static dataset if available (with smart alias/fuzzy resolution)
@@ -537,34 +588,35 @@ export function PackageDetails({ cat }) {
 
               {/* Side Mosaic Tiles */}
               <div className="mosaic-secondary-col">
-                {currentGallery.slice(0, 4).map((imgUrl, i) => {
-                  const isLastTile = i === 3 && currentGallery.length > 4;
+                {(currentGallery.length > 1 ? currentGallery.slice(1, 5) : currentGallery.slice(0, 4)).map((imgUrl, idx) => {
+                  const realIndex = currentGallery.length > 1 ? idx + 1 : idx;
+                  const isLastTile = idx === 3 && currentGallery.length > 5;
                   return (
                     <div
-                      key={i}
-                      className={`mosaic-tile ${activeImgIndex === i ? 'active' : ''}`}
+                      key={realIndex}
+                      className={`mosaic-tile ${activeImgIndex === realIndex ? 'active' : ''}`}
                       onClick={() => {
-                        setActiveImgIndex(i);
+                        setActiveImgIndex(realIndex);
                         if (isLastTile) setLightboxOpen(true);
                       }}
                     >
                       <img
                         src={imgUrl}
-                        alt={`${pkg.title} spot ${i + 1}`}
+                        alt={`${pkg.title} spot ${realIndex + 1}`}
                         onError={e => {
                           e.target.onerror = null;
-                          e.target.src = '/images/pkg-golden-triangle.jpg';
+                          e.target.src = '/images/real/puri-jagannath-temple-real.jpg';
                         }}
                       />
                       {isLastTile ? (
                         <div className="mosaic-more-overlay">
-                          <strong>+{currentGallery.length - 3}</strong>
+                          <strong>+{currentGallery.length - 4}</strong>
                           <span>More Photos</span>
                         </div>
                       ) : (
-                        galleryDetails[i] && (
+                        galleryDetails[realIndex] && (
                           <div className="tile-micro-caption">
-                            <span>{galleryDetails[i].title}</span>
+                            <span>{galleryDetails[realIndex].title}</span>
                           </div>
                         )
                       )}
@@ -855,23 +907,31 @@ export function PackageDetails({ cat }) {
         </div>
 
         {/* Sticky Booking & Quotation Card */}
-        <aside className="detail-sidebar-col">
-          <div className="sticky-booking-card glass-card">
-            <div className="pricing-header">
-              <span className="price-tagline">Price Per Person (Starting)</span>
-              <div className="rate-amount-row">
-                <h2><FaRupeeSign className="inr-large" />{pkg.price.toLocaleString('en-IN')}</h2>
+        <aside className="detail-sidebar-col" id="direct-booking-form">
+          <div className="sticky-booking-card glass-card" style={{ padding: '1.35rem' }}>
+            <div className="pricing-header" style={{ textAlign: 'left' }}>
+              <span className="price-tagline" style={{ display: 'block', fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#64748b' }}>
+                Price Per Person (Starting)
+              </span>
+              <div className="rate-amount-row" style={{ display: 'flex', alignItems: 'baseline', gap: '0.6rem', flexWrap: 'wrap', marginTop: '0.25rem' }}>
+                <h2 style={{ display: 'inline-flex', alignItems: 'center', fontSize: '1.85rem', fontWeight: 900, color: '#06245f', lineHeight: 1.1, margin: 0, whiteSpace: 'nowrap' }}>
+                  <FaRupeeSign style={{ fontSize: '1.35rem', marginRight: '2px' }} />{pkg.price.toLocaleString('en-IN')}
+                </h2>
                 {pkg.originalPrice && (
-                  <span className="strike-amount">₹{pkg.originalPrice.toLocaleString('en-IN')}</span>
+                  <span className="strike-amount" style={{ fontSize: '0.95rem', color: '#94a3b8', textDecoration: 'line-through', fontWeight: 600 }}>
+                    ₹{pkg.originalPrice.toLocaleString('en-IN')}
+                  </span>
                 )}
               </div>
-              <small className="tax-subtext">Includes private AC vehicle, hotel stay &amp; breakfast</small>
+              <small className="tax-subtext" style={{ display: 'block', marginTop: '0.35rem', color: '#047857', fontWeight: 700, fontSize: '0.76rem' }}>
+                ✓ Includes private AC vehicle, hotel stay &amp; breakfast
+              </small>
             </div>
 
-            <hr className="divider-line" />
+            <hr className="divider-line" style={{ margin: '0.9rem 0' }} />
 
-            <div className="price-calculator-row">
-              <label>Number of Guests:</label>
+            <div className="price-calculator-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
+              <label style={{ fontWeight: 800, fontSize: '0.82rem', color: '#0f172a' }}>Number of Guests:</label>
               <div className="guest-stepper">
                 <button
                   type="button"
@@ -889,20 +949,149 @@ export function PackageDetails({ cat }) {
               </div>
             </div>
 
-            <div className="total-calculation-box">
-              <span>Estimated Total ({guestsCount} {guestsCount === 1 ? 'Guest' : 'Guests'}):</span>
-              <strong>₹{totalCost.toLocaleString('en-IN')}</strong>
+            <div
+              className="total-calculation-box"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '0.5rem',
+                padding: '0.7rem 0.9rem',
+                borderRadius: '0.85rem',
+                background: '#f0f7ff',
+                border: '1px solid #dbeafe',
+                marginBottom: '1rem'
+              }}
+            >
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#334155' }}>
+                Estimated Total ({guestsCount} {guestsCount === 1 ? 'Guest' : 'Guests'})
+              </span>
+              <strong style={{ fontSize: '1.15rem', fontWeight: 900, color: '#06245f', whiteSpace: 'nowrap' }}>
+                ₹{totalCost.toLocaleString('en-IN')}
+              </strong>
             </div>
 
-            <div className="booking-cta-btns">
-              <Btn
-                to={`/book-your-trip?package=${pkg.slug}&guests=${guestsCount}`}
-                variant="yellow"
-                className="btn-full btn-lg"
+            {/* Direct Inline Booking Form */}
+            {bookingSuccess ? (
+              <div
+                style={{
+                  padding: '1rem',
+                  borderRadius: '1rem',
+                  background: '#ecfdf5',
+                  border: '1.5px solid #34d399',
+                  marginBottom: '1rem',
+                  textAlign: 'left'
+                }}
               >
-                Proceed to Book Package
-              </Btn>
+                <div style={{ fontWeight: 900, color: '#065f46', fontSize: '0.95rem', marginBottom: '0.35rem' }}>
+                  ✓ Booking Request Received!
+                </div>
+                <p style={{ fontSize: '0.78rem', color: '#047857', margin: '0 0 0.65rem', lineHeight: 1.45 }}>
+                  Ref: <strong>{bookingSuccess.id}</strong> · Our team has received your booking for <strong>{pkg.title}</strong> ({guestsCount} Guests) and will call you shortly.
+                </p>
+                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <a
+                    href={`https://wa.me/${CONTACT.tel.slice(1)}?text=${encodeURIComponent(`Hi Our Dream Trip, I just submitted booking #${bookingSuccess.id} for ${pkg.title} (${guestsCount} Guests, Est. ₹${totalCost.toLocaleString('en-IN')}). Name: ${bookingForm.name}, Phone: ${bookingForm.phone}, Date: ${bookingForm.travelDate || 'Flexible'}`)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-wa btn-full"
+                    style={{ fontSize: '0.8rem', padding: '0.55rem 0.75rem' }}
+                  >
+                    <FaWhatsapp /> Confirm Instantly on WhatsApp
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBookingSuccess(null);
+                      setBookingForm({ name: '', phone: '', email: '', travelDate: '', pickupCity: 'Bhubaneswar Airport / Railway Station', notes: '' });
+                    }}
+                    style={{
+                      width: '100%',
+                      background: 'transparent',
+                      border: '1px solid #a7f3d0',
+                      borderRadius: '0.6rem',
+                      padding: '0.45rem',
+                      fontSize: '0.75rem',
+                      fontWeight: 700,
+                      color: '#065f46',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    Submit Another Booking
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleDirectBookingSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', marginBottom: '0.9rem' }}>
+                <div style={{ fontSize: '0.72rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#06245f' }}>
+                  Quick Direct Package Booking
+                </div>
 
+                {bookingError && (
+                  <div style={{ padding: '0.5rem 0.75rem', borderRadius: '0.6rem', background: '#fef2f2', border: '1px solid #fecaca', color: '#b91c1c', fontSize: '0.75rem', fontWeight: 700 }}>
+                    {bookingError}
+                  </div>
+                )}
+
+                <input
+                  type="text"
+                  required
+                  placeholder="Your Full Name *"
+                  value={bookingForm.name}
+                  onChange={e => setBookingForm(prev => ({ ...prev, name: e.target.value }))}
+                  style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '0.7rem', border: '1px solid #cbd5e1', fontSize: '0.82rem', fontWeight: 600 }}
+                />
+                <input
+                  type="tel"
+                  required
+                  placeholder="Mobile / WhatsApp Number *"
+                  value={bookingForm.phone}
+                  onChange={e => setBookingForm(prev => ({ ...prev, phone: e.target.value }))}
+                  style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '0.7rem', border: '1px solid #cbd5e1', fontSize: '0.82rem', fontWeight: 600 }}
+                />
+                <input
+                  type="email"
+                  placeholder="Email Address (Optional)"
+                  value={bookingForm.email}
+                  onChange={e => setBookingForm(prev => ({ ...prev, email: e.target.value }))}
+                  style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '0.7rem', border: '1px solid #cbd5e1', fontSize: '0.82rem', fontWeight: 600 }}
+                />
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
+                  <input
+                    type="date"
+                    value={bookingForm.travelDate}
+                    onChange={e => setBookingForm(prev => ({ ...prev, travelDate: e.target.value }))}
+                    title="Preferred Travel Date"
+                    style={{ width: '100%', padding: '0.55rem 0.65rem', borderRadius: '0.7rem', border: '1px solid #cbd5e1', fontSize: '0.78rem', fontWeight: 600 }}
+                  />
+                  <input
+                    type="text"
+                    placeholder="Pickup City"
+                    value={bookingForm.pickupCity}
+                    onChange={e => setBookingForm(prev => ({ ...prev, pickupCity: e.target.value }))}
+                    style={{ width: '100%', padding: '0.55rem 0.65rem', borderRadius: '0.7rem', border: '1px solid #cbd5e1', fontSize: '0.78rem', fontWeight: 600 }}
+                  />
+                </div>
+                <textarea
+                  rows={2}
+                  placeholder="Hotel category / custom notes (Optional)"
+                  value={bookingForm.notes}
+                  onChange={e => setBookingForm(prev => ({ ...prev, notes: e.target.value }))}
+                  style={{ width: '100%', padding: '0.55rem 0.75rem', borderRadius: '0.7rem', border: '1px solid #cbd5e1', fontSize: '0.78rem', resize: 'vertical' }}
+                />
+
+                <button
+                  type="submit"
+                  disabled={bookingSubmitting}
+                  className="btn btn-yellow btn-full btn-lg"
+                  style={{ fontWeight: 900, fontSize: '0.92rem', padding: '0.75rem 1rem', cursor: 'pointer' }}
+                >
+                  {bookingSubmitting ? 'Submitting Booking...' : 'Confirm & Book Package'}
+                </button>
+              </form>
+            )}
+
+            <div className="booking-cta-btns" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
               <a
                 href={`https://wa.me/${CONTACT.tel.slice(1)}?text=Hi%20Our%20Dream%20Trip,%20I%20am%20interested%20in%20${encodeURIComponent(pkg.title)}%20(${pkg.days})%20for%20${guestsCount}%20guests.`}
                 className="btn btn-wa btn-full"
@@ -942,9 +1131,13 @@ export function PackageDetails({ cat }) {
           >
             <FaWhatsapp /> Chat
           </a>
-          <Btn to={`/book-your-trip?package=${pkg.slug}&guests=${guestsCount}`} variant="yellow" className="btn-sm">
+          <button
+            type="button"
+            className="btn btn-yellow btn-sm"
+            onClick={() => document.getElementById('direct-booking-form')?.scrollIntoView({ behavior: 'smooth' })}
+          >
             Book Now
-          </Btn>
+          </button>
         </div>
       </div>
 
