@@ -49,7 +49,7 @@ const topCategories = [
     tag: '18+ Handcrafted Tours',
     desc: 'Spiritual Jagannath Dham, Sun Temple Konark, Chilika Dolphins & Daringbadi Hills.',
     to: '/odisha-tour-packages',
-    img: '/images/pkg-golden-triangle.jpg',
+    img: '/images/real/puri-jagannath-temple-real.jpg',
     btnText: 'Explore Odisha Tours'
   },
   {
@@ -82,25 +82,25 @@ const odishaExperiences = [
   {
     title: 'Divine Jagannath Rath Yatra & Mahaprasad',
     desc: 'Feel the spiritual resonance of the world-famous Chariot Festival and taste the sacred 56 bhog Mahaprasad prepared in world’s largest earthen kitchen.',
-    img: 'https://images.unsplash.com/photo-1598890777032-bde835ba27c2?auto=format&fit=crop&w=800&q=80',
+    img: '/images/real/puri-rath-yatra-chariot-real.jpg',
     tag: 'Spiritual Miracle'
   },
   {
-    title: 'Raghurajpur Heritage Crafts & Gotipua Dance',
-    desc: 'Walk through an open-air living art gallery where every household paints intricate Pattachitra scrolls and young artists practice ancient Gotipua temple dance.',
-    img: 'https://images.unsplash.com/photo-1627916607164-7b20241db935?auto=format&fit=crop&w=800&q=80',
+    title: 'Bhubaneswar Temple City & Heritage Crafts',
+    desc: 'Explore 500+ ancient Kalinga stone temples including Lingaraj Temple, Dhauli Peace Pagoda, and Raghurajpur Pattachitra artisan villages.',
+    img: '/images/real/bhubaneswar-lingaraj-temple-real.jpg',
     tag: 'Living Heritage'
   },
   {
     title: 'Chilika Lake Dolphins & Mangalajodi Birding',
     desc: 'Witness playful Irrawaddy dolphins breach turquoise waters at Satapada and observe 1.5 million migratory Siberian waterfowl in Mangalajodi wetlands.',
-    img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
+    img: '/images/real/chilika-sunset-boat-cruise-real.jpg',
     tag: 'Eco Wonder'
   },
   {
     title: 'Misty Daringbadi & Deomali Peak Escapes',
     desc: 'Breathe pine-scented mountain air in Daringbadi (the Kashmir of Odisha) and stand above the clouds at Deomali, the highest mountain summit in Odisha.',
-    img: '/images/pkg-daringbadi.jpg',
+    img: '/images/real/daringbadi-pine-mist-road-real.jpg',
     tag: 'Highland Serenity'
   }
 ];

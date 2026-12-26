@@ -69,8 +69,8 @@ export const AboutUs = () => {
           <div className="about-image-col">
             <div className="about-img-stack">
               <img
-                src="https://images.unsplash.com/photo-1598890777032-bde835ba27c2?auto=format&fit=crop&w=800&q=80"
-                alt="Konark Sun Temple"
+                src="/images/real/puri-jagannath-temple-real.jpg"
+                alt="Lord Jagannath Temple Puri - Our Dream Trip"
                 className="about-img-main"
               />
               <div className="about-stat-floater glass-navy">
@@ -242,18 +242,18 @@ export const CarRental = () => {
 };
 
 const galleryItems = [
-  { id: 1, title: 'Lord Jagannath Temple Chariot, Puri', tag: 'Spiritual', img: 'https://images.unsplash.com/photo-1598890777032-bde835ba27c2?auto=format&fit=crop&w=800&q=80' },
-  { id: 2, title: 'UNESCO Sun Temple Wheel, Konark', tag: 'Heritage', img: 'https://images.unsplash.com/photo-1627916607164-7b20241db935?auto=format&fit=crop&w=800&q=80' },
-  { id: 3, title: 'Chilika Lake Irrawaddy Dolphin Waters', tag: 'Lakes', img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80' },
-  { id: 4, title: 'Daringbadi Pine Forest & Misty Valley', tag: 'Hills', img: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80' },
-  { id: 5, title: 'Similipal Tiger Reserve & Waterfall Safari', tag: 'Wildlife', img: 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80' },
-  { id: 6, title: 'Bhitarkanika Mangroves & River Creeks', tag: 'Wildlife', img: 'https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=800&q=80' },
-  { id: 7, title: 'Gopalpur-on-Sea Golden Beach Stroll', tag: 'Lakes', img: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=80' },
-  { id: 8, title: 'Khandagiri & Udayagiri Ancient Caves', tag: 'Heritage', img: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80' },
-  { id: 9, title: 'Puri Golden Sand Beach Blue Flag Coast', tag: 'Lakes', img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80' },
-  { id: 10, title: 'Taj Mahal Wonder of the World, Agra', tag: 'India', img: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80' },
-  { id: 11, title: 'Shikara Cruise on Dal Lake, Kashmir', tag: 'India', img: 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=800&q=80' },
-  { id: 12, title: 'Kerala Backwaters Luxury Houseboat', tag: 'India', img: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80' }
+  { id: 1, title: 'Lord Jagannath Temple Chariot, Puri', tag: 'Spiritual', img: '/images/real/puri-rath-yatra-chariot-real.jpg' },
+  { id: 2, title: 'Lingaraj Temple Heritage Complex, Bhubaneswar', tag: 'Heritage', img: '/images/real/bhubaneswar-lingaraj-temple-real.jpg' },
+  { id: 3, title: 'Chilika Lake Sunset & Migratory Birds', tag: 'Lakes', img: '/images/real/chilika-sunset-boat-cruise-real.jpg' },
+  { id: 4, title: 'Daringbadi Pine Forest & Misty Valley', tag: 'Hills', img: '/images/real/daringbadi-pine-mist-road-real.jpg' },
+  { id: 5, title: 'Similipal Gaur & Spotted Deer Safari', tag: 'Wildlife', img: '/images/real/similipal-gaur-deer-safari-real.jpg' },
+  { id: 6, title: 'Bhitarkanika National Park Sanctuary', tag: 'Wildlife', img: '/images/real/bhitarkanika-national-park-gate-real.jpg' },
+  { id: 7, title: 'Barehipani Waterfall, Similipal', tag: 'Hills', img: '/images/real/similipal-barehipani-waterfall-real.jpg' },
+  { id: 8, title: 'Dhauli Shanti Stupa Peace Pagoda', tag: 'Heritage', img: '/images/real/bhubaneswar-dhauli-stupa-real.jpg' },
+  { id: 9, title: 'Puri Golden Sand Beach Sunset Coast', tag: 'Lakes', img: '/images/real/puri-golden-beach-sunset-real.jpg' },
+  { id: 10, title: 'Duduma Waterfall, Koraput', tag: 'Hills', img: '/images/real/koraput-duduma-waterfall-real.jpg' },
+  { id: 11, title: 'Deomali Peak Night Camp, Koraput', tag: 'Hills', img: '/images/real/koraput-deomali-night-camp-real.jpg' },
+  { id: 12, title: 'Midubanda Waterfall, Daringbadi', tag: 'Hills', img: '/images/real/daringbadi-midubanda-waterfall-real.jpg' }
 ];
 
 export const Gallery = () => {

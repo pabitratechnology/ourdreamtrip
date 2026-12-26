@@ -9,7 +9,7 @@ const popularPackages = [
     title: 'Odisha Family Tour Packages 4 Nights and 5 Days',
     route: 'Bhubaneswar - Bhubaneswar',
     duration: '04 Nights and 05 Days',
-    img: '/images/pkg-odisha-family.jpg',
+    img: '/images/real/puri-jagannath-temple-real.jpg',
     slug: 'puri-konark-bhubaneswar-golden-triangle',
     cat: 'odisha'
   },
@@ -17,7 +17,7 @@ const popularPackages = [
     title: 'Golden Triangle Tour Packages of Odisha',
     route: 'Bhubaneswar - Bhubaneswar',
     duration: '3 Nights 4 Days',
-    img: '/images/pkg-golden-triangle.jpg',
+    img: '/images/real/bhubaneswar-lingaraj-temple-real.jpg',
     slug: 'puri-konark-bhubaneswar-golden-triangle',
     cat: 'odisha'
   },
@@ -41,7 +41,7 @@ const popularPackages = [
     title: 'Daringbadi - Kashmir of Odisha Hill Station Retreat',
     route: 'Bhubaneswar - Bhubaneswar',
     duration: '02 Nights and 03 Days',
-    img: '/images/pkg-daringbadi.jpg',
+    img: '/images/real/daringbadi-pine-mist-road-real.jpg',
     slug: 'daringbadi-kashmir-of-odisha',
     cat: 'odisha'
   },

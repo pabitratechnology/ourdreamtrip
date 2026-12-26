@@ -8,7 +8,7 @@ const memories = [
     title: 'Blessed Darshan at Jagannath Puri',
     guest: 'The Sharma Family (New Delhi)',
     loc: 'Puri Jagannath Temple',
-    img: '/images/pkg-odisha-family.jpg',
+    img: '/images/real/puri-jagannath-blue-sky-real.jpg',
     rating: 5,
     quote: 'The VIP Panda assistance organized by Our Dream Trip made our elderly parents’ temple visit effortless. A divine experience!'
   },
@@ -17,7 +17,7 @@ const memories = [
     title: 'Konark Sun Temple Sunset Wonders',
     guest: 'Ananya & Rohan (Bengaluru)',
     loc: 'Konark UNESCO World Heritage',
-    img: '/images/pkg-golden-triangle.jpg',
+    img: '/images/real/puri-golden-beach-sunset-real.jpg',
     rating: 5,
     quote: 'Standing in front of the massive 13th-century chariot wheels at sunset was breathtaking. Our chauffeur Rabi was so knowledgeable!'
   },
@@ -35,7 +35,7 @@ const memories = [
     title: 'Misty Pine Walks in Daringbadi',
     guest: 'Vikram & Friends (Hyderabad)',
     loc: 'Daringbadi, Kandhamal',
-    img: '/images/pkg-daringbadi.jpg',
+    img: '/images/real/daringbadi-valley-gorge-real.jpg',
     rating: 5,
     quote: 'The crisp morning air, organic coffee plantations, and Mandasaru Silent Valley canyon views exceeded all our expectations.'
   },
