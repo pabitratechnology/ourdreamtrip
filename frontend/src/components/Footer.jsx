@@ -15,7 +15,8 @@ import {
   FaMapMarkedAlt,
   FaHeadset,
   FaLock,
-  FaStar
+  FaStar,
+  FaUserTie
 } from 'react-icons/fa';
 import {Logo, Socials} from './Header.jsx';
 import {CONTACT, cars} from '../data/packages.js';
@@ -375,6 +376,15 @@ export default function Footer() {
             <Link to="/about-us">About Us</Link>
             <span>·</span>
             <Link to="/contact-us">Contact</Link>
+            <span>·</span>
+            <Link
+              to="/admin"
+              title="Admin Portal Login"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#FFB300', fontWeight: 700 }}
+            >
+              <FaUserTie aria-hidden="true" />
+              <span>Admin Login</span>
+            </Link>
           </div>
 
           {/* Creator & Maintenance Credit: Pabitra Technology */}

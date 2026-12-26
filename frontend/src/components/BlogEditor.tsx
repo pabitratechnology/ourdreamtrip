@@ -138,15 +138,17 @@ const BlogEditor: React.FC<BlogEditorProps> = ({ content, onChange }) => {
         body: formData,
       });
 
-      if (!response.ok) {
-        throw new Error('Image upload failed');
+      const data = await response.json();
+      if (!response.ok || !data?.url) {
+        throw new Error(data?.error || 'Image upload failed');
       }
 
-      const data = await response.json();
       editor.chain().focus().setImage({ src: data.url }).run();
-    } catch (err) {
+    } catch (err: any) {
       console.error('Image upload failed:', err);
-      alert('Failed to upload image. Please try again.');
+      alert(err?.message || 'Failed to upload image. Please try again.');
+    } finally {
+      e.target.value = '';
     }
   };
 

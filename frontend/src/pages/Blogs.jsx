@@ -16,6 +16,14 @@ import {
 import { PageHero, Btn, Reveal, useTitle } from '../components/common.jsx';
 import { packages, CONTACT } from '../data/packages.js';
 
+const getBlogImg = (blog) => {
+  const raw = blog?.image || blog?.coverImage || '';
+  if (!raw) return '/images/pkg-odisha-family.jpg';
+  if (raw.startsWith('http://') || raw.startsWith('https://') || raw.startsWith('/')) return raw;
+  if (raw.startsWith('api/uploads/')) return `/${raw}`;
+  return `/uploads/${raw}`;
+};
+
 export function BlogList() {
   useTitle('Travel Guides & Tourism Blog');
   const [blogs, setBlogs] = useState([]);
@@ -92,7 +100,7 @@ export function BlogList() {
               <Reveal key={blog.id || blog.slug} className="blog-card glass-card">
                 <div className="blog-card-img-wrap">
                   <img
-                    src={blog.coverImage || '/images/pkg-odisha-family.jpg'}
+                    src={getBlogImg(blog)}
                     alt={blog.title}
                     loading="lazy"
                     onError={e => {
@@ -243,9 +251,13 @@ export function BlogDetail() {
         <article className="blog-main-article glass-card">
           <div className="blog-featured-img-wrap">
             <img
-              src={blog.coverImage || '/images/pkg-odisha-family.jpg'}
+              src={getBlogImg(blog)}
               alt={blog.title}
               className="blog-featured-img"
+              onError={e => {
+                e.target.onerror = null;
+                e.target.src = '/images/pkg-golden-triangle.jpg';
+              }}
             />
           </div>
 

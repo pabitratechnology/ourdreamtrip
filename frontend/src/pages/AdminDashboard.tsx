@@ -549,14 +549,16 @@ export default function AdminDashboard() {
         body: formData
       });
       const data = await res.json();
-      if (data.url) {
-        setBlogForm({ ...blogForm, image: data.url });
-        showToast('Image uploaded');
+      if (!res.ok || !data.url) {
+        throw new Error(data.error || 'Upload failed');
       }
-    } catch (err) {
-      showToast('Upload failed', 'error');
+      setBlogForm(prev => ({ ...prev, image: data.url }));
+      showToast('Blog featured image uploaded!');
+    } catch (err: any) {
+      showToast(err?.message || 'Image upload failed', 'error');
     } finally {
       setUploading(false);
+      e.target.value = '';
     }
   };
 
@@ -671,6 +673,7 @@ const saveBlog = async (e: React.FormEvent) => {
     excerpt: blogForm.excerpt,
     author: blogForm.author || "Admin",
     image: blogForm.image,
+    coverImage: blogForm.image,
     content: blogForm.content,
     slug: blogForm.slug || "",
     date: new Date().toISOString().split('T')[0] // FIX: Add current date YYYY-MM-DD
@@ -1861,7 +1864,37 @@ const saveBlog = async (e: React.FormEvent) => {
                       onUpdateText={(val) => setBlogForm({ ...blogForm, excerpt: val })}
                     />
                   </div>
-                  <div><label className="text-sm font-bold text-blue-950">Featured Image</label><div className="flex gap-4"><input type="text" value={blogForm.image} onChange={(e) => setBlogForm({ ...blogForm, image: e.target.value })} placeholder="Image URL" className="flex-1 px-6 py-4 bg-gray-50 rounded-2xl" /><label className="cursor-pointer bg-orange-600 text-white px-6 py-4 rounded-2xl font-bold">Upload<input type="file" className="hidden" accept="image/*" onChange={handleImageUpload} /></label></div>{uploading && <p className="text-orange-600 text-xs mt-1">Uploading...</p>}</div>
+                  <div>
+                    <label className="text-sm font-bold text-blue-950">Featured Image</label>
+                    <div className="flex gap-4 mt-1">
+                      <input type="text" value={blogForm.image} onChange={(e) => setBlogForm({ ...blogForm, image: e.target.value })} placeholder="Image URL or upload from device" className="flex-1 px-6 py-4 bg-gray-50 rounded-2xl" />
+                      <label className="cursor-pointer bg-orange-600 hover:bg-orange-700 text-white px-6 py-4 rounded-2xl font-bold shrink-0">
+                        {uploading ? 'Uploading...' : 'Upload Photo'}
+                        <input type="file" className="hidden" accept="image/*" disabled={uploading} onChange={handleImageUpload} />
+                      </label>
+                    </div>
+                    {uploading && <p className="text-orange-600 text-xs font-semibold mt-1.5">Uploading image to server...</p>}
+                    {blogForm.image && (
+                      <div className="mt-3 flex items-center gap-4 p-3 bg-gray-50 rounded-2xl border border-gray-200">
+                        <img
+                          src={blogForm.image.startsWith('http://') || blogForm.image.startsWith('https://') || blogForm.image.startsWith('/') ? blogForm.image : blogForm.image.startsWith('api/uploads/') ? `/${blogForm.image}` : `/uploads/${blogForm.image}`}
+                          alt="Featured preview"
+                          className="w-24 h-16 object-cover rounded-xl border border-gray-200 shrink-0"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 block">✓ Featured Image Ready</span>
+                          <span className="text-xs text-gray-500 truncate block">{blogForm.image}</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setBlogForm(prev => ({ ...prev, image: '' }))}
+                          className="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold hover:bg-rose-100"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    )}
+                  </div>
                   <div><label className="text-sm font-bold text-blue-950">Content</label><BlogEditor content={blogForm.content} onChange={(c) => setBlogForm({ ...blogForm, content: c })} /></div>
                   <div className="flex justify-end gap-4"><button type="button" onClick={closeBlogModal} className="px-8 py-4 border rounded-2xl font-bold">Discard</button><button type="submit" className="px-12 py-4 bg-orange-600 text-white rounded-2xl font-bold shadow-xl flex items-center gap-2"><CheckCircle size={20} />{editingBlogId ? 'Update' : 'Publish'}</button></div>
                 </form>
