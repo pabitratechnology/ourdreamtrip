@@ -313,9 +313,9 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
 }) => {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const isBandana = user?.email === 'ourdreamtrip1@gmail.com';
-  const isBalaram = user?.email === 'ourdreamtrip1@gmail.com';
-  const isBijaylaxmi = user?.email === 'ourdreamtrip1@gmail.com';
+  const isBandana = false;
+  const isBalaram = false;
+  const isBijaylaxmi = false;
   const isSubAdmin = user?.role === 'subadmin';
 
   const [search, setSearch] = useState('');
@@ -4342,9 +4342,14 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
       if (res.ok) {
         const saved = await res.json();
         if (editingQuotation) {
-          setQuotations(quotations.map(q => q.id === editingQuotation.id ? saved : q));
+          setQuotations(prev => prev.map(q => q.id === editingQuotation.id ? saved : q));
         } else {
-          setQuotations([saved, ...quotations]);
+          setQuotations(prev => [saved, ...prev]);
+          setStatusFilter('all');
+          setTypeFilter('all');
+          setClientFilter('all');
+          setRepFilter('all');
+          setSearch('');
         }
         setShowQuotationWizard(false);
         toast.success('Quotation saved successfully!');
