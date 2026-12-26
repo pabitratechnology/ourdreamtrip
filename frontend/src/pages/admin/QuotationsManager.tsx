@@ -8655,8 +8655,51 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
               )}
 
               {quotationForm.rates.length === 0 ? (
-                <div className="p-8 border border-dashed border-gray-200 rounded-2xl text-center text-gray-400 text-xs font-semibold">
-                  No rate line items added yet. Click "Add Line Item" or load from Managed Fleet DB above.
+                <div className="p-5 sm:p-6 border-2 border-dashed border-amber-200 bg-amber-50/40 rounded-2xl space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <p className="text-xs font-black text-slate-800">
+                        Quick-Add from Your Saved Fleet ({savedVehiclePresets.length} Ready)
+                      </p>
+                      <p className="text-[11px] text-slate-500 font-medium">
+                        Click any saved vehicle below to add it immediately, or click Auto-Calculate.
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={autoGenerateRates}
+                        className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-[11px] font-black shadow-xs transition-all"
+                      >
+                        ⚡ Auto-Calculate Now
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setQuotationForm({ ...quotationForm, rates: [...quotationForm.rates, { cabName: '', qty: 1, rate: 0 }] })}
+                        className="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 rounded-xl text-[11px] font-black transition-all"
+                      >
+                        + Blank Row
+                      </button>
+                    </div>
+                  </div>
+
+                  {savedVehiclePresets.length > 0 && (
+                    <div className="flex flex-wrap gap-2">
+                      {savedVehiclePresets.map((vPreset: any, vIdx: number) => (
+                        <button
+                          key={vIdx}
+                          type="button"
+                          onClick={() => addVehiclePresetToQuotation(vPreset)}
+                          className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white hover:bg-orange-50 border border-amber-200 hover:border-orange-400 text-left shadow-2xs transition-all cursor-pointer"
+                        >
+                          <span className="text-xs font-black text-slate-900">+ {vPreset.name}</span>
+                          <span className="px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-black">
+                            ₹{Number(vPreset.ratePerDay || 0).toLocaleString('en-IN')}/day
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="space-y-3">
