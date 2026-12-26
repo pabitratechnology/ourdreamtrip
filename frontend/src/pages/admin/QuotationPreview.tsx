@@ -154,7 +154,7 @@ const getRepresentativeDetails = (name?: string) => {
       title: 'Senior Tour Specialist',
       phone: '+91 77900 08877',
       email: 'ourdreamtrip1@gmail.com',
-      avatarUrl: '/images/logo.png',
+      avatarUrl: '/images/quotation-logo.jpg',
       licNo: 'ODT/OD-MEMBER/0002'
     };
   }
@@ -164,26 +164,26 @@ const getRepresentativeDetails = (name?: string) => {
       title: 'Transport Relationship Officer',
       phone: '+91 77900 08877',
       email: 'ourdreamtrip1@gmail.com',
-      avatarUrl: '/images/logo.png',
+      avatarUrl: '/images/quotation-logo.jpg',
       licNo: 'ODT/OD-MEMBER/0003'
     };
   }
   if (n.includes('both')) {
     return {
-      name: 'Our Dream Trip Joint Support Team',
-      title: 'Senior Tour & Fleet Executives',
-      phone: '+91 77900 08877',
+      name: 'Priti Ranjan Behera & Support Team',
+      title: 'Founder & Senior Tour Executives',
+      phone: '+91 77900 08877 / +91 84558 35331',
       email: 'ourdreamtrip1@gmail.com',
-      avatarUrl: '/images/logo.png',
+      avatarUrl: '/images/owner-priti-ranjan.jpg',
       licNo: 'ODT/OD-TEAM/01'
     };
   }
   return {
-    name: 'Our Dream Trip Desk',
-    title: 'Founder & Tour Director',
-    phone: '+91 77900 08877',
+    name: 'Priti Ranjan Behera',
+    title: 'Founder & Managing Director',
+    phone: '+91 77900 08877 / +91 84558 35331',
     email: 'ourdreamtrip1@gmail.com',
-    avatarUrl: '/images/logo.png',
+    avatarUrl: '/images/owner-priti-ranjan.jpg',
     licNo: 'ODT/OD-MEMBER/0001'
   };
 };
@@ -442,7 +442,9 @@ export default function QuotationPreview() {
   const SubPageTop = ({ step, badge }: { step: string; badge: string }) => (
     <div className="flex items-center justify-between pb-3.5 mb-5 border-b" style={{ borderColor: theme.border }}>
       <div className="flex items-center gap-3">
-        <img src="/images/logo.png" alt="Our Dream Trip" className="w-9 h-9 rounded-xl object-contain bg-white border p-0.5" crossOrigin="anonymous" />
+        <div className="w-10 h-10 rounded-full p-0.5 bg-gradient-to-br from-amber-400 to-amber-600 shadow-sm shrink-0">
+          <img src="/images/quotation-logo.jpg" alt="Our Dream Trip" className="w-full h-full rounded-full object-cover bg-white" crossOrigin="anonymous" />
+        </div>
         <div>
           <strong className="block text-xs font-black tracking-wide uppercase" style={{ color: theme.primary }}>OUR DREAM TRIP</strong>
           <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: theme.muted }}>{step}</span>
@@ -540,11 +542,11 @@ export default function QuotationPreview() {
               style={{ backgroundColor: theme.isDark ? '#1e293b' : '#ffffff' }}
             >
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 sm:w-[74px] sm:h-[74px] rounded-2xl p-1 bg-gradient-to-br from-amber-400 via-yellow-500 to-blue-900 shadow-md shrink-0">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-700 shadow-lg shrink-0">
                   <img
-                    src="/images/logo.png"
-                    alt="Our Dream Trip"
-                    className="w-full h-full rounded-xl bg-white object-contain p-1"
+                    src="/images/quotation-logo.jpg"
+                    alt="Our Dream Trip - Holidays & Tours"
+                    className="w-full h-full rounded-full bg-white object-cover"
                     crossOrigin="anonymous"
                   />
                 </div>
@@ -944,37 +946,90 @@ export default function QuotationPreview() {
           <div className="flex-1 flex flex-col justify-between gap-4 pb-5">
             <SubPageTop step="04 / SETTLEMENTS & ACCREDITATIONS" badge="TERMS & SIGN-OFF" />
 
-          {/* Official UPI Scan & Pay + Direct Desk */}
-          <div className="rounded-2xl p-5 border mb-5 grid grid-cols-1 md:grid-cols-2 gap-5 items-center" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
-            <div className="space-y-1.5 text-xs">
-              <span className="text-[10px] font-black uppercase tracking-widest block" style={{ color: theme.accent }}>Corporate Payment &amp; Booking Desk</span>
-              <h4 className="text-sm font-black" style={{ color: theme.primary }}>OUR DREAM TRIP - HOLIDAYS &amp; TOURS</h4>
-              <p style={{ color: theme.muted }}>Official Support: <strong style={{ color: theme.primary }}>+91 77900 08877</strong></p>
-              <p style={{ color: theme.muted }}>Accounts Email: <strong style={{ color: theme.primary }}>ourdreamtrip1@gmail.com</strong></p>
-              <p style={{ color: theme.muted }}>Regd. ID: <strong style={{ color: theme.primary }}>DOT/ODISHA/TOUR/2016-8941</strong></p>
-            </div>
+          {/* Official Bank Transfer + UPI Scan & Pay Desk */}
+          <div className="rounded-2xl p-4 sm:p-5 border mb-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
+            {/* Official SBI Bank Account Card */}
+            <div className="md:col-span-7 rounded-xl p-4 bg-white border border-slate-200 flex flex-col justify-between space-y-2.5">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                <div>
+                  <span className="text-[9px] font-black uppercase tracking-widest block" style={{ color: theme.accent }}>Official Bank Account (NEFT / IMPS / RTGS)</span>
+                  <h4 className="text-xs sm:text-sm font-black" style={{ color: theme.primary }}>State Bank of India (SBI)</h4>
+                </div>
+                <span className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[9px] font-black uppercase text-blue-800">Verified A/C</span>
+              </div>
 
-            <div className="rounded-xl p-4 bg-white border border-amber-200 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 shrink-0">
-                  <QrCode size={26} />
+              <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-[11px]">
+                <div>
+                  <span className="text-[9px] font-bold uppercase text-slate-500 block">Account Holder Name</span>
+                  <strong className="text-slate-900 font-black">Priti Ranjan Behera</strong>
                 </div>
                 <div>
-                  <span className="text-[9px] font-black uppercase text-amber-700 block">GPay / PhonePe / Paytm UPI</span>
-                  <strong className="text-sm font-black text-slate-900 block">₹{advanceRequired.toLocaleString('en-IN')}.00</strong>
-                  <span className="text-xs font-mono font-bold text-slate-700">7790008877@ybl</span>
+                  <span className="text-[9px] font-bold uppercase text-slate-500 block">SBI Account Number</span>
+                  <strong className="text-slate-900 font-mono font-black tracking-wide">37654448875</strong>
+                </div>
+                <div>
+                  <span className="text-[9px] font-bold uppercase text-slate-500 block">IFSC Code</span>
+                  <strong className="text-slate-900 font-mono font-black">SBIN0009629</strong>
+                </div>
+                <div>
+                  <span className="text-[9px] font-bold uppercase text-slate-500 block">Branch</span>
+                  <strong className="text-slate-900 font-black">BHARATIPUR</strong>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  navigator.clipboard.writeText('7790008877@ybl');
-                  toast.success('UPI ID (7790008877@ybl) copied!');
-                }}
-                className="no-print px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-[10px] font-black shrink-0"
-              >
-                Copy UPI
-              </button>
+
+              <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                <div>
+                  <span className="text-[9px] font-bold uppercase text-slate-500 block">UPI ID &amp; PhonePe / GPay / Paytm</span>
+                  <strong className="font-mono font-black text-amber-800">prb777@ybl</strong>
+                  <span className="text-slate-400 mx-1.5">•</span>
+                  <strong className="font-mono font-black text-slate-900">8455835331</strong>
+                </div>
+                <div className="no-print flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard.writeText('prb777@ybl');
+                      toast.success('UPI ID (prb777@ybl) copied!');
+                    }}
+                    className="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-[10px] font-black"
+                  >
+                    Copy UPI
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard.writeText('8455835331');
+                      toast.success('Payment number (8455835331) copied!');
+                    }}
+                    className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[10px] font-black"
+                  >
+                    Copy No.
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Scannable Official QR Code Card */}
+            <div className="md:col-span-5 rounded-xl p-3.5 bg-white border border-amber-200 flex items-center gap-3.5 justify-between">
+              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden border border-slate-200 bg-black p-1 shrink-0 shadow-sm">
+                <img
+                  src="/images/payment-qr.jpg"
+                  alt="Scan & Pay UPI QR - prb777@ybl"
+                  className="w-full h-full object-contain"
+                  crossOrigin="anonymous"
+                />
+              </div>
+              <div className="flex-1 min-w-0 space-y-1">
+                <span className="inline-block px-2 py-0.5 rounded-full bg-purple-50 border border-purple-200 text-[8.5px] font-black uppercase text-purple-800">
+                  PhonePe • GPay • Paytm
+                </span>
+                <strong className="text-base font-black text-slate-900 block leading-tight">
+                  ₹{advanceRequired.toLocaleString('en-IN')}.00
+                </strong>
+                <span className="text-[10px] font-bold text-slate-500 block">Advance Deposit Due</span>
+                <span className="text-[11px] font-mono font-black text-amber-800 block truncate">UPI: prb777@ybl</span>
+                <span className="text-[10px] font-mono font-bold text-slate-700 block">Mob: 8455835331</span>
+              </div>
             </div>
           </div>
 
@@ -983,7 +1038,7 @@ export default function QuotationPreview() {
             <div className="rounded-2xl p-4 border space-y-2" style={{ borderColor: theme.border }}>
               <h5 className="font-black uppercase text-xs" style={{ color: theme.primary }}>💳 Payment Safeguards</h5>
               <ul className="space-y-1.5" style={{ color: theme.muted }}>
-                <li><strong style={{ color: theme.primary }}>• Official Channels Only:</strong> Valid only when paid to Our Dream Trip UPI (<span className="font-mono">7790008877@ybl</span>) or bank account.</li>
+                <li><strong style={{ color: theme.primary }}>• Official Channels Only:</strong> Valid only when paid to UPI (<span className="font-mono">prb777@ybl</span> / <span className="font-mono">8455835331</span>) or SBI A/C <span className="font-mono">37654448875</span>.</li>
                 <li><strong className="text-rose-600">• No Cash to Drivers:</strong> Direct cash settlements with drivers or field staff are strictly prohibited.</li>
                 <li><strong style={{ color: theme.primary }}>• Instant Receipt:</strong> Quote Ref <strong>{displayId}</strong> must be mentioned for immediate voucher issuance.</li>
                 <li><strong style={{ color: theme.primary }}>• Zero Hidden Fees:</strong> All quoted tolls, state permits &amp; driver allowances are transparently itemized.</li>
@@ -1031,11 +1086,18 @@ export default function QuotationPreview() {
 
           {/* Representative & Digital Signatory */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5 items-center">
-            <div className="rounded-2xl p-4 border flex items-center gap-3.5" style={{ borderColor: theme.border }}>
-              <img src={rep.avatarUrl} alt={rep.name} className="w-14 h-14 rounded-2xl object-contain bg-white border p-1 shrink-0" crossOrigin="anonymous" />
+            <div className="rounded-2xl p-4 border flex items-center gap-4" style={{ borderColor: theme.border }}>
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-0.5 bg-gradient-to-br from-amber-400 to-amber-600 shadow-md shrink-0">
+                <img
+                  src={rep.avatarUrl}
+                  alt={rep.name}
+                  className="w-full h-full rounded-[14px] object-cover object-top bg-white"
+                  crossOrigin="anonymous"
+                />
+              </div>
               <div className="text-xs">
-                <span className="text-[9px] font-black uppercase tracking-widest block" style={{ color: theme.accent }}>Thanks &amp; Regards,</span>
-                <strong className="text-sm block" style={{ color: theme.primary }}>{rep.name}</strong>
+                <span className="text-[9px] font-black uppercase tracking-widest block" style={{ color: theme.accent }}>Founder &amp; Authorized Signatory</span>
+                <strong className="text-sm sm:text-base block" style={{ color: theme.primary }}>{rep.name}</strong>
                 <span className="text-[11px] font-semibold block" style={{ color: theme.muted }}>{rep.title} · Our Dream Trip</span>
                 <span className="text-[11px] block mt-0.5" style={{ color: theme.muted }}>📞 {rep.phone} • ✉️ {rep.email}</span>
                 <span className="text-[9px] font-mono font-bold block mt-0.5" style={{ color: theme.accent }}>Official Executive ID: {rep.licNo}</span>
@@ -1066,7 +1128,7 @@ export default function QuotationPreview() {
               <strong style={{ color: theme.primary }}>Head Office:</strong> 1850, Jaishpatna, Plot No. 478, Near Paat Sahanipur Toll Plaza, ଜଇଶିପାଟଣା, Patasahanipur, Odisha 752104
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-              <img src="/images/logo.png" alt="Our Dream Trip Logo" className="h-6 w-auto object-contain rounded" crossOrigin="anonymous" />
+              <img src="/images/quotation-logo.jpg" alt="Our Dream Trip Logo" className="h-7 w-7 object-cover rounded-full border border-amber-400" crossOrigin="anonymous" />
               {['🏛️ Govt. Regd. DMC', '🚗 Sanitized AC Fleet', '🏨 Verified Stays', '📞 24×7 Concierge'].map((b, i) => (
                 <span key={i} className="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[9px] font-extrabold text-slate-700">
                   {b}
