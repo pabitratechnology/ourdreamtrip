@@ -442,6 +442,55 @@ export default function QuotationPreview() {
     }
   };
 
+  const OfficialRubberStamp = ({ size = 124 }: { size?: number }) => (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 180 180"
+      className="mx-auto select-none"
+      style={{ transform: 'rotate(-6deg)' }}
+      aria-label="Our Dream Trip Authorised Signatory Official Stamp"
+    >
+      <defs>
+        <path id="odtStampTopArc" d="M 28,90 A 62,62 0 1,1 152,90" />
+        <path id="odtStampBottomArc" d="M 152,94 A 62,62 0 1,1 28,94" />
+      </defs>
+      {/* Outer & Inner Ink Rings */}
+      <circle cx="90" cy="90" r="82" fill="#eff6ff" fillOpacity="0.35" stroke="#1e3a8a" strokeWidth="3.5" />
+      <circle cx="90" cy="90" r="76" fill="none" stroke="#1e3a8a" strokeWidth="1.2" />
+      <circle cx="90" cy="90" r="48" fill="none" stroke="#1e3a8a" strokeWidth="1.5" />
+
+      {/* Curved Top & Bottom Stamp Text */}
+      <text fill="#1e3a8a" fontSize="11.5" fontWeight="900" letterSpacing="1.6">
+        <textPath href="#odtStampTopArc" startOffset="50%" textAnchor="middle">
+          ★ OUR DREAM TRIP ★
+        </textPath>
+      </text>
+      <text fill="#1e3a8a" fontSize="8.8" fontWeight="800" letterSpacing="1.1">
+        <textPath href="#odtStampBottomArc" startOffset="50%" textAnchor="middle">
+          HOLIDAYS &amp; TOURS • ODISHA
+        </textPath>
+      </text>
+
+      {/* Side Stars */}
+      <text x="23" y="94" fill="#1e3a8a" fontSize="11" fontWeight="900">★</text>
+      <text x="148" y="94" fill="#1e3a8a" fontSize="11" fontWeight="900">★</text>
+
+      {/* Center Seal Text */}
+      <line x1="48" y1="74" x2="132" y2="74" stroke="#1e3a8a" strokeWidth="1" strokeOpacity="0.5" />
+      <text x="90" y="87" textAnchor="middle" fill="#1e3a8a" fontSize="10.5" fontWeight="900" letterSpacing="1">
+        AUTHORISED
+      </text>
+      <text x="90" y="100" textAnchor="middle" fill="#1e3a8a" fontSize="10.5" fontWeight="900" letterSpacing="1">
+        SIGNATORY
+      </text>
+      <line x1="48" y1="106" x2="132" y2="106" stroke="#1e3a8a" strokeWidth="1" strokeOpacity="0.5" />
+      <text x="90" y="119" textAnchor="middle" fill="#1e3a8a" fontSize="7.2" fontWeight="800" letterSpacing="0.8">
+        ODISHA · INDIA
+      </text>
+    </svg>
+  );
+
   const SubPageTop = ({ step, badge }: { step: string; badge: string }) => (
     <div className="flex items-center justify-between pb-3.5 mb-5 border-b" style={{ borderColor: theme.border }}>
       <div className="flex items-center gap-3">
@@ -879,11 +928,7 @@ export default function QuotationPreview() {
 
                       <div className="md:col-span-4 text-center space-y-2">
                         <span className="text-xs font-bold text-[#5b2314] block">For Our Dream Trip</span>
-                        <div className="w-28 h-28 mx-auto rounded-full border-2 border-dashed border-[#06245f] flex flex-col items-center justify-center p-2 text-[#06245f] bg-blue-50/40">
-                          <span className="text-[8px] font-black uppercase tracking-widest">Our Dream Trip</span>
-                          <strong className="text-[10px] font-black uppercase my-1 border-y border-[#06245f]/30 py-0.5">Authorised Signatory</strong>
-                          <span className="text-[8px] font-bold uppercase">Odisha · India</span>
-                        </div>
+                        <OfficialRubberStamp size={128} />
                         <div className="border-t border-slate-300 pt-1.5">
                           <strong className="text-xs font-black text-slate-900 block">{rep.name}</strong>
                           <span className="text-[10px] text-slate-600 block">Authorised Signatory · {rep.title}</span>
@@ -1507,14 +1552,17 @@ export default function QuotationPreview() {
               </div>
             </div>
 
-            <div className="rounded-2xl p-4 border text-right" style={{ borderColor: theme.border }}>
-              <p className="text-3xl font-bold italic" style={{ fontFamily: "'Playfair Display', serif", color: theme.accent }}>
-                Our Dream Trip
-              </p>
-              <div className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-emerald-700 mt-1">
-                <ShieldCheck size={14} /> Digitally Certified &amp; Endorsed
+            <div className="rounded-2xl p-4 border flex items-center justify-between gap-4" style={{ borderColor: theme.border }}>
+              <OfficialRubberStamp size={92} />
+              <div className="text-right">
+                <p className="text-2xl sm:text-3xl font-bold italic" style={{ fontFamily: "'Playfair Display', serif", color: theme.accent }}>
+                  Our Dream Trip
+                </p>
+                <div className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-emerald-700 mt-1">
+                  <ShieldCheck size={14} /> Digitally Certified &amp; Endorsed
+                </div>
+                <p className="text-[10px] font-mono mt-0.5" style={{ color: theme.muted }}>Signatory: {rep.name}</p>
               </div>
-              <p className="text-[10px] font-mono mt-0.5" style={{ color: theme.muted }}>Signatory: {rep.name}</p>
             </div>
           </div>
 
