@@ -257,6 +257,7 @@ export default function QuotationPreview() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [themeKey, setThemeKey] = useState<keyof typeof PAGE_THEMES>('ocean_sapphire');
+  const [templateKey, setTemplateKey] = useState<'executive_4page' | 'corporate_3page'>('executive_4page');
   const [sendingEmail, setSendingEmail] = useState(false);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
 
@@ -265,6 +266,8 @@ export default function QuotationPreview() {
   useEffect(() => {
     const tParam = searchParams.get('theme') as keyof typeof PAGE_THEMES | null;
     if (tParam && PAGE_THEMES[tParam]) setThemeKey(tParam);
+    const tplParam = searchParams.get('template');
+    if (tplParam === 'corporate_3page' || tplParam === 'executive_4page') setTemplateKey(tplParam);
   }, [searchParams]);
 
   useEffect(() => {
@@ -354,9 +357,9 @@ export default function QuotationPreview() {
 
   const isConfirmed = ['confirmed', 'advance_paid', 'advance_received', 'paid', 'booked'].includes((q.status || '').toLowerCase());
   const displayId = q.quoteNo || q.id;
-  const publicProposalUrl = `${window.location.origin}/proposal/${encodeURIComponent(displayId)}`;
+  const publicProposalUrl = `${window.location.origin}/proposal/${encodeURIComponent(displayId)}${templateKey === 'corporate_3page' ? '?template=corporate_3page' : ''}`;
   const vehicleModel = q.customVehicleModel || q.driverCabType || q.vehicleType || (rates[0]?.cabName) || 'Sanitized Private AC Cab';
-  const totalPages = 4;
+  const totalPages = templateKey === 'corporate_3page' ? 3 : 4;
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(publicProposalUrl);
@@ -430,7 +433,7 @@ export default function QuotationPreview() {
         ? `Our_Dream_Trip_Booking_Confirmation_${displayId}.pdf`
         : `Our_Dream_Trip_Quotation_${displayId}.pdf`;
       pdf.save(filename);
-      toast.success('4-Page A4 PDF downloaded!', { id: 'pdf-gen' });
+      toast.success(`${totalPages}-Page A4 PDF downloaded!`, { id: 'pdf-gen' });
     } catch (err) {
       console.error(err);
       toast.error('PDF export failed — use Print → Save as PDF instead.', { id: 'pdf-gen' });
@@ -478,14 +481,24 @@ export default function QuotationPreview() {
             <ArrowLeft size={14} /> Back
           </Link>
           <select
-            value={themeKey}
-            onChange={e => setThemeKey(e.target.value as keyof typeof PAGE_THEMES)}
-            className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-800 outline-none cursor-pointer"
+            value={templateKey}
+            onChange={e => setTemplateKey(e.target.value as 'executive_4page' | 'corporate_3page')}
+            className="px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 text-xs font-black text-slate-900 outline-none cursor-pointer"
           >
-            {Object.entries(PAGE_THEMES).map(([k, val]) => (
-              <option key={k} value={k}>{val.label}</option>
-            ))}
+            <option value="executive_4page">📄 Template: Classic 4-Page Deck</option>
+            <option value="corporate_3page">🧾 Template: Terracotta Corporate 3-Page</option>
           </select>
+          {templateKey === 'executive_4page' && (
+            <select
+              value={themeKey}
+              onChange={e => setThemeKey(e.target.value as keyof typeof PAGE_THEMES)}
+              className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-800 outline-none cursor-pointer"
+            >
+              {Object.entries(PAGE_THEMES).map(([k, val]) => (
+                <option key={k} value={k}>{val.label}</option>
+              ))}
+            </select>
+          )}
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
@@ -499,7 +512,7 @@ export default function QuotationPreview() {
             <Send size={13} /> {sendingEmail ? 'Sending...' : 'Mark Sent'}
           </button>
           <button type="button" onClick={handleDownloadPdf} disabled={downloadingPdf} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black">
-            <Download size={13} /> Download 4-Page PDF
+            <Download size={13} /> Download {totalPages}-Page PDF
           </button>
           <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
             <Printer size={13} /> Print
@@ -507,7 +520,384 @@ export default function QuotationPreview() {
         </div>
       </div>
 
-      {/* ── 4-PAGE A4 PROPOSAL DECK ── */}
+      {/* ── A4 PROPOSAL DECK (TEMPLATE SWITCHER) ── */}
+      {templateKey === 'corporate_3page' ? (
+        <div
+          ref={pagesContainerRef}
+          className="max-w-[920px] mx-auto space-y-5 print:space-y-0 tabular-nums"
+          style={{ fontFamily: "'Plus Jakarta Sans', 'Poppins', sans-serif" }}
+        >
+          {/* Corporate Header Helper (inline JSX per page) */}
+          {(() => {
+            const docDate = new Date(q.createdAt || Date.now()).toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            const CorporateHeader = ({ continued = false }: { continued?: boolean }) => (
+              <div className="border-b-4 border-[#ea580c] bg-[#5b2314] text-white px-7 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-4">
+                  <img
+                    src="/images/quotation-logo.jpg"
+                    alt="Our Dream Trip"
+                    className="w-14 h-14 rounded-full object-cover border-2 border-[#f59e0b] bg-white shrink-0 shadow-md"
+                    crossOrigin="anonymous"
+                  />
+                  <div>
+                    <h2 className="text-xl font-black tracking-tight text-white">Our Dream Trip — Holidays &amp; Tours</h2>
+                    <p className="text-[10.5px] text-amber-100/90 mt-0.5 leading-snug">
+                      1850, Jaishpatna, Plot No. 478, Near Paat Sahanipur Toll Plaza, Patasahanipur, Odisha 752104
+                    </p>
+                    <p className="text-[10.5px] text-amber-100/90 font-semibold">
+                      +91 77900 08877 &nbsp;·&nbsp; ourdreamtrip1@gmail.com &nbsp;·&nbsp; www.ourdreamtrip.com
+                    </p>
+                    <p className="text-[10px] text-amber-200/80 font-mono">
+                      REGD: DOT/ODISHA/TOUR/2016-8941 &nbsp;·&nbsp; {isConfirmed ? 'STATUS: CONFIRMED' : 'STATUS: INQUIRY'}
+                    </p>
+                  </div>
+                </div>
+                <div className="sm:text-right shrink-0">
+                  <span className="text-2xl font-light tracking-widest uppercase block text-white">
+                    {isConfirmed ? 'BOOKING VOUCHER' : 'QUOTATION'}
+                  </span>
+                  <strong className="text-sm font-mono font-bold text-amber-200 block mt-0.5">{displayId}</strong>
+                  <span className="text-[11px] text-amber-100/80 block">Date {docDate}</span>
+                  {continued && <span className="text-[10px] italic text-amber-200/75 block">continued</span>}
+                </div>
+              </div>
+            );
+
+            const CorporateFooter = ({ pageNum }: { pageNum: number }) => (
+              <div className="mt-auto px-7 py-4 border-t border-slate-200 flex items-center justify-between text-[11px] font-medium text-slate-600">
+                <span>Call +91 77900 08877 &nbsp;·&nbsp; ourdreamtrip1@gmail.com &nbsp;·&nbsp; www.ourdreamtrip.com</span>
+                <span className="font-bold text-slate-800">Page {pageNum} of 3</span>
+              </div>
+            );
+
+            return (
+              <>
+                {/* ── CORPORATE PAGE 1 OF 3 ── */}
+                <section className="a4-sheet-page bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 min-h-[1295px] flex flex-col print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page">
+                  <CorporateHeader />
+                  <div className="p-7 space-y-5 flex-1">
+                    {/* 3-Column Summary Cards */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="bg-[#f8f9fa] border border-slate-200/80 p-4 rounded-lg space-y-1">
+                        <span className="text-[9.5px] font-black uppercase tracking-widest text-[#c2410c] block">Guest Details</span>
+                        <strong className="text-sm font-black text-slate-900 block">{q.guestName || 'Valued Guest'}</strong>
+                        <span className="text-xs text-slate-700 block font-semibold">{q.guestPhone}</span>
+                        {q.guestEmail && <span className="text-[11px] text-slate-600 block truncate">{q.guestEmail}</span>}
+                      </div>
+
+                      <div className="bg-[#f8f9fa] border border-slate-200/80 p-4 rounded-lg space-y-1 text-xs">
+                        <span className="text-[9.5px] font-black uppercase tracking-widest text-[#c2410c] block">Trip</span>
+                        <strong className="text-sm font-black text-slate-900 block">{q.packageTitle || q.destination || 'Custom Odisha Tour'}</strong>
+                        <p className="text-slate-700 font-medium">{q.pickupAddress || 'Bhubaneswar / Puri'} – {q.returnAddress || 'Bhubaneswar / Puri'}</p>
+                        <p className="text-slate-600">From <strong className="text-slate-900">{q.pickupDate || 'Flexible'}</strong></p>
+                        <p className="text-slate-600">To <strong className="text-slate-900">{q.returnDate || 'As per schedule'}</strong></p>
+                        <p className="text-slate-600">Passengers <strong className="text-slate-900">{q.paxCount || 2} Pax</strong> · Duration <strong className="text-slate-900">{q.durationDays || itinerary.length || 1} days</strong></p>
+                      </div>
+
+                      <div className="bg-[#f8f9fa] border border-slate-200/80 p-4 rounded-lg space-y-1 text-xs">
+                        <span className="text-[9.5px] font-black uppercase tracking-widest text-[#c2410c] block">Quotation</span>
+                        <p className="text-slate-600">No. <strong className="text-slate-900 font-mono">{displayId}</strong></p>
+                        <p className="text-slate-600">Date <strong className="text-slate-900">{docDate}</strong></p>
+                        <p className="text-slate-600">Prepared by <strong className="text-slate-900">{rep.name}</strong></p>
+                        <div className="pt-1">
+                          <span className={`inline-block px-2.5 py-0.5 rounded-full text-[9.5px] font-black uppercase tracking-wider ${
+                            isConfirmed ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-900 border border-amber-300'
+                          }`}>
+                            {isConfirmed ? '✓ CONFIRMED' : '● INQUIRY'}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Formal Greeting */}
+                    <div className="text-xs sm:text-[13px] text-slate-700 leading-relaxed space-y-1.5">
+                      <p className="font-bold text-slate-900 text-sm">Dear {q.guestName || 'Valued Guest'},</p>
+                      <p>Warm greetings from <strong>Our Dream Trip — Holidays &amp; Tours</strong>!</p>
+                      <p>
+                        Thank you for your enquiry with us. Please find enclosed our quotation for your requested cab / coach / hotel / tour package.
+                        Kindly note that sharing a quotation does not imply reservation or confirmation of the services. All bookings are subject to availability at the time of confirmation.
+                        To confirm the booking, please use the UPI / bank details below. On receipt of payment we issue the confirmation immediately.
+                      </p>
+                    </div>
+
+                    {/* Trip Title + Arrival/Departure Strip */}
+                    <div>
+                      <h3 className="text-base font-black text-slate-900 mb-2.5">
+                        {q.packageTitle || q.destination || 'Customized Odisha Tour'} — {q.pickupAddress || 'Bhubaneswar'} – {q.returnAddress || 'Puri'}
+                      </h3>
+                      <div className="bg-[#fdf3ee] border border-[#f5d5c6] rounded-lg px-5 py-3 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                        <div>
+                          <span className="text-[9.5px] font-black uppercase tracking-wider text-[#c2410c] block">Arrival · Pick-up</span>
+                          <strong className="text-sm font-black text-slate-900 block">{q.pickupDate || 'Flexible'}</strong>
+                          <span className="text-slate-600">{q.pickupAddress || 'Bhubaneswar / Puri'}</span>
+                        </div>
+                        <div>
+                          <span className="text-[9.5px] font-black uppercase tracking-wider text-[#c2410c] block">Departure · Return</span>
+                          <strong className="text-sm font-black text-slate-900 block">{q.returnDate || 'As per schedule'}</strong>
+                          <span className="text-slate-600">{q.returnAddress || 'Drop transfer'}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Line-Item Rate Table */}
+                    <div className="border border-slate-200 rounded-lg overflow-hidden">
+                      <table className="w-full text-xs">
+                        <thead className="bg-[#5b2314] text-white text-[10px] uppercase tracking-wider">
+                          <tr>
+                            <th className="py-2.5 px-3 text-left w-10">#</th>
+                            <th className="py-2.5 px-3 text-left">Description</th>
+                            <th className="py-2.5 px-3 text-center w-16">Qty</th>
+                            <th className="py-2.5 px-3 text-right w-28">Rate</th>
+                            <th className="py-2.5 px-3 text-center w-16">GST</th>
+                            <th className="py-2.5 px-3 text-right w-28">Amount</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-200 text-slate-800">
+                          {rates.length > 0 ? rates.map((r, i) => {
+                            const qty = Number(r.qty) || 1;
+                            const rowAmt = Number((r as any).total || (Number(r.rate || 0) * qty));
+                            return (
+                              <tr key={i}>
+                                <td className="py-3 px-3 font-bold align-top">{i + 1}</td>
+                                <td className="py-3 px-3">
+                                  <strong className="block text-slate-900">{r.cabName || vehicleModel}</strong>
+                                  <span className="text-[11px] text-slate-600 block">
+                                    {(r as any).rateType || (r as any).unit || 'Package / Disposal'} · Toll &amp; parking as per itinerary
+                                  </span>
+                                </td>
+                                <td className="py-3 px-3 text-center font-bold">{qty}</td>
+                                <td className="py-3 px-3 text-right font-semibold">₹{Number(r.rate || 0).toLocaleString('en-IN')}.00</td>
+                                <td className="py-3 px-3 text-center">{gstRate}%</td>
+                                <td className="py-3 px-3 text-right font-black text-slate-900">₹{rowAmt.toLocaleString('en-IN')}.00</td>
+                              </tr>
+                            );
+                          }) : (
+                            <tr>
+                              <td className="py-3 px-3 font-bold">1</td>
+                              <td className="py-3 px-3">
+                                <strong className="block text-slate-900">{q.packageTitle || vehicleModel}</strong>
+                                <span className="text-[11px] text-slate-600 block">
+                                  Sanitized Private AC Cab · {q.durationDays || itinerary.length || 1} Day(s) · {q.paxCount || 2} Pax
+                                </span>
+                              </td>
+                              <td className="py-3 px-3 text-center font-bold">1</td>
+                              <td className="py-3 px-3 text-right font-semibold">₹{taxable.toLocaleString('en-IN')}.00</td>
+                              <td className="py-3 px-3 text-center">{gstRate}%</td>
+                              <td className="py-3 px-3 text-right font-black text-slate-900">₹{taxable.toLocaleString('en-IN')}.00</td>
+                            </tr>
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
+
+                    {/* Amount in Words + Totals + Scan & Pay */}
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start pt-1">
+                      <div className="md:col-span-7 space-y-3 text-xs">
+                        <div>
+                          <span className="text-[10px] font-bold text-slate-500 block">Amount in words</span>
+                          <em className="font-bold text-slate-800 not-italic">{numberToIndianWords(grandTotal)}</em>
+                        </div>
+                        <div>
+                          <span className="text-[10px] font-bold text-slate-500 block">Advance to be paid in words</span>
+                          <em className="font-bold text-slate-800 not-italic">{numberToIndianWords(advanceRequired)}</em>
+                        </div>
+                        <div className="border border-slate-200 rounded-lg p-3 flex items-center gap-3.5 bg-white">
+                          <img src="/images/payment-qr.jpg" alt="Scan & Pay QR" className="w-20 h-20 object-contain rounded border border-slate-200 bg-black p-0.5 shrink-0" crossOrigin="anonymous" />
+                          <div className="min-w-0 space-y-0.5">
+                            <strong className="text-xs font-black text-slate-900 block">View · accept · pay online</strong>
+                            <span className="text-[11px] text-slate-600 block">Scan QR (prb777@ybl · 8455835331) or open link:</span>
+                            <span className="text-[11px] font-mono text-[#c2410c] underline break-all block">{publicProposalUrl}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="md:col-span-5 border border-slate-200 rounded-lg overflow-hidden text-xs">
+                        <div className="flex justify-between px-4 py-2 border-b border-slate-100">
+                          <span className="text-slate-600">Subtotal</span>
+                          <strong className="text-slate-900">₹{taxable.toLocaleString('en-IN')}.00</strong>
+                        </div>
+                        <div className="flex justify-between px-4 py-2 border-b border-slate-100">
+                          <span className="text-slate-600">GST ({gstRate}%)</span>
+                          <strong className="text-slate-900">₹{gstAmount.toLocaleString('en-IN')}.00</strong>
+                        </div>
+                        <div className="flex justify-between px-4 py-3 bg-[#5b2314] text-white font-black text-sm">
+                          <span>TOTAL INCL. GST</span>
+                          <span>₹{grandTotal.toLocaleString('en-IN')}.00</span>
+                        </div>
+                        <div className="flex justify-between px-4 py-2.5 bg-[#fdf3ee] text-[#c2410c] font-black">
+                          <span>Advance to confirm</span>
+                          <span>₹{advanceRequired.toLocaleString('en-IN')}.00</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <CorporateFooter pageNum={1} />
+                </section>
+
+                {/* ── CORPORATE PAGE 2 OF 3 ── */}
+                <section className="a4-sheet-page bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 min-h-[1295px] flex flex-col print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page">
+                  <CorporateHeader continued />
+                  <div className="p-7 space-y-6 flex-1">
+                    {/* Day-Wise Itinerary */}
+                    <div>
+                      <div className="flex items-center gap-2 mb-3">
+                        <span className="w-1.5 h-4 bg-[#ea580c] rounded-full inline-block" />
+                        <h3 className="text-xs font-black uppercase tracking-widest text-[#5b2314]">Day-Wise Itinerary</h3>
+                      </div>
+                      <div className="space-y-2.5">
+                        {itinerary.length > 0 ? itinerary.map((day, idx) => (
+                          <div key={idx} className="grid grid-cols-1 sm:grid-cols-12 border border-slate-200/80 rounded-lg overflow-hidden">
+                            <div className="sm:col-span-3 bg-[#fdf3ee] px-4 py-3 border-b sm:border-b-0 sm:border-r border-[#f5d5c6]">
+                              <span className="text-[10px] font-black uppercase text-[#ea580c] block">DAY {idx + 1}</span>
+                              <span className="text-xs font-bold text-slate-700">{day.date || `Day ${idx + 1} Schedule`}</span>
+                            </div>
+                            <div className="sm:col-span-9 px-4 py-3 text-xs space-y-1">
+                              <strong className="text-slate-900 block">{day.title || `Day ${idx + 1} Sightseeing`}</strong>
+                              {day.description && <p className="text-slate-600 leading-relaxed whitespace-pre-line">{day.description}</p>}
+                            </div>
+                          </div>
+                        )) : (
+                          <div className="bg-[#fdf3ee] border border-[#f5d5c6] rounded-lg p-4 text-xs text-slate-700">
+                            Customized Odisha itinerary will be shared and coordinated upon booking confirmation.
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Your Travel Expert */}
+                    <div className="bg-[#fdf3ee] border border-[#f5d5c6] rounded-lg p-4 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                      <div className="sm:col-span-7 flex items-center gap-3.5">
+                        <img src={rep.avatarUrl} alt={rep.name} className="w-14 h-14 rounded-full object-cover object-top border-2 border-[#5b2314] shrink-0" crossOrigin="anonymous" />
+                        <div>
+                          <span className="text-[9.5px] font-black uppercase tracking-widest text-[#c2410c] block">Your Travel Expert</span>
+                          <strong className="text-base font-black text-slate-900 block">{rep.name}</strong>
+                          <span className="text-xs text-slate-600 font-semibold block">{rep.title}</span>
+                        </div>
+                      </div>
+                      <div className="sm:col-span-5 text-xs space-y-1">
+                        <div className="flex justify-between"><span className="text-slate-500">Call / WhatsApp</span><strong className="text-slate-900">+91 77900 08877</strong></div>
+                        <div className="flex justify-between"><span className="text-slate-500">Direct / UPI</span><strong className="text-slate-900">8455835331</strong></div>
+                        <div className="flex justify-between"><span className="text-slate-500">E-mail</span><strong className="text-[#c2410c]">ourdreamtrip1@gmail.com</strong></div>
+                      </div>
+                    </div>
+
+                    {/* Company Details + Bank Details for Payment */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="border border-slate-200 rounded-lg overflow-hidden">
+                        <div className="bg-[#5b2314] text-white px-4 py-2 text-[10px] font-black uppercase tracking-widest">
+                          Company Details
+                        </div>
+                        <div className="p-4 text-xs space-y-2">
+                          <strong className="text-sm font-black text-slate-900 block">Our Dream Trip — Holidays &amp; Tours</strong>
+                          <div className="flex justify-between border-b border-slate-100 pb-1"><span className="text-slate-500">REGD ID</span><strong className="text-slate-900">DOT/ODISHA/TOUR/2016-8941</strong></div>
+                          <div className="flex justify-between border-b border-slate-100 pb-1"><span className="text-slate-500">ACCOUNTS</span><strong className="text-slate-900">ourdreamtrip1@gmail.com</strong></div>
+                          <p className="text-slate-600 pt-1 leading-relaxed">
+                            1850, Jaishpatna, Plot No. 478, Near Paat Sahanipur Toll Plaza, ଜଇଶିପାଟଣା, Patasahanipur, Odisha 752104
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="border border-slate-200 rounded-lg overflow-hidden">
+                        <div className="bg-[#5b2314] text-white px-4 py-2 text-[10px] font-black uppercase tracking-widest">
+                          Bank Details for Payment
+                        </div>
+                        <div className="p-4 flex items-center justify-between gap-3 text-xs">
+                          <div className="space-y-1.5 flex-1">
+                            <div className="flex justify-between"><span className="text-slate-500">Bank</span><strong className="text-slate-900">State Bank of India (SBI)</strong></div>
+                            <div className="flex justify-between"><span className="text-slate-500">Account Name</span><strong className="text-slate-900">Priti Ranjan Behera</strong></div>
+                            <div className="flex justify-between"><span className="text-slate-500">Account No.</span><strong className="text-[#c2410c] font-mono text-sm">37654448875</strong></div>
+                            <div className="flex justify-between"><span className="text-slate-500">IFSC</span><strong className="text-slate-900 font-mono">SBIN0009629</strong></div>
+                            <div className="flex justify-between"><span className="text-slate-500">Branch</span><strong className="text-slate-900">BHARATIPUR</strong></div>
+                            <div className="flex justify-between"><span className="text-slate-500">UPI ID</span><strong className="text-emerald-700 font-mono">prb777@ybl</strong></div>
+                          </div>
+                          <div className="text-center shrink-0">
+                            <img src="/images/payment-qr.jpg" alt="SBI UPI QR" className="w-20 h-20 object-contain rounded border border-slate-200 bg-black p-0.5 mx-auto" crossOrigin="anonymous" />
+                            <span className="text-[9px] text-slate-500 block mt-1">Scan &amp; pay</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Recognised & Approved By */}
+                    <div>
+                      <div className="flex items-center gap-2 mb-3">
+                        <span className="w-1.5 h-4 bg-[#ea580c] rounded-full inline-block" />
+                        <h3 className="text-xs font-black uppercase tracking-widest text-[#5b2314]">Recognised &amp; Approved By</h3>
+                      </div>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                        {[
+                          'Govt. Regd. DMC (Odisha)',
+                          'Sanitized AC Fleet',
+                          'Verified 3★ / 4★ Stays',
+                          '24×7 Live Concierge'
+                        ].map((badge, i) => (
+                          <div key={i} className="bg-[#f8f9fa] border border-slate-200 rounded-lg p-3">
+                            <span className="text-[9px] font-black uppercase tracking-widest text-[#ea580c] block">Approved</span>
+                            <strong className="text-xs font-bold text-slate-900 block mt-0.5">{badge}</strong>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <CorporateFooter pageNum={2} />
+                </section>
+
+                {/* ── CORPORATE PAGE 3 OF 3 ── */}
+                <section className="a4-sheet-page bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 min-h-[1295px] flex flex-col print:min-h-[297mm] print:shadow-none print:rounded-none">
+                  <CorporateHeader continued />
+                  <div className="p-7 space-y-6 flex-1">
+                    {/* Your Trip In Your Pocket */}
+                    <div className="bg-[#5b2314] text-white rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="space-y-1.5 max-w-xl">
+                        <span className="text-[9.5px] font-black uppercase tracking-widest text-amber-300 block">Your Trip In Your Pocket</span>
+                        <h4 className="text-base font-black text-white">Our Dream Trip — Track &amp; Pay Anytime</h4>
+                        <p className="text-xs text-amber-100/90 leading-relaxed">
+                          View your full quotation, pay online via UPI/Bank, download confirmed vouchers, and connect with our 24×7 concierge desk anytime.
+                        </p>
+                        <p className="text-xs font-mono text-amber-200 underline break-all">{publicProposalUrl}</p>
+                      </div>
+                      <div className="text-center shrink-0">
+                        <img src="/images/payment-qr.jpg" alt="Scan to Pay" className="w-24 h-24 object-contain rounded-lg bg-white p-1 mx-auto" crossOrigin="anonymous" />
+                        <span className="text-[9.5px] text-amber-200 block mt-1">Scan to pay (prb777@ybl)</span>
+                      </div>
+                    </div>
+
+                    {/* Thank You + Authorised Signatory Seal */}
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start pt-2">
+                      <div className="md:col-span-8 space-y-3 text-xs text-slate-700 leading-relaxed">
+                        <h4 className="text-sm font-black text-slate-900">Thank you for choosing Our Dream Trip — Holidays &amp; Tours.</h4>
+                        <p>
+                          For any change or question, reply to this quotation or call / WhatsApp <strong>+91 77900 08877</strong> / <strong>8455835331</strong> (ask for <strong>{rep.name}</strong>) · <strong>ourdreamtrip1@gmail.com</strong>.
+                        </p>
+                        <div className="bg-[#f8f9fa] border border-slate-200 rounded-lg p-4 space-y-1.5 text-[11px]">
+                          <strong className="text-slate-900 block uppercase text-[10px] tracking-wider">Key Booking &amp; Cancellation Policy</strong>
+                          <p>• 15+ Days Prior: 100% Full Refund &nbsp;|&nbsp; 7–14 Days: 20% Retention &nbsp;|&nbsp; 3–6 Days: 50% Retention &nbsp;|&nbsp; Under 48 Hrs: Non-Refundable.</p>
+                          <p>• Official payments valid only via SBI A/C <strong>37654448875</strong> (IFSC: <strong>SBIN0009629</strong>) or UPI <strong>prb777@ybl</strong>. No cash to drivers.</p>
+                        </div>
+                        <p className="text-[11px] text-slate-500">This is a computer-generated quotation. Prices are subject to availability at the time of booking.</p>
+                      </div>
+
+                      <div className="md:col-span-4 text-center space-y-2">
+                        <span className="text-xs font-bold text-[#5b2314] block">For Our Dream Trip</span>
+                        <div className="w-28 h-28 mx-auto rounded-full border-2 border-dashed border-[#06245f] flex flex-col items-center justify-center p-2 text-[#06245f] bg-blue-50/40">
+                          <span className="text-[8px] font-black uppercase tracking-widest">Our Dream Trip</span>
+                          <strong className="text-[10px] font-black uppercase my-1 border-y border-[#06245f]/30 py-0.5">Authorised Signatory</strong>
+                          <span className="text-[8px] font-bold uppercase">Odisha · India</span>
+                        </div>
+                        <div className="border-t border-slate-300 pt-1.5">
+                          <strong className="text-xs font-black text-slate-900 block">{rep.name}</strong>
+                          <span className="text-[10px] text-slate-600 block">Authorised Signatory · {rep.title}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <CorporateFooter pageNum={3} />
+                </section>
+              </>
+            );
+          })()}
+        </div>
+      ) : (
       <div
         ref={pagesContainerRef}
         className="max-w-[920px] mx-auto space-y-5 print:space-y-0 tabular-nums"
@@ -1154,6 +1544,7 @@ export default function QuotationPreview() {
           <PageBottomBar pageNum={4} />
         </section>
       </div>
+      )}
     </div>
   );
 }

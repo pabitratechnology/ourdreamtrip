@@ -278,7 +278,7 @@ export const getQuotationVehicleNames = (ratesStr?: any): string => {
         return Array.from(new Set(names)).join(', ');
       }
     }
-  } catch (e) {}
+  } catch (e) { }
   return 'Personalized AC Vehicle';
 };
 
@@ -471,8 +471,8 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
 
     const defaultStatus = targetStatus || (q.status === 'draft' ? 'advance_paid' : q.status);
     const alreadyPaid = existingInstallments.reduce((acc, i) => acc + (Number(i.amount) || 0), 0);
-    const calcRequiredAdv = q.manualAdvanceOverride !== undefined && q.manualAdvanceOverride !== null && q.manualAdvanceOverride !== '' 
-      ? Number(q.manualAdvanceOverride) 
+    const calcRequiredAdv = q.manualAdvanceOverride !== undefined && q.manualAdvanceOverride !== null && q.manualAdvanceOverride !== ''
+      ? Number(q.manualAdvanceOverride)
       : Math.round(totalVal * ((q.advancePercent !== undefined ? q.advancePercent : 50) / 100));
 
     const suggestedAmt = Math.max(0, totalVal - alreadyPaid);
@@ -743,10 +743,10 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
           setSavedQuotationPackagePresets(presets);
           try {
             localStorage.setItem('odt_admin_saved_package_presets', JSON.stringify(presets));
-          } catch (e) {}
+          } catch (e) { }
         }
       }
-    } catch (e) {}
+    } catch (e) { }
   }, [token]);
 
   const deduplicateHotels = (hotels: any[]) => {
@@ -769,7 +769,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
       const bc = new BroadcastChannel('admin_data_sync');
       bc.postMessage({ type: 'REFRESH_ADMIN_DATA' });
       bc.close();
-    } catch (e) {}
+    } catch (e) { }
   };
 
   const fetchServerHotels = React.useCallback(async () => {
@@ -785,10 +785,10 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
           setSavedHotelPresets(cleaned);
           try {
             localStorage.setItem('odt_admin_saved_hotel_presets', JSON.stringify(cleaned));
-          } catch (e) {}
+          } catch (e) { }
         }
       }
-    } catch (e) {}
+    } catch (e) { }
   }, [token]);
 
   useEffect(() => {
@@ -807,7 +807,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
     try {
       bc = new BroadcastChannel('admin_data_sync');
       bc.onmessage = handleSync;
-    } catch (e) {}
+    } catch (e) { }
 
     return () => {
       window.removeEventListener('storage', handleSync);
@@ -859,7 +859,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
         const savedServerObj = await res.json();
         setSavedQuotationPackagePresets(prev => {
           const next = [savedServerObj, ...prev.filter(p => p.id !== savedServerObj.id && p.title?.toLowerCase() !== title.toLowerCase())];
-          try { localStorage.setItem('odt_admin_saved_package_presets', JSON.stringify(next)); } catch (e) {}
+          try { localStorage.setItem('odt_admin_saved_package_presets', JSON.stringify(next)); } catch (e) { }
           return next;
         });
         setSelectedPkg(savedServerObj);
@@ -867,13 +867,13 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
         toast.success(`"${title}" saved into Quotation Database Presets!`);
         return;
       }
-    } catch (e) {}
+    } catch (e) { }
 
     // Fallback to local state
     setSavedQuotationPackagePresets(prev => {
       const filtered = prev.filter(p => p.id !== presetObj.id && p.title?.toLowerCase() !== title.toLowerCase());
       const next = [presetObj, ...filtered];
-      try { localStorage.setItem('odt_admin_saved_package_presets', JSON.stringify(next)); } catch (e) {}
+      try { localStorage.setItem('odt_admin_saved_package_presets', JSON.stringify(next)); } catch (e) { }
       return next;
     });
 
@@ -892,11 +892,11 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
           headers: { 'Authorization': `Bearer ${activeToken}` }
         });
       }
-    } catch (e) {}
+    } catch (e) { }
 
     setSavedQuotationPackagePresets(prev => {
       const next = prev.filter(p => p.id !== targetPkg.id && p.title.toLowerCase() !== targetPkg.title.toLowerCase());
-      try { localStorage.setItem('odt_admin_saved_package_presets', JSON.stringify(next)); } catch (e) {}
+      try { localStorage.setItem('odt_admin_saved_package_presets', JSON.stringify(next)); } catch (e) { }
       return next;
     });
     toast.success('Package preset removed from Quotation Presets');
@@ -1027,8 +1027,8 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
     const singleQty = Number(h.singleRoomsCount) || 0;
     const doubleQty = Number(h.doubleRoomsCount) || 0;
     const tripleQty = Number(h.tripleRoomsCount) || 0;
-    const quadQty   = Number(h.quadRoomsCount) || 0;
-    const extraQty  = Number(h.extraBedsCount) || 0;
+    const quadQty = Number(h.quadRoomsCount) || 0;
+    const extraQty = Number(h.extraBedsCount) || 0;
 
     const hasGranular = singleQty > 0 || doubleQty > 0 || tripleQty > 0 || quadQty > 0 || extraQty > 0;
 
@@ -1036,7 +1036,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
       const singleRate = getRateForPlanAndSharing(h, plan, 'Single Sharing');
       const doubleRate = getRateForPlanAndSharing(h, plan, 'Double Sharing');
       const tripleRate = getRateForPlanAndSharing(h, plan, 'Triple Sharing');
-      const quadRate   = getRateForPlanAndSharing(h, plan, 'Quadruple Sharing');
+      const quadRate = getRateForPlanAndSharing(h, plan, 'Quadruple Sharing');
       const extraBedRate = getRateForPlanAndSharing(h, plan, 'Extra Bed');
 
       return (singleQty * singleRate) + (doubleQty * doubleRate) + (tripleQty * tripleRate) + (quadQty * quadRate) + (extraQty * extraBedRate);
@@ -1059,8 +1059,8 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
     const singleQty = Number(h.singleRoomsCount) || 0;
     const doubleQty = Number(h.doubleRoomsCount) || 0;
     const tripleQty = Number(h.tripleRoomsCount) || 0;
-    const quadQty   = Number(h.quadRoomsCount) || 0;
-    const extraQty  = Number(h.extraBedsCount) || 0;
+    const quadQty = Number(h.quadRoomsCount) || 0;
+    const extraQty = Number(h.extraBedsCount) || 0;
 
     const parts: string[] = [];
     if (singleQty > 0) parts.push(`${singleQty} Single Room${singleQty > 1 ? 's' : ''}`);
@@ -1139,7 +1139,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
         const savedServerObj = await res.json();
         setSavedHotelPresets(prev => {
           const next = deduplicateHotels([savedServerObj, ...prev.filter(p => p.hotelName?.toLowerCase() !== name.toLowerCase())]);
-          try { localStorage.setItem('odt_admin_saved_hotel_presets', JSON.stringify(next)); } catch (e) {}
+          try { localStorage.setItem('odt_admin_saved_hotel_presets', JSON.stringify(next)); } catch (e) { }
           return next;
         });
         notifySync();
@@ -1152,7 +1152,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
 
     setSavedHotelPresets(prev => {
       const next = deduplicateHotels([newPreset, ...prev.filter(p => p.hotelName?.toLowerCase() !== name.toLowerCase())]);
-      try { localStorage.setItem('odt_admin_saved_hotel_presets', JSON.stringify(next)); } catch (e) {}
+      try { localStorage.setItem('odt_admin_saved_hotel_presets', JSON.stringify(next)); } catch (e) { }
       return next;
     });
     notifySync();
@@ -1199,7 +1199,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
         },
         body: JSON.stringify(payload)
       });
-    } catch (e) {}
+    } catch (e) { }
 
     setSavedHotelPresets(prev => {
       const updated = [...prev];
@@ -1213,7 +1213,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
       try {
         localStorage.setItem('odt_admin_saved_hotel_presets', JSON.stringify(updated));
         localStorage.setItem('odt_admin_saved_custom_hotels', JSON.stringify(updated.map(u => u.hotelName)));
-      } catch (e) {}
+      } catch (e) { }
       return updated;
     });
 
@@ -1234,7 +1234,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
             method: 'DELETE',
             headers: { 'Authorization': `Bearer ${activeToken}` }
           });
-        } catch (e) {}
+        } catch (e) { }
       }
 
       setSavedHotelPresets(prev => {
@@ -1242,7 +1242,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
         try {
           localStorage.setItem('odt_admin_saved_hotel_presets', JSON.stringify(updated));
           localStorage.setItem('odt_admin_saved_custom_hotels', JSON.stringify(updated.map(u => u.hotelName)));
-        } catch (e) {}
+        } catch (e) { }
         return updated;
       });
 
@@ -1786,10 +1786,10 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
 
   const handleUpdateDayCard = (index: number, field: string, value: string) => {
     setQuotationForm((prev: any) => {
-      const currentList = Array.isArray(prev.itinerary) && prev.itinerary.length > 0 
-        ? [...prev.itinerary] 
+      const currentList = Array.isArray(prev.itinerary) && prev.itinerary.length > 0
+        ? [...prev.itinerary]
         : [{ date: pickupDatePart || '', title: 'Arrival & Sightseeing Excursion', pickupTime: '09:00 AM', dropTime: '08:00 PM', stay: 'Hotel / Resort Stay', meals: 'Breakfast', description: '' }];
-      
+
       while (currentList.length <= index) {
         currentList.push({
           date: pickupDatePart ? addDaysToDate(pickupDatePart, currentList.length) : '',
@@ -3155,16 +3155,16 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
       const trimmed = line.trim();
       if (!trimmed) return false;
       const stripped = trimmed.replace(/^[#\*\_\-\•\>\s]+/, '').trim();
-      
+
       // 1. Matches: "Day 1", "Day 01", "Day 1:", "Day 1 -", "Day 1.", "Day-1", "DAY 1"
       if (/^day\s*\d+/i.test(stripped)) return true;
-      
+
       // 2. Matches: "D1:", "D01:", "D1 -", "D1 "
       if (/^d\d+[\s\-_:\.]/i.test(stripped)) return true;
-      
+
       // 3. Matches: "Day One", "Day Two", etc.
       if (/^day\s*(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)/i.test(stripped)) return true;
-      
+
       // 4. Matches numbered lists: "1. Day 1: ...", "1) Day 1", "1. Arrival in ...", "1) Puri Tour"
       if (/^\d+[\.\)]\s*(?:day\s*\d+|[a-zA-Z])/i.test(stripped) && stripped.length <= 120) {
         if (!/^\d+\s*(?:hours?|hrs?|km|kms?|pax|persons?|nights?|adults?|rooms?)/i.test(stripped)) {
@@ -4067,7 +4067,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
           const descClean = d.description ? `\n${d.description}` : '';
           const stayClean = d.stay ? `\nStay: ${d.stay}` : '';
           const mealsClean = d.meals ? `\nMeals: ${d.meals}` : '';
-        return `${header}${descClean}${stayClean}${mealsClean}`;
+          return `${header}${descClean}${stayClean}${mealsClean}`;
         }).join('\n\n');
       }
     }
@@ -4835,8 +4835,8 @@ Have a safe journey! 🚘✨`;
                     type="button"
                     onClick={() => setQuotationForm({ ...quotationForm, quotationType: 'E-Cab' })}
                     className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-black uppercase transition-all flex items-center justify-center gap-1.5 ${quotationForm.quotationType === 'E-Cab'
-                        ? 'bg-blue-950 text-white shadow-md shadow-blue-950/15'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/30'
+                      ? 'bg-blue-950 text-white shadow-md shadow-blue-950/15'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/30'
                       }`}
                   >
                     <span>🚗</span> E-Cab (Cab Only)
@@ -4845,8 +4845,8 @@ Have a safe journey! 🚘✨`;
                     type="button"
                     onClick={() => setQuotationForm({ ...quotationForm, quotationType: 'E-Tour' })}
                     className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-black uppercase transition-all flex items-center justify-center gap-1.5 ${quotationForm.quotationType === 'E-Tour'
-                        ? 'bg-blue-950 text-white shadow-md shadow-blue-950/15'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/30'
+                      ? 'bg-blue-950 text-white shadow-md shadow-blue-950/15'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/30'
                       }`}
                   >
                     <span>🌴</span> E-Tour (Full Package)
@@ -4867,8 +4867,8 @@ Have a safe journey! 🚘✨`;
                     type="button"
                     onClick={() => setQuotationForm({ ...quotationForm, clientCategory: 'Normal Customer', quotationBrand: 'Our Dream Trip', agencyName: '', agencyEmail: '', agencyPhone: '', agencyGst: '', agencyContactPerson: '' })}
                     className={`relative group rounded-2xl p-3.5 border-2 transition-all text-left cursor-pointer ${(quotationForm.clientCategory || 'Normal Customer') === 'Normal Customer'
-                        ? 'border-orange-500 bg-orange-50 shadow-md shadow-orange-500/10'
-                        : 'border-gray-100 bg-white hover:border-orange-200 hover:bg-orange-50/30'
+                      ? 'border-orange-500 bg-orange-50 shadow-md shadow-orange-500/10'
+                      : 'border-gray-100 bg-white hover:border-orange-200 hover:bg-orange-50/30'
                       }`}
                   >
                     <div className="flex items-center justify-between mb-1.5">
@@ -4889,8 +4889,8 @@ Have a safe journey! 🚘✨`;
                     type="button"
                     onClick={() => setQuotationForm({ ...quotationForm, clientCategory: 'Travel Agency', quotationBrand: 'Our Dream Trip' })}
                     className={`relative group rounded-2xl p-3.5 border-2 transition-all text-left cursor-pointer ${quotationForm.clientCategory === 'Travel Agency'
-                        ? 'border-blue-500 bg-blue-50 shadow-md shadow-blue-500/10'
-                        : 'border-gray-100 bg-white hover:border-blue-200 hover:bg-blue-50/30'
+                      ? 'border-blue-500 bg-blue-50 shadow-md shadow-blue-500/10'
+                      : 'border-gray-100 bg-white hover:border-blue-200 hover:bg-blue-50/30'
                       }`}
                   >
                     <div className="flex items-center justify-between mb-1.5">
@@ -5098,8 +5098,8 @@ Have a safe journey! 🚘✨`;
                       type="button"
                       onClick={() => setQuotationForm({ ...quotationForm, gstRate: 5 })}
                       className={`flex-1 py-2 px-3 rounded-xl border text-xs font-black transition-all ${(quotationForm.gstRate || 5) === 5
-                          ? 'bg-orange-500 text-white border-orange-500 shadow-md shadow-orange-500/20'
-                          : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
+                        ? 'bg-orange-500 text-white border-orange-500 shadow-md shadow-orange-500/20'
+                        : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
                         }`}
                     >
                       5% GST (Standard)
@@ -5108,8 +5108,8 @@ Have a safe journey! 🚘✨`;
                       type="button"
                       onClick={() => setQuotationForm({ ...quotationForm, gstRate: 18 })}
                       className={`flex-1 py-2 px-3 rounded-xl border text-xs font-black transition-all ${(quotationForm.gstRate || 5) === 18
-                          ? 'bg-orange-500 text-white border-orange-500 shadow-md shadow-orange-500/20'
-                          : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
+                        ? 'bg-orange-500 text-white border-orange-500 shadow-md shadow-orange-500/20'
+                        : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
                         }`}
                     >
                       18% GST (Luxury)
@@ -5121,7 +5121,7 @@ Have a safe journey! 🚘✨`;
                   <label className="block text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1.5">
                     Prepared By (Executive Tour Representative)
                   </label>
-                  
+
                   {/* Visual Photo Card for Authorized Representative */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-2.5">
                     {[
@@ -5134,17 +5134,16 @@ Have a safe journey! 🚘✨`;
                           key={officer.id}
                           type="button"
                           onClick={() => setQuotationForm({ ...quotationForm, representative: officer.id })}
-                          className={`p-2.5 rounded-2xl border text-left flex items-center gap-3 transition-all cursor-pointer relative ${
-                            isSelected 
-                              ? 'bg-gradient-to-br from-orange-50 to-amber-50/80 border-orange-500 ring-2 ring-orange-500/20 shadow-sm' 
-                              : 'bg-white border-gray-200 hover:border-orange-300 hover:bg-gray-50/60'
-                          }`}
+                          className={`p-2.5 rounded-2xl border text-left flex items-center gap-3 transition-all cursor-pointer relative ${isSelected
+                            ? 'bg-gradient-to-br from-orange-50 to-amber-50/80 border-orange-500 ring-2 ring-orange-500/20 shadow-sm'
+                            : 'bg-white border-gray-200 hover:border-orange-300 hover:bg-gray-50/60'
+                            }`}
                         >
                           <div className="relative shrink-0">
-                            <img 
-                              src={officer.img} 
-                              alt={officer.name} 
-                              className={`w-12 h-12 rounded-xl object-cover object-top ring-2 ${isSelected ? 'ring-orange-500 shadow-xs' : 'ring-gray-200'}`} 
+                            <img
+                              src={officer.img}
+                              alt={officer.name}
+                              className={`w-12 h-12 rounded-xl object-cover object-top ring-2 ${isSelected ? 'ring-orange-500 shadow-xs' : 'ring-gray-200'}`}
                             />
                             {isSelected && (
                               <span className="absolute -top-1 -right-1 w-4 h-4 bg-orange-600 rounded-full text-white text-[9px] flex items-center justify-center font-bold shadow-xs">
@@ -5186,95 +5185,95 @@ Have a safe journey! 🚘✨`;
               </div>
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 border-t border-gray-50 pt-4">
-              {/* Advanced Passenger Breakdown Suite (Adults, Children / Small Boys & Girls, Kids Notes) */}
-              <div className="col-span-2 md:col-span-4 bg-gradient-to-br from-orange-50/80 via-slate-50 to-amber-50/60 p-4 rounded-2xl border border-orange-200/80 space-y-3.5 shadow-2xs">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-orange-200/60 pb-2.5">
-                  <div className="flex items-center gap-2">
-                    <span className="w-7 h-7 rounded-xl bg-orange-500 text-white flex items-center justify-center text-xs font-black shadow-2xs">
-                      👥
+                {/* Advanced Passenger Breakdown Suite (Adults, Children / Small Boys & Girls, Kids Notes) */}
+                <div className="col-span-2 md:col-span-4 bg-gradient-to-br from-orange-50/80 via-slate-50 to-amber-50/60 p-4 rounded-2xl border border-orange-200/80 space-y-3.5 shadow-2xs">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-orange-200/60 pb-2.5">
+                    <div className="flex items-center gap-2">
+                      <span className="w-7 h-7 rounded-xl bg-orange-500 text-white flex items-center justify-center text-xs font-black shadow-2xs">
+                        👥
+                      </span>
+                      <div>
+                        <h4 className="text-xs font-black text-slate-900 uppercase tracking-wider">
+                          Passenger Breakdown (Adults &amp; Children)
+                        </h4>
+                        <p className="text-[10px] text-slate-500 font-bold">
+                          Specify adults and small boys/girls (children) with age notes for clear proposal presentation.
+                        </p>
+                      </div>
+                    </div>
+                    <span className="px-3.5 py-1 bg-orange-600 text-white rounded-full text-[10.5px] font-black uppercase tracking-wider shadow-2xs font-mono self-start sm:self-auto">
+                      Total Pax: {quotationForm.paxCount || (Number(quotationForm.adultCount || 0) + Number(quotationForm.childCount || 0))}
                     </span>
-                    <div>
-                      <h4 className="text-xs font-black text-slate-900 uppercase tracking-wider">
-                        Passenger Breakdown (Adults &amp; Children)
-                      </h4>
-                      <p className="text-[10px] text-slate-500 font-bold">
-                        Specify adults and small boys/girls (children) with age notes for clear proposal presentation.
-                      </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {/* Adults Count */}
+                    <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs space-y-1">
+                      <label className="block text-[9.5px] font-black text-slate-700 uppercase tracking-wider flex items-center justify-between">
+                        <span>👨👩 Adults Count</span>
+                        <span className="text-[8.5px] text-slate-400">12+ Yrs</span>
+                      </label>
+                      <input
+                        type="number"
+                        min={0}
+                        value={quotationForm.adultCount !== undefined ? quotationForm.adultCount : (quotationForm.paxCount !== undefined ? quotationForm.paxCount : 0)}
+                        onChange={e => {
+                          const ad = Math.max(0, Number(e.target.value));
+                          const ch = Number(quotationForm.childCount || 0);
+                          const tot = ad + ch;
+                          setQuotationForm((prev: any) => ({
+                            ...prev,
+                            adultCount: ad,
+                            paxCount: tot
+                          }));
+                          handlePaxCountChange(tot);
+                        }}
+                        className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-black text-slate-900 bg-slate-50 focus:bg-white focus:outline-none focus:border-orange-500"
+                        placeholder="Adults count"
+                      />
+                    </div>
+
+                    {/* Children / Small Boys & Girls Count */}
+                    <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs space-y-1">
+                      <label className="block text-[9.5px] font-black text-slate-700 uppercase tracking-wider flex items-center justify-between">
+                        <span>👦👧 Children / Kids</span>
+                        <span className="text-[8.5px] text-slate-400">Small Boys &amp; Girls</span>
+                      </label>
+                      <input
+                        type="number"
+                        min={0}
+                        value={quotationForm.childCount !== undefined ? quotationForm.childCount : 0}
+                        onChange={e => {
+                          const ch = Math.max(0, Number(e.target.value));
+                          const ad = Number(quotationForm.adultCount !== undefined ? quotationForm.adultCount : (quotationForm.paxCount || 2));
+                          const tot = ad + ch;
+                          setQuotationForm((prev: any) => ({
+                            ...prev,
+                            childCount: ch,
+                            paxCount: tot
+                          }));
+                          handlePaxCountChange(tot);
+                        }}
+                        className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-black text-slate-900 bg-slate-50 focus:bg-white focus:outline-none focus:border-orange-500"
+                        placeholder="Kids count"
+                      />
+                    </div>
+
+                    {/* Kids Age / Details Note */}
+                    <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs space-y-1">
+                      <label className="block text-[9.5px] font-black text-slate-700 uppercase tracking-wider">
+                        <span>📝 Kids Age / Bed Note</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={quotationForm.kidsNote || ''}
+                        onChange={e => setQuotationForm((prev: any) => ({ ...prev, kidsNote: e.target.value }))}
+                        className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-bold text-slate-900 bg-slate-50 focus:bg-white focus:outline-none focus:border-orange-500"
+                        placeholder="e.g. 1 Kid (5 yrs), 1 Kid (8 yrs with extra bed)"
+                      />
                     </div>
                   </div>
-                  <span className="px-3.5 py-1 bg-orange-600 text-white rounded-full text-[10.5px] font-black uppercase tracking-wider shadow-2xs font-mono self-start sm:self-auto">
-                    Total Pax: {quotationForm.paxCount || (Number(quotationForm.adultCount || 0) + Number(quotationForm.childCount || 0))}
-                  </span>
                 </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  {/* Adults Count */}
-                  <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs space-y-1">
-                    <label className="block text-[9.5px] font-black text-slate-700 uppercase tracking-wider flex items-center justify-between">
-                      <span>👨👩 Adults Count</span>
-                      <span className="text-[8.5px] text-slate-400">12+ Yrs</span>
-                    </label>
-                    <input
-                      type="number"
-                      min={0}
-                      value={quotationForm.adultCount !== undefined ? quotationForm.adultCount : (quotationForm.paxCount !== undefined ? quotationForm.paxCount : 0)}
-                      onChange={e => {
-                        const ad = Math.max(0, Number(e.target.value));
-                        const ch = Number(quotationForm.childCount || 0);
-                        const tot = ad + ch;
-                        setQuotationForm((prev: any) => ({
-                          ...prev,
-                          adultCount: ad,
-                          paxCount: tot
-                        }));
-                        handlePaxCountChange(tot);
-                      }}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-black text-slate-900 bg-slate-50 focus:bg-white focus:outline-none focus:border-orange-500"
-                      placeholder="Adults count"
-                    />
-                  </div>
-
-                  {/* Children / Small Boys & Girls Count */}
-                  <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs space-y-1">
-                    <label className="block text-[9.5px] font-black text-slate-700 uppercase tracking-wider flex items-center justify-between">
-                      <span>👦👧 Children / Kids</span>
-                      <span className="text-[8.5px] text-slate-400">Small Boys &amp; Girls</span>
-                    </label>
-                    <input
-                      type="number"
-                      min={0}
-                      value={quotationForm.childCount !== undefined ? quotationForm.childCount : 0}
-                      onChange={e => {
-                        const ch = Math.max(0, Number(e.target.value));
-                        const ad = Number(quotationForm.adultCount !== undefined ? quotationForm.adultCount : (quotationForm.paxCount || 2));
-                        const tot = ad + ch;
-                        setQuotationForm((prev: any) => ({
-                          ...prev,
-                          childCount: ch,
-                          paxCount: tot
-                        }));
-                        handlePaxCountChange(tot);
-                      }}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-black text-slate-900 bg-slate-50 focus:bg-white focus:outline-none focus:border-orange-500"
-                      placeholder="Kids count"
-                    />
-                  </div>
-
-                  {/* Kids Age / Details Note */}
-                  <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs space-y-1">
-                    <label className="block text-[9.5px] font-black text-slate-700 uppercase tracking-wider">
-                      <span>📝 Kids Age / Bed Note</span>
-                    </label>
-                    <input
-                      type="text"
-                      value={quotationForm.kidsNote || ''}
-                      onChange={e => setQuotationForm((prev: any) => ({ ...prev, kidsNote: e.target.value }))}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-bold text-slate-900 bg-slate-50 focus:bg-white focus:outline-none focus:border-orange-500"
-                      placeholder="e.g. 1 Kid (5 yrs), 1 Kid (8 yrs with extra bed)"
-                    />
-                  </div>
-                </div>
-              </div>
                 <div>
                   <label className="block text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">Duration (Days)</label>
                   <input
@@ -5888,11 +5887,10 @@ Have a safe journey! 🚘✨`;
                     <button
                       type="button"
                       onClick={handleOpenManualItineraryPanel}
-                      className={`px-4 py-2.5 border rounded-2xl text-xs font-black transition-all flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer shadow-2xs ${
-                        showManualItineraryPanel
-                          ? 'border-amber-400 text-amber-900 bg-amber-50 shadow-xs ring-2 ring-amber-400/40'
-                          : 'border-slate-200 text-slate-700 bg-slate-100 hover:bg-slate-200'
-                      }`}
+                      className={`px-4 py-2.5 border rounded-2xl text-xs font-black transition-all flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer shadow-2xs ${showManualItineraryPanel
+                        ? 'border-amber-400 text-amber-900 bg-amber-50 shadow-xs ring-2 ring-amber-400/40'
+                        : 'border-slate-200 text-slate-700 bg-slate-100 hover:bg-slate-200'
+                        }`}
                     >
                       <Pencil size={14} className="text-amber-600" />
                       <span>{showManualItineraryPanel ? 'Close Manual' : 'Manual Entry'}</span>
@@ -5901,11 +5899,10 @@ Have a safe journey! 🚘✨`;
                     <button
                       type="button"
                       onClick={() => setShowPackageManager(!showPackageManager)}
-                      className={`px-4 py-2.5 border rounded-2xl text-xs font-black transition-all flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer shadow-2xs ${
-                        showPackageManager
-                          ? 'border-orange-300 text-orange-700 bg-orange-50/40'
-                          : 'border-slate-200 text-slate-700 bg-slate-100 hover:bg-slate-200'
-                      }`}
+                      className={`px-4 py-2.5 border rounded-2xl text-xs font-black transition-all flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer shadow-2xs ${showPackageManager
+                        ? 'border-orange-300 text-orange-700 bg-orange-50/40'
+                        : 'border-slate-200 text-slate-700 bg-slate-100 hover:bg-slate-200'
+                        }`}
                     >
                       <span className="text-sm">📁</span>
                       <span>{showPackageManager ? 'Close Manager' : 'Manage Packages'}</span>
@@ -5944,22 +5941,20 @@ Have a safe journey! 🚘✨`;
                         <button
                           type="button"
                           onClick={handleManualSwitchToCards}
-                          className={`px-3 py-1 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer ${
-                            manualItineraryMode === 'cards'
-                              ? 'bg-amber-500 text-slate-950 shadow-xs'
-                              : 'text-slate-300 hover:text-white'
-                          }`}
+                          className={`px-3 py-1 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer ${manualItineraryMode === 'cards'
+                            ? 'bg-amber-500 text-slate-950 shadow-xs'
+                            : 'text-slate-300 hover:text-white'
+                            }`}
                         >
                           <span>📑 Day Cards ({manualItineraryDaysList.length})</span>
                         </button>
                         <button
                           type="button"
                           onClick={handleManualSwitchToSmartText}
-                          className={`px-3 py-1 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer ${
-                            manualItineraryMode === 'text'
-                              ? 'bg-amber-500 text-slate-950 shadow-xs'
-                              : 'text-slate-300 hover:text-white'
-                          }`}
+                          className={`px-3 py-1 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer ${manualItineraryMode === 'text'
+                            ? 'bg-amber-500 text-slate-950 shadow-xs'
+                            : 'text-slate-300 hover:text-white'
+                            }`}
                         >
                           <span>📄 Smart Text</span>
                         </button>
@@ -6270,7 +6265,7 @@ Have a safe journey! 🚘✨`;
                                 setManualItineraryTitle('4D/3N Golden Triangle (Bhubaneswar - Puri - Konark - Chilika)');
                                 setManualItineraryDays(4);
                                 setManualItineraryText(
-`Day 1: Arrival in Bhubaneswar & Ancient Heritage Temple Trail
+                                  `Day 1: Arrival in Bhubaneswar & Ancient Heritage Temple Trail
 Warm welcome upon arrival at Bhubaneswar Airport / Railway Station. Transfer to hotel for check-in and refresh. Post lunch proceed for guided temple tour visiting 11th-century Lingaraj Temple, Mukteswar Temple, Rajarani Temple and historic Dhauli Peace Pagoda.
 Stay: Hotel in Bhubaneswar
 Meals: Dinner
@@ -6301,7 +6296,7 @@ Enjoy breakfast at resort. Check out and visit Raghurajpur heritage crafts villa
                                 setManualItineraryTitle('3D/2N Daringbadi Kashmir of Odisha Hill Escape');
                                 setManualItineraryDays(3);
                                 setManualItineraryText(
-`Day 1: Arrival & Scenic Hill Drive to Daringbadi
+                                  `Day 1: Arrival & Scenic Hill Drive to Daringbadi
 Chauffeur pickup from Berhampur / Bhubaneswar. Scenic ascent through Eastern Ghats pine forests. Hotel check-in at Daringbadi. Evening visit Hill View Point and Sunset Point.
 Stay: Hill Resort in Daringbadi
 Meals: Dinner
@@ -6341,11 +6336,10 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                         {/* Live Detection Summary Bar */}
                         <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-slate-950/80 rounded-xl border border-slate-800 text-[10px] font-black">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className={`px-2.5 py-0.5 rounded-md uppercase tracking-wider flex items-center gap-1 ${
-                              liveDetectedDays.length > 0
-                                ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                                : 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
-                            }`}>
+                            <span className={`px-2.5 py-0.5 rounded-md uppercase tracking-wider flex items-center gap-1 ${liveDetectedDays.length > 0
+                              ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                              : 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
+                              }`}>
                               <span>{liveDetectedDays.length > 0 ? '✅' : '⚠️'}</span>
                               <span>{liveDetectedDays.length} Days Detected</span>
                             </span>
@@ -6603,11 +6597,10 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                     <button
                       type="button"
                       onClick={() => setItineraryViewMode('bulk_text')}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer ${
-                        itineraryViewMode === 'bulk_text'
-                          ? 'bg-white text-orange-600 shadow-sm border border-slate-200'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
+                      className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer ${itineraryViewMode === 'bulk_text'
+                        ? 'bg-white text-orange-600 shadow-sm border border-slate-200'
+                        : 'text-slate-600 hover:text-slate-900'
+                        }`}
                     >
                       <span className="text-base">📄</span>
                       <span>Bulk Multi-Day Text</span>
@@ -6616,11 +6609,10 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                     <button
                       type="button"
                       onClick={() => setItineraryViewMode('day_cards')}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer ${
-                        itineraryViewMode === 'day_cards'
-                          ? 'bg-white text-orange-600 shadow-sm border border-slate-200'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
+                      className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer ${itineraryViewMode === 'day_cards'
+                        ? 'bg-white text-orange-600 shadow-sm border border-slate-200'
+                        : 'text-slate-600 hover:text-slate-900'
+                        }`}
                     >
                       <span className="text-base">📑</span>
                       <span>Separated Day Cards ({Array.isArray(quotationForm.itinerary) && quotationForm.itinerary.length > 0 ? quotationForm.itinerary.length : 1} Days)</span>
@@ -6670,14 +6662,14 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                       const daysList = Array.isArray(quotationForm.itinerary) && quotationForm.itinerary.length > 0
                         ? quotationForm.itinerary
                         : [{
-                            date: pickupDatePart || '',
-                            title: 'Arrival & Sightseeing Excursion',
-                            pickupTime: '09:00 AM',
-                            dropTime: '08:00 PM',
-                            stay: 'Hotel / Resort Stay',
-                            meals: 'Breakfast',
-                            description: 'Chauffeur pickup from Airport/Station. Hotel check-in, orientation and evening local sightseeing.'
-                          }];
+                          date: pickupDatePart || '',
+                          title: 'Arrival & Sightseeing Excursion',
+                          pickupTime: '09:00 AM',
+                          dropTime: '08:00 PM',
+                          stay: 'Hotel / Resort Stay',
+                          meals: 'Breakfast',
+                          description: 'Chauffeur pickup from Airport/Station. Hotel check-in, orientation and evening local sightseeing.'
+                        }];
 
                       return daysList.map((dayItem: any, idx: number) => {
                         const dayNumStr = String(idx + 1).padStart(2, '0');
@@ -6853,18 +6845,18 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                         quotationForm.itineraryDescription !== undefined && quotationForm.itineraryDescription !== ''
                           ? quotationForm.itineraryDescription
                           : (Array.isArray(quotationForm.itinerary) && quotationForm.itinerary.length > 0
-                              ? quotationForm.itinerary.map((d: any, idx: number) => {
-                                  const rawTitle = (d.title || '').trim();
-                                  const hasHeader = /^day\s*\d+/i.test(rawTitle);
-                                  const header = hasHeader ? rawTitle : `Day ${idx + 1}: ${rawTitle || 'Sightseeing Tour'}`;
-                                  const descClean = d.description ? `\n${d.description}` : '';
-                                  const hasStay = /(?:^|\n)\s*(?:stay|hotel|overnight stay)\s*:/i.test(d.description || '');
-                                  const hasMeals = /(?:^|\n)\s*(?:meals?|meal plan)\s*:/i.test(d.description || '');
-                                  const stayClean = (d.stay && !hasStay) ? `\nStay: ${d.stay}` : '';
-                                  const mealsClean = (d.meals && !hasMeals) ? `\nMeals: ${d.meals}` : '';
-                                  return `${header}${descClean}${stayClean}${mealsClean}`;
-                                }).join('\n\n')
-                              : (quotationForm.itinerary?.[0]?.description || ''))
+                            ? quotationForm.itinerary.map((d: any, idx: number) => {
+                              const rawTitle = (d.title || '').trim();
+                              const hasHeader = /^day\s*\d+/i.test(rawTitle);
+                              const header = hasHeader ? rawTitle : `Day ${idx + 1}: ${rawTitle || 'Sightseeing Tour'}`;
+                              const descClean = d.description ? `\n${d.description}` : '';
+                              const hasStay = /(?:^|\n)\s*(?:stay|hotel|overnight stay)\s*:/i.test(d.description || '');
+                              const hasMeals = /(?:^|\n)\s*(?:meals?|meal plan)\s*:/i.test(d.description || '');
+                              const stayClean = (d.stay && !hasStay) ? `\nStay: ${d.stay}` : '';
+                              const mealsClean = (d.meals && !hasMeals) ? `\nMeals: ${d.meals}` : '';
+                              return `${header}${descClean}${stayClean}${mealsClean}`;
+                            }).join('\n\n')
+                            : (quotationForm.itinerary?.[0]?.description || ''))
                       }
                       onChange={e => {
                         const val = e.target.value;
@@ -7060,11 +7052,10 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                     <button
                       type="button"
                       onClick={() => setShowManagedHotelsBar(!showManagedHotelsBar)}
-                      className={`flex-1 sm:flex-initial px-3 sm:px-4 py-2 border rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1.5 min-h-[36px] text-center ${
-                        showManagedHotelsBar
-                          ? 'border-indigo-300 text-indigo-600 bg-indigo-50/20'
-                          : 'border-slate-200 text-slate-705 bg-slate-100 hover:bg-slate-250'
-                      }`}
+                      className={`flex-1 sm:flex-initial px-3 sm:px-4 py-2 border rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1.5 min-h-[36px] text-center ${showManagedHotelsBar
+                        ? 'border-indigo-300 text-indigo-600 bg-indigo-50/20'
+                        : 'border-slate-200 text-slate-705 bg-slate-100 hover:bg-slate-250'
+                        }`}
                     >
                       🏨 {showManagedHotelsBar ? 'Close Directory' : 'Managed Hotels'}
                     </button>
@@ -7142,11 +7133,10 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                               key={plan.code}
                               type="button"
                               onClick={() => setNewPresetForm({ ...newPresetForm, activeMealPlanTab: plan.code })}
-                              className={`flex-1 py-1.5 rounded-lg text-[11px] font-black transition-all border text-center ${
-                                isActive
-                                  ? `${plan.activeBg} ${plan.color} border-transparent`
-                                  : 'bg-slate-800 text-slate-500 border-slate-700 hover:bg-slate-750'
-                              }`}
+                              className={`flex-1 py-1.5 rounded-lg text-[11px] font-black transition-all border text-center ${isActive
+                                ? `${plan.activeBg} ${plan.color} border-transparent`
+                                : 'bg-slate-800 text-slate-500 border-slate-700 hover:bg-slate-750'
+                                }`}
                             >
                               <div>{plan.label}</div>
                               <div className={`text-[9px] font-bold ${isActive ? 'opacity-80' : 'opacity-50'}`}>{plan.desc}</div>
@@ -7215,11 +7205,10 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                                 const updated = isSelected ? currentArr.filter((a: string) => a !== am) : [...currentArr, am];
                                 setNewPresetForm({ ...newPresetForm, amenities: updated });
                               }}
-                              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all border ${
-                                isSelected
-                                  ? 'bg-indigo-600 text-white border-indigo-500 shadow-2xs'
-                                  : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-750'
-                              }`}
+                              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all border ${isSelected
+                                ? 'bg-indigo-600 text-white border-indigo-500 shadow-2xs'
+                                : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-750'
+                                }`}
                             >
                               {am}
                             </button>
@@ -7349,11 +7338,10 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                             key={cat.key}
                             type="button"
                             onClick={() => setHotelCategoryFilter(cat.key)}
-                            className={`px-2.5 py-1.5 rounded-xl text-[10px] font-black transition-all ${
-                              hotelCategoryFilter === cat.key
-                                ? 'bg-indigo-600 text-white'
-                                : 'bg-white/10 text-slate-300 hover:bg-white/20'
-                            }`}
+                            className={`px-2.5 py-1.5 rounded-xl text-[10px] font-black transition-all ${hotelCategoryFilter === cat.key
+                              ? 'bg-indigo-600 text-white'
+                              : 'bg-white/10 text-slate-300 hover:bg-white/20'
+                              }`}
                           >
                             {cat.label}
                           </button>
@@ -7406,7 +7394,7 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                                   {/* Meal plan rate summary badges */}
                                   {preset.mealPlanSharingRates ? (
                                     <div className="flex flex-wrap gap-1.5 pt-0.5">
-                                      {['EP','CP','MAP','AP'].map(p => {
+                                      {['EP', 'CP', 'MAP', 'AP'].map(p => {
                                         const r = getRateForPlanAndSharing(preset, p, preset.roomType || 'Double Sharing');
                                         return (
                                           <span key={p} className="text-[9px] font-extrabold px-2 py-0.5 rounded border bg-slate-800 border-slate-700 text-slate-300">
@@ -7451,11 +7439,10 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                                         setEditPresetForm({ ...preset, activeMealPlanTab: preset.activeMealPlanTab || 'CP' });
                                       }
                                     }}
-                                    className={`p-1.5 rounded-xl text-xs transition-colors ${
-                                      isEditing
-                                        ? 'bg-indigo-600 text-white'
-                                        : 'text-indigo-300 bg-indigo-950/40 hover:bg-indigo-900/60'
-                                    }`}
+                                    className={`p-1.5 rounded-xl text-xs transition-colors ${isEditing
+                                      ? 'bg-indigo-600 text-white'
+                                      : 'text-indigo-300 bg-indigo-950/40 hover:bg-indigo-900/60'
+                                      }`}
                                     title="Edit hotel preset"
                                   >
                                     <Pencil size={13} />
@@ -7498,7 +7485,7 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                                         onChange={e => setEditPresetForm({ ...editForm, category: e.target.value })}
                                         className="w-full px-3 py-2 rounded-xl border border-slate-700 text-xs font-bold bg-slate-900 text-white focus:outline-none focus:border-indigo-400"
                                       >
-                                        {['Budget Hotel','2 Star Hotel','3 Star Standard Hotel','3 Star Deluxe Hotel','4 Star Hotel','4 Star Deluxe Hotel','5 Star Hotel','5 Star Luxury Resort','Heritage Property','Boutique Hotel','Jungle Resort / Camp'].map(c => (
+                                        {['Budget Hotel', '2 Star Hotel', '3 Star Standard Hotel', '3 Star Deluxe Hotel', '4 Star Hotel', '4 Star Deluxe Hotel', '5 Star Hotel', '5 Star Luxury Resort', 'Heritage Property', 'Boutique Hotel', 'Jungle Resort / Camp'].map(c => (
                                           <option key={c} value={c}>{c}</option>
                                         ))}
                                       </select>
@@ -7510,7 +7497,7 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                                         onChange={e => setEditPresetForm({ ...editForm, roomCategory: e.target.value })}
                                         className="w-full px-3 py-2 rounded-xl border border-amber-500/40 text-xs font-bold bg-slate-900 text-white focus:outline-none focus:border-amber-400"
                                       >
-                                        {['Standard Room','Deluxe Room','Super Deluxe Room','Premium Room','Executive Room','Luxury Room','Suite Room','Royal Suite','Family Suite','Presidential Suite','Sea View Deluxe Room','Lake View Room','Heritage Room','Villa / Cottage','Deluxe AC Room','Standard AC Room','Standard Non-AC Room','Club Room'].map(rc => (
+                                        {['Standard Room', 'Deluxe Room', 'Super Deluxe Room', 'Premium Room', 'Executive Room', 'Luxury Room', 'Suite Room', 'Royal Suite', 'Family Suite', 'Presidential Suite', 'Sea View Deluxe Room', 'Lake View Room', 'Heritage Room', 'Villa / Cottage', 'Deluxe AC Room', 'Standard AC Room', 'Standard Non-AC Room', 'Club Room'].map(rc => (
                                           <option key={rc} value={rc}>{rc}</option>
                                         ))}
                                       </select>
@@ -7538,11 +7525,10 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                                             key={plan.code}
                                             type="button"
                                             onClick={() => setEditPresetForm({ ...editForm, activeMealPlanTab: plan.code })}
-                                            className={`flex-1 py-1.5 rounded-lg text-[11px] font-black transition-all border text-center ${
-                                              isActive
-                                                ? `${plan.activeBg} ${plan.color} border-transparent`
-                                                : 'bg-slate-800 text-slate-500 border-slate-700 hover:bg-slate-750'
-                                            }`}
+                                            className={`flex-1 py-1.5 rounded-lg text-[11px] font-black transition-all border text-center ${isActive
+                                              ? `${plan.activeBg} ${plan.color} border-transparent`
+                                              : 'bg-slate-800 text-slate-500 border-slate-700 hover:bg-slate-750'
+                                              }`}
                                           >
                                             <div>{plan.code}</div>
                                             <div className={`text-[9px] ${isActive ? 'opacity-80' : 'opacity-50'}`}>{plan.desc}</div>
@@ -7598,7 +7584,7 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                                   <div>
                                     <label className="text-[9px] font-extrabold text-slate-400 uppercase tracking-wider block mb-1.5">Amenities</label>
                                     <div className="flex flex-wrap gap-1.5">
-                                      {['🏊 Swimming Pool','📶 Free WiFi','☕ Complimentary Breakfast','🍽️ Restaurant','🧖 Spa & Wellness','🅿️ Free Parking','🏋️ Fitness Center','🛏️ Room Service','❄️ Air Conditioning','🌅 Sea / Mountain View','🎰 Casino','🏌️ Golf Course'].map(am => {
+                                      {['🏊 Swimming Pool', '📶 Free WiFi', '☕ Complimentary Breakfast', '🍽️ Restaurant', '🧖 Spa & Wellness', '🅿️ Free Parking', '🏋️ Fitness Center', '🛏️ Room Service', '❄️ Air Conditioning', '🌅 Sea / Mountain View', '🎰 Casino', '🏌️ Golf Course'].map(am => {
                                         const editAmenities: string[] = Array.isArray(editForm.amenities) ? editForm.amenities : [];
                                         const isOn = editAmenities.includes(am);
                                         return (
@@ -7611,11 +7597,10 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                                                 : [...editAmenities, am];
                                               setEditPresetForm({ ...editForm, amenities: next });
                                             }}
-                                            className={`px-2 py-1 rounded-full text-[10px] font-bold transition-all border ${
-                                              isOn
-                                                ? 'bg-indigo-600 text-white border-indigo-500'
-                                                : 'bg-slate-800 text-slate-400 border-slate-700 hover:border-slate-500'
-                                            }`}
+                                            className={`px-2 py-1 rounded-full text-[10px] font-bold transition-all border ${isOn
+                                              ? 'bg-indigo-600 text-white border-indigo-500'
+                                              : 'bg-slate-800 text-slate-400 border-slate-700 hover:border-slate-500'
+                                              }`}
                                           >
                                             {am}
                                           </button>
@@ -8005,11 +7990,10 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                                             )
                                           });
                                         }}
-                                        className={`py-2 px-3 rounded-xl border text-xs font-black transition-all text-center flex flex-col items-center justify-center gap-0.5 ${
-                                          isSelected
-                                            ? 'bg-slate-900 text-white border-slate-900 shadow-xs ring-2 ring-slate-900/20'
-                                            : 'bg-white text-slate-700 border-gray-200 hover:border-slate-400'
-                                        }`}
+                                        className={`py-2 px-3 rounded-xl border text-xs font-black transition-all text-center flex flex-col items-center justify-center gap-0.5 ${isSelected
+                                          ? 'bg-slate-900 text-white border-slate-900 shadow-xs ring-2 ring-slate-900/20'
+                                          : 'bg-white text-slate-700 border-gray-200 hover:border-slate-400'
+                                          }`}
                                       >
                                         <span>{plan.label} — {plan.sub}</span>
                                         <span className={`text-[10px] font-extrabold ${isSelected ? 'text-amber-300' : 'text-indigo-600'}`}>
@@ -8360,8 +8344,8 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                     type="button"
                     onClick={() => setShowManagedFleetBar(!showManagedFleetBar)}
                     className={`px-3.5 py-2 rounded-xl text-xs font-black transition-all border flex items-center gap-1.5 ${showManagedFleetBar
-                        ? 'bg-slate-950 text-white border-slate-950 shadow-md'
-                        : 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-200'
+                      ? 'bg-slate-950 text-white border-slate-950 shadow-md'
+                      : 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-200'
                       }`}
                   >
                     <span>🚖</span>
@@ -8967,8 +8951,8 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                         type="button"
                         onClick={() => setQuotationForm((prev: any) => ({ ...prev, gstRate: rate, manualTaxOverride: '' }))}
                         className={`px-2.5 py-1 rounded-lg text-xs font-black transition-all ${liveGstRate === rate
-                            ? 'bg-orange-500 text-white shadow-sm'
-                            : 'bg-slate-900 text-blue-200 border border-white/10 hover:bg-white/10'
+                          ? 'bg-orange-500 text-white shadow-sm'
+                          : 'bg-slate-900 text-blue-200 border border-white/10 hover:bg-white/10'
                           }`}
                       >
                         {rate}%
@@ -9020,8 +9004,8 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                       type="button"
                       onClick={() => setQuotationForm((prev: any) => ({ ...prev, advancePercent: pct, manualAdvanceOverride: '' }))}
                       className={`px-2 py-1 rounded-lg text-xs font-extrabold transition-all ${advPercent === pct && !quotationForm.manualAdvanceOverride
-                          ? 'bg-emerald-500 text-white shadow-sm'
-                          : 'bg-slate-900 text-blue-200 border border-white/10 hover:bg-white/10'
+                        ? 'bg-emerald-500 text-white shadow-sm'
+                        : 'bg-slate-900 text-blue-200 border border-white/10 hover:bg-white/10'
                         }`}
                     >
                       {pct}%
@@ -9211,16 +9195,14 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                 {(() => {
                   const isPaymentVerified = quotationForm.status === 'confirmed' || quotationForm.status === 'paid' || quotationForm.status === 'advance_paid' || quotationForm.status === 'advance_received' || quotationForm.status === 'sent';
                   return (
-                    <div className={`space-y-2.5 rounded-2xl p-3.5 shadow-md border-2 transition-all ${
-                      isPaymentVerified
-                        ? 'bg-gradient-to-r from-emerald-950/90 via-teal-950/90 to-slate-900 border-emerald-400/60'
-                        : 'bg-gradient-to-r from-slate-900/90 via-indigo-950/90 to-slate-950 border-blue-400/30'
-                    }`}>
+                    <div className={`space-y-2.5 rounded-2xl p-3.5 shadow-md border-2 transition-all ${isPaymentVerified
+                      ? 'bg-gradient-to-r from-emerald-950/90 via-teal-950/90 to-slate-900 border-emerald-400/60'
+                      : 'bg-gradient-to-r from-slate-900/90 via-indigo-950/90 to-slate-950 border-blue-400/30'
+                      }`}>
                       <div className="flex justify-between items-center border-b border-white/10 pb-2">
                         <div>
-                          <span className={`text-[10px] font-black uppercase tracking-wider block ${
-                            isPaymentVerified ? 'text-emerald-300' : 'text-amber-300'
-                          }`}>
+                          <span className={`text-[10px] font-black uppercase tracking-wider block ${isPaymentVerified ? 'text-emerald-300' : 'text-amber-300'
+                            }`}>
                             {isPaymentVerified
                               ? '✅ Verified Advance Received:'
                               : (quotationForm.manualAdvanceOverride ? '📋 Minimum Advance Required to Book:' : `📋 Minimum ${advPercent}% Advance Deposit Terms:`)}
@@ -9235,9 +9217,8 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                           <span className={`text-base font-black ${isPaymentVerified ? 'text-emerald-300' : 'text-amber-200'}`}>
                             ₹{(isPaymentVerified && quotationForm.advancePaid ? quotationForm.advancePaid : currentAdvance).toLocaleString('en-IN')}
                           </span>
-                          <span className={`text-[8px] font-black uppercase tracking-wider px-1.5 py-0.2 rounded block mt-0.5 ${
-                            isPaymentVerified ? 'bg-emerald-500/30 text-emerald-200 border border-emerald-400/40' : 'bg-amber-500/20 text-amber-300 border border-amber-400/30'
-                          }`}>
+                          <span className={`text-[8px] font-black uppercase tracking-wider px-1.5 py-0.2 rounded block mt-0.5 ${isPaymentVerified ? 'bg-emerald-500/30 text-emerald-200 border border-emerald-400/40' : 'bg-amber-500/20 text-amber-300 border border-amber-400/30'
+                            }`}>
                             {isPaymentVerified ? '✓ Payment Received' : 'Proposal Terms'}
                           </span>
                         </div>
@@ -9675,7 +9656,7 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
   // --- Revenue & Financial Breakdown Metrics (Live Scoped) ---
   const totalRevenuePipeline = repScopedQuotations.reduce((acc, q) => acc + calcQuotationRates(q).total, 0);
 
-  const confirmedQuotations = repScopedQuotations.filter(q => 
+  const confirmedQuotations = repScopedQuotations.filter(q =>
     q.status === 'confirmed' || q.status === 'paid' || q.status === 'advance_paid' || q.status === 'advance_received' || q.status === 'sent' || q.status === 'completed'
   );
   const confirmedTotalValuation = confirmedQuotations.reduce((acc, q) => acc + calcQuotationRates(q).total, 0);
@@ -9688,7 +9669,7 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
     return acc + (q.advancePaid || calcAdv || 0);
   }, 0);
 
-  const pendingQuotations = repScopedQuotations.filter(q => 
+  const pendingQuotations = repScopedQuotations.filter(q =>
     q.status === 'draft' || q.status === 'enquiry' || q.status === 'pending' || q.status === 'pending_approval' || q.status === 'followup' || q.status === 'follow_up'
   );
   const pendingTotalValuation = pendingQuotations.reduce((acc, q) => acc + calcQuotationRates(q).total, 0);
@@ -9830,7 +9811,6 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
               <select
                 value={sortBy}
                 onChange={e => setSortBy(e.target.value)}
-                onChange={e => setSortBy(e.target.value)}
                 className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-black text-slate-800 bg-slate-50 hover:bg-slate-100 focus:outline-none focus:border-orange-500 cursor-pointer appearance-none pr-8 transition-all"
               >
                 <option value="newest">🕒 Newest First</option>
@@ -9899,16 +9879,14 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                   key={tab.id}
                   type="button"
                   onClick={() => setStatusFilter(tab.id)}
-                  className={`shrink-0 px-3.5 py-2 rounded-xl text-xs font-black transition-all border flex items-center gap-2 cursor-pointer ${
-                    isActive
-                      ? `${activeBg} ring-2 ring-slate-900/10 scale-102`
-                      : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-900'
-                  }`}
+                  className={`shrink-0 px-3.5 py-2 rounded-xl text-xs font-black transition-all border flex items-center gap-2 cursor-pointer ${isActive
+                    ? `${activeBg} ring-2 ring-slate-900/10 scale-102`
+                    : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-900'
+                    }`}
                 >
                   <span>{tab.label}</span>
-                  <span className={`px-1.5 py-0.2 rounded-md text-[10px] font-extrabold ${
-                    isActive ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-700'
-                  }`}>
+                  <span className={`px-1.5 py-0.2 rounded-md text-[10px] font-extrabold ${isActive ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-700'
+                    }`}>
                     {tab.count}
                   </span>
                 </button>
@@ -9953,24 +9931,23 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
             return (
               <div key={q.id} className="bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-md hover:border-orange-200 transition-all overflow-hidden animate-fade-in">
                 <div className="flex flex-col lg:flex-row">
-                  <div className={`w-full lg:w-1 shrink-0 ${
-                    q.status === 'paid' ? 'bg-indigo-600' :
+                  <div className={`w-full lg:w-1 shrink-0 ${q.status === 'paid' ? 'bg-indigo-600' :
                     q.status === 'completed' ? 'bg-indigo-600' :
-                    q.status === 'confirmed' ? 'bg-emerald-600' :
-                    q.status === 'sent' ? 'bg-blue-500' :
-                    q.status === 'draft' ? 'bg-amber-400' :
-                    q.status === 'enquiry' ? 'bg-purple-500' :
-                    q.status === 'pending' || q.status === 'pending_approval' ? 'bg-orange-500' :
-                    q.status === 'cancelled' ? 'bg-rose-500' :
-                    'bg-slate-400'
-                  }`} />
+                      q.status === 'confirmed' ? 'bg-emerald-600' :
+                        q.status === 'sent' ? 'bg-blue-500' :
+                          q.status === 'draft' ? 'bg-amber-400' :
+                            q.status === 'enquiry' ? 'bg-purple-500' :
+                              q.status === 'pending' || q.status === 'pending_approval' ? 'bg-orange-500' :
+                                q.status === 'cancelled' ? 'bg-rose-500' :
+                                  'bg-slate-400'
+                    }`} />
                   <div className="p-5 flex-1 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap mb-1">
                         <span className="font-black text-blue-950 text-sm font-mono">{displayId}</span>
                         <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase border font-sans tracking-wide flex items-center gap-1 ${q.quotationType === 'E-Cab'
-                            ? 'bg-slate-100 text-slate-800 border-slate-200'
-                            : 'bg-orange-50 text-orange-700 border-orange-200'
+                          ? 'bg-slate-100 text-slate-800 border-slate-200'
+                          : 'bg-orange-50 text-orange-700 border-orange-200'
                           }`}>
                           {q.quotationType === 'E-Cab' ? '🚗 E-Cab' : '🌴 E-Tour'}
                         </span>
@@ -9979,15 +9956,14 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                           const isSupportDesk = rep === 'both' || rep.includes('support');
                           const repPhoto = isSupportDesk ? '/images/quotation-logo.jpg' : '/images/owner-priti-ranjan.jpg';
                           return (
-                            <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase border font-sans tracking-wide flex items-center gap-1.5 shadow-2xs ${
-                              isSupportDesk
-                                ? 'bg-blue-50 text-blue-800 border-blue-200'
-                                : 'bg-amber-50 text-amber-900 border-amber-200'
-                            }`}>
-                              <img 
-                                src={repPhoto} 
-                                alt="" 
-                                className="w-4 h-4 rounded-full object-cover object-top ring-1 ring-black/10 shrink-0" 
+                            <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase border font-sans tracking-wide flex items-center gap-1.5 shadow-2xs ${isSupportDesk
+                              ? 'bg-blue-50 text-blue-800 border-blue-200'
+                              : 'bg-amber-50 text-amber-900 border-amber-200'
+                              }`}>
+                              <img
+                                src={repPhoto}
+                                alt=""
+                                className="w-4 h-4 rounded-full object-cover object-top ring-1 ring-black/10 shrink-0"
                               />
                               {isSupportDesk ? '🏢 Our Dream Trip Support' : '🧑‍💼 Priti Ranjan Behera'}
                             </span>
@@ -10022,16 +9998,15 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                               toast.error('Network error');
                             }
                           }}
-                          className={`px-2 py-0.5 rounded-full text-[9px] font-black uppercase border cursor-pointer focus:outline-none ${
-                            q.status === 'sent' || q.status === 'confirmed' || q.status === 'paid' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' :
+                          className={`px-2 py-0.5 rounded-full text-[9px] font-black uppercase border cursor-pointer focus:outline-none ${q.status === 'sent' || q.status === 'confirmed' || q.status === 'paid' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' :
                             q.status === 'advance_paid' || q.status === 'advance_received' ? 'bg-teal-50 text-teal-700 border-teal-200 font-extrabold' :
-                            q.status === 'completed' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' :
-                            q.status === 'pending' || q.status === 'pending_approval' ? 'bg-orange-50 text-orange-700 border-orange-200' :
-                            q.status === 'draft' ? 'bg-amber-50 text-amber-700 border-amber-200' :
-                            q.status === 'enquiry' ? 'bg-purple-50 text-purple-700 border-purple-200' :
-                            q.status === 'cancelled' ? 'bg-rose-50 text-rose-700 border-rose-200' :
-                            'bg-slate-50 text-slate-700 border-slate-200'
-                          }`}
+                              q.status === 'completed' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' :
+                                q.status === 'pending' || q.status === 'pending_approval' ? 'bg-orange-50 text-orange-700 border-orange-200' :
+                                  q.status === 'draft' ? 'bg-amber-50 text-amber-700 border-amber-200' :
+                                    q.status === 'enquiry' ? 'bg-purple-50 text-purple-700 border-purple-200' :
+                                      q.status === 'cancelled' ? 'bg-rose-50 text-rose-700 border-rose-200' :
+                                        'bg-slate-50 text-slate-700 border-slate-200'
+                            }`}
                         >
                           <option value="draft">📋 Enquiry</option>
                           <option value="pending">📞 Follow Up</option>
@@ -10099,11 +10074,10 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                                 setAssignDriverModal({ isOpen: true, quotation: q });
                               }}
                               title="Click to assign Chauffeur & Vehicle details"
-                              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black transition-all cursor-pointer border shadow-2xs ${
-                                isAllocationPending
-                                  ? 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-300 ring-2 ring-amber-400/20'
-                                  : 'bg-slate-50 hover:bg-slate-100 text-slate-600 border-slate-200'
-                              }`}
+                              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black transition-all cursor-pointer border shadow-2xs ${isAllocationPending
+                                ? 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-300 ring-2 ring-amber-400/20'
+                                : 'bg-slate-50 hover:bg-slate-100 text-slate-600 border-slate-200'
+                                }`}
                             >
                               <Car size={12} className={isAllocationPending ? 'text-amber-600' : 'text-slate-400'} />
                               <span>{isAllocationPending ? '⚠️ Pending Chauffeur & Vehicle Allocation (Click to Assign)' : 'No Chauffeur Assigned'}</span>
@@ -10177,11 +10151,10 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                                 type="button"
                                 onClick={() => openPaymentModal(q, total)}
                                 title={isVerified ? "Payment verified - Click to view/add installments or edit payment details" : "Click to record advance payment & verify"}
-                                className={`font-bold text-xs flex items-center gap-1.5 px-2.5 py-1 rounded-xl border transition-all cursor-pointer shadow-2xs ${
-                                  isVerified
-                                    ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border-emerald-300 ring-2 ring-emerald-500/10'
-                                    : 'bg-amber-50/80 hover:bg-amber-100 text-amber-900 border-amber-300'
-                                }`}
+                                className={`font-bold text-xs flex items-center gap-1.5 px-2.5 py-1 rounded-xl border transition-all cursor-pointer shadow-2xs ${isVerified
+                                  ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border-emerald-300 ring-2 ring-emerald-500/10'
+                                  : 'bg-amber-50/80 hover:bg-amber-100 text-amber-900 border-amber-300'
+                                  }`}
                               >
                                 <span>{isVerified ? '✅ Adv Paid:' : '📋 Deposit Req:'}</span>
                                 <span className="font-mono font-black text-slate-900">₹{effectiveAdv.toLocaleString('en-IN')}</span>
@@ -10192,7 +10165,7 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                                       const p = typeof q.paymentHistory === 'string' ? JSON.parse(q.paymentHistory) : q.paymentHistory;
                                       if (Array.isArray(p)) histCount = p.length;
                                     }
-                                  } catch (e) {}
+                                  } catch (e) { }
                                   return histCount > 1 ? (
                                     <span className="text-[8.5px] font-black text-emerald-900 bg-emerald-200/90 px-1.5 py-0.2 rounded-full border border-emerald-300">
                                       {histCount} Installments
@@ -10255,11 +10228,10 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                       <button
                         onClick={() => sendGstQuotation(q.id)}
                         disabled={sendingGstQuotationId === q.id}
-                        className={`flex items-center gap-1 px-3 py-2 rounded-xl text-[10px] font-black uppercase transition-all shadow-md active:scale-95 cursor-pointer font-sans disabled:opacity-60 ${
-                          q.gstSent
-                            ? 'bg-emerald-700 hover:bg-emerald-600 text-white border border-emerald-500 shadow-emerald-700/20'
-                            : 'bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white shadow-amber-600/20'
-                        }`}
+                        className={`flex items-center gap-1 px-3 py-2 rounded-xl text-[10px] font-black uppercase transition-all shadow-md active:scale-95 cursor-pointer font-sans disabled:opacity-60 ${q.gstSent
+                          ? 'bg-emerald-700 hover:bg-emerald-600 text-white border border-emerald-500 shadow-emerald-700/20'
+                          : 'bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white shadow-amber-600/20'
+                          }`}
                         title={q.gstSent ? `Official GST email already dispatched to ourdreamtrip1@gmail.com! Click if you wish to resend.` : "Send Quotation directly to GST Accounts (ourdreamtrip1@gmail.com) for GST addition & invoice"}
                       >
                         {sendingGstQuotationId === q.id ? (
@@ -10354,11 +10326,10 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                 <button
                   type="button"
                   onClick={() => setDriverAllocationMode('fleet')}
-                  className={`flex-1 py-2 px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1.5 ${
-                    driverAllocationMode === 'fleet'
-                      ? 'bg-slate-900 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
+                  className={`flex-1 py-2 px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1.5 ${driverAllocationMode === 'fleet'
+                    ? 'bg-slate-900 text-white shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
+                    }`}
                 >
                   <Car size={13} />
                   <span>🚘 Fleet Directory</span>
@@ -10367,11 +10338,10 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                 <button
                   type="button"
                   onClick={() => setDriverAllocationMode('custom')}
-                  className={`flex-1 py-2 px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1.5 ${
-                    driverAllocationMode === 'custom'
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
+                  className={`flex-1 py-2 px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1.5 ${driverAllocationMode === 'custom'
+                    ? 'bg-indigo-600 text-white shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
+                    }`}
                 >
                   <PlusCircle size={13} />
                   <span>➕ External Chauffeur</span>
@@ -11151,11 +11121,10 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                           const updated = isSelected ? currentArr.filter((a: string) => a !== am) : [...currentArr, am];
                           setNewPresetForm({ ...newPresetForm, amenities: updated });
                         }}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all border ${
-                          isSelected
-                            ? 'bg-indigo-950 text-white border-indigo-950 shadow-2xs'
-                            : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                        }`}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all border ${isSelected
+                          ? 'bg-indigo-950 text-white border-indigo-950 shadow-2xs'
+                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                          }`}
                       >
                         {am}
                       </button>
@@ -11235,7 +11204,7 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
       {/* RECYCLE BIN TRASH MODAL */}
       {showTrashModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
@@ -11290,7 +11259,7 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                     const isUrgent = daysLeft <= 2;
 
                     return (
-                      <div 
+                      <div
                         key={tQ.id}
                         className="bg-slate-50 hover:bg-slate-100/80 rounded-2xl p-4 border border-slate-200/80 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
                       >
@@ -11319,11 +11288,10 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
 
                         {/* Actions & Countdown Badge */}
                         <div className="flex items-center gap-3 shrink-0">
-                          <div className={`px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 border ${
-                            isUrgent 
-                              ? 'bg-rose-100 text-rose-700 border-rose-300 shadow-2xs animate-pulse' 
-                              : 'bg-amber-50 text-amber-700 border-amber-200'
-                          }`}>
+                          <div className={`px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 border ${isUrgent
+                            ? 'bg-rose-100 text-rose-700 border-rose-300 shadow-2xs animate-pulse'
+                            : 'bg-amber-50 text-amber-700 border-amber-200'
+                            }`}>
                             <span>⏳</span>
                             <span>Auto-purges in {daysLeft} {daysLeft === 1 ? 'Day' : 'Days'}</span>
                           </div>
