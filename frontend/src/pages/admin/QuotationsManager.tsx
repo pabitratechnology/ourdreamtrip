@@ -5122,14 +5122,13 @@ Have a safe journey! 🚘✨`;
                     Prepared By (Executive Tour Representative)
                   </label>
                   
-                  {/* Visual Photo Cards for Representatives */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-2.5">
+                  {/* Visual Photo Card for Authorized Representative */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-2.5">
                     {[
-                      { id: 'balaram', name: 'Our Dream Trip Desk', title: 'Sales Manager', img: '/images/logo.png', lic: 'ODT/OD-MEMBER/0001' },
-                      { id: 'bandana', name: 'Odisha Heritage Desk', title: 'Sales Executive', img: '/images/logo.png', lic: 'ODT/OD-MEMBER/0002' },
-                      { id: 'bijaylaxmi', name: 'Fleet & Concierge Desk', title: 'Tour Specialist', img: '/images/logo.png', lic: 'ODT/OD-MEMBER/0003' },
+                      { id: 'balaram', name: 'Priti Ranjan Behera', title: 'Founder & Managing Director', img: '/images/owner-priti-ranjan.jpg', lic: 'ODT/OD-MEMBER/0001' },
+                      { id: 'both', name: 'Our Dream Trip Support Desk', title: '24×7 Tour & Fleet Concierge', img: '/images/quotation-logo.jpg', lic: 'ODT/OD-TEAM/01' },
                     ].map(officer => {
-                      const isSelected = (quotationForm.representative || 'balaram') === officer.id;
+                      const isSelected = (quotationForm.representative || 'balaram') === officer.id || (officer.id === 'balaram' && ['bandana', 'bijaylaxmi'].includes(quotationForm.representative || ''));
                       return (
                         <button
                           key={officer.id}
@@ -5145,7 +5144,7 @@ Have a safe journey! 🚘✨`;
                             <img 
                               src={officer.img} 
                               alt={officer.name} 
-                              className={`w-11 h-11 rounded-xl object-cover ring-2 ${isSelected ? 'ring-orange-500 shadow-xs' : 'ring-gray-200'}`} 
+                              className={`w-12 h-12 rounded-xl object-cover object-top ring-2 ${isSelected ? 'ring-orange-500 shadow-xs' : 'ring-gray-200'}`} 
                             />
                             {isSelected && (
                               <span className="absolute -top-1 -right-1 w-4 h-4 bg-orange-600 rounded-full text-white text-[9px] flex items-center justify-center font-bold shadow-xs">
@@ -5157,10 +5156,10 @@ Have a safe journey! 🚘✨`;
                             <p className={`text-xs font-black truncate leading-tight ${isSelected ? 'text-orange-950' : 'text-slate-800'}`}>
                               {officer.name}
                             </p>
-                            <p className="text-[10px] text-gray-500 truncate font-semibold mt-0.5">
+                            <p className="text-[10px] text-gray-600 truncate font-semibold mt-0.5">
                               {officer.title}
                             </p>
-                            <p className="text-[8px] font-mono text-amber-700 font-bold truncate">
+                            <p className="text-[8.5px] font-mono text-amber-700 font-bold truncate">
                               {officer.lic}
                             </p>
                           </div>
@@ -5176,10 +5175,8 @@ Have a safe journey! 🚘✨`;
                       onChange={e => setQuotationForm({ ...quotationForm, representative: e.target.value })}
                       className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-gray-200 text-xs focus:outline-none focus:border-orange-500 transition-colors bg-white font-bold text-slate-800 appearance-none cursor-pointer"
                     >
-                      <option value="balaram">Our Dream Trip Desk (Sales Manager)</option>
-                      <option value="bandana">Odisha Heritage Desk (Sales Executive)</option>
-                      <option value="bijaylaxmi">Fleet & Concierge Desk (Tour Specialist)</option>
-                      <option value="both">Both Representatives (Joint Support)</option>
+                      <option value="balaram">Priti Ranjan Behera (Founder &amp; Managing Director)</option>
+                      <option value="both">Our Dream Trip Support Desk (24×7 Concierge)</option>
                     </select>
                     <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500 text-xs">
                       ▼
@@ -9812,9 +9809,8 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                   className="w-full px-3 py-2.5 rounded-xl border border-amber-300 text-xs font-black text-slate-800 bg-amber-50 hover:bg-amber-100 focus:outline-none focus:border-orange-500 cursor-pointer appearance-none pr-8 transition-all shadow-2xs"
                 >
                   <option value="all">👔 All Representatives ({roleScopedQuotations.length})</option>
-                  <option value="balaram">🧑‍💼 Our Dream Trip Desk</option>
-                  <option value="bandana">👩‍💼 Odisha Heritage Desk</option>
-                  <option value="bijaylaxmi">👩‍💼 Fleet & Concierge Desk</option>
+                  <option value="balaram">🧑‍💼 Priti Ranjan Behera</option>
+                  <option value="both">🏢 Our Dream Trip Support Desk</option>
                   <option value="admin">👑 Main Admin</option>
                   {extraRepNames.map(repName => (
                     <option key={repName} value={repName}>👤 {repName}</option>
@@ -9833,6 +9829,7 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
             <div className="relative">
               <select
                 value={sortBy}
+                onChange={e => setSortBy(e.target.value)}
                 onChange={e => setSortBy(e.target.value)}
                 className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-black text-slate-800 bg-slate-50 hover:bg-slate-100 focus:outline-none focus:border-orange-500 cursor-pointer appearance-none pr-8 transition-all"
               >
@@ -9979,27 +9976,20 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                         </span>
                         {(() => {
                           const rep = (q.representative || '').toLowerCase();
-                          const created = ((q as any).createdBy || '').toLowerCase();
-                          const isBandanaRep = rep.includes('bandana') || rep.includes('sahoo') || created.includes('bandana');
-                          const isBijaylaxmiRep = rep.includes('bijaylaxmi') || created.includes('bijaylaxmi');
-                          const isBalaramRep = rep.includes('balaram') || rep.includes('sidyanta') || rep.includes('panda') || rep.includes('sid') || created.includes('balaram');
-                          const repPhoto = isBandanaRep ? '/images/logo.png' : isBijaylaxmiRep ? '/images/logo.png' : isBalaramRep ? '/images/logo.png' : '/logo1.jpeg';
+                          const isSupportDesk = rep === 'both' || rep.includes('support');
+                          const repPhoto = isSupportDesk ? '/images/quotation-logo.jpg' : '/images/owner-priti-ranjan.jpg';
                           return (
                             <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase border font-sans tracking-wide flex items-center gap-1.5 shadow-2xs ${
-                              isBandanaRep
-                                ? 'bg-purple-50 text-purple-800 border-purple-200'
-                                : isBijaylaxmiRep
-                                ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                                : isBalaramRep
+                              isSupportDesk
                                 ? 'bg-blue-50 text-blue-800 border-blue-200'
-                                : 'bg-amber-50 text-amber-800 border-amber-200'
+                                : 'bg-amber-50 text-amber-900 border-amber-200'
                             }`}>
                               <img 
                                 src={repPhoto} 
                                 alt="" 
-                                className="w-4 h-4 rounded-full object-cover ring-1 ring-black/10 shrink-0" 
+                                className="w-4 h-4 rounded-full object-cover object-top ring-1 ring-black/10 shrink-0" 
                               />
-                              {isBandanaRep ? '👩‍💼 Odisha Heritage Desk' : isBijaylaxmiRep ? '👩‍💼 Fleet & Concierge Desk' : isBalaramRep ? '🧑‍💼 Our Dream Trip Desk' : '👑 Main Admin'}
+                              {isSupportDesk ? '🏢 Our Dream Trip Support' : '🧑‍💼 Priti Ranjan Behera'}
                             </span>
                           );
                         })()}
