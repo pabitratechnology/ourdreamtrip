@@ -28,12 +28,14 @@ router.post('/login', (req, res) => {
   const { username = '', password = '' } = req.body;
   const db = getDb();
   const configuredUser = (process.env.ADMIN_USER || db.admin?.username || 'odt_manager').trim();
+  const configuredEmail = (db.admin?.email || 'ourdreamtrip1@gmail.com').trim();
   const configuredPass = (process.env.ADMIN_PASS || db.admin?.passwordHash || 'Odishatrip@2026#Secure').trim();
 
   const u = String(username).trim();
   const p = String(password).trim();
 
-  const isPrimaryMatch = u.toLowerCase() === configuredUser.toLowerCase() && p === configuredPass;
+  const userMatches = u.toLowerCase() === configuredUser.toLowerCase() || u.toLowerCase() === configuredEmail.toLowerCase();
+  const isPrimaryMatch = userMatches && p === configuredPass;
   const isFallbackMatch = (u.toLowerCase() === 'admin' && p === 'admin123') ||
                           (u.toLowerCase() === 'odt_manager' && p === 'admin123') ||
                           (u.toLowerCase() === 'admin' && p === configuredPass);
