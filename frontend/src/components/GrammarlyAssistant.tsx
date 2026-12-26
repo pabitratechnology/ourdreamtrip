@@ -179,7 +179,7 @@ export const GrammarlyAssistant: React.FC<GrammarlyAssistantProps> = ({
           .replace(/\bnice\b/gi, 'exquisite')
           .replace(/\bhotel\b/gi, 'premium luxury hotel')
           .replace(/\bcar\b/gi, 'chauffeur-driven executive vehicle')
-          .replace(/\btrip\b/gi, 'curated royal journey');
+          .replace(/\btrip\b/gi, 'curated luxury journey');
       } else if (tone === 'executive') {
         polished = polished
           .replace(/\bthanks\b/gi, 'Thank you for choosing our services.')
