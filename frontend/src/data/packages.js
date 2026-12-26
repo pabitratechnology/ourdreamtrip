@@ -37,44 +37,44 @@ export const packages = [
     badge: 'Bestseller',
     rating: 4.9,
     reviewsCount: 312,
-    img: '/images/pkg-golden-triangle.jpg',
+    img: '/images/real/puri-jagannath-temple-real.jpg',
     gallery: [
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Shri_Jagannath_Temple,Puri.jpg?width=1200',
-      '/images/hero-konark-golden-temple.jpg',
-      'https://commons.wikimedia.org/wiki/Special:FilePath/KONARK_SUN_Temple.jpg?width=1200',
-      '/images/hero-puri-golden-beach.jpg',
-      '/images/banner-puri-beach.jpg'
+      '/images/real/puri-jagannath-temple-real.jpg',
+      '/images/real/bhubaneswar-dhauli-stupa-real.jpg',
+      '/images/real/bhubaneswar-lingaraj-temple-real.jpg',
+      '/images/real/puri-golden-beach-sunset-real.jpg',
+      '/images/hero-konark-golden-temple.jpg'
     ],
     galleryDetails: [
           {
-                "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shri_Jagannath_Temple,Puri.jpg?width=1200",
+                "url": "/images/real/puri-jagannath-temple-real.jpg",
                 "title": "Lord Jagannath Temple Puri",
                 "caption": "Sacred Char Dham shrine with soaring 214 ft stone deula tower and divine Nilachakra flag",
                 "tag": "Sacred Temple"
+          },
+          {
+                "url": "/images/real/bhubaneswar-dhauli-stupa-real.jpg",
+                "title": "Dhauli Shanti Stupa, Bhubaneswar",
+                "caption": "Iconic Peace Pagoda overlooking the historic Kalinga battlefield and Daya River",
+                "tag": "Peace Heritage"
+          },
+          {
+                "url": "/images/real/bhubaneswar-lingaraj-temple-real.jpg",
+                "title": "Lingaraj Temple Complex, Bhubaneswar",
+                "caption": "11th-century Kalinga architectural marvel in the Temple City of Ekamra Kshetra",
+                "tag": "Kalinga Temple"
+          },
+          {
+                "url": "/images/real/puri-golden-beach-sunset-real.jpg",
+                "title": "Puri Golden Sand Beach Sunset",
+                "caption": "Blue Flag certified pristine coastal stretch along the Bay of Bengal",
+                "tag": "Beach & Coastal"
           },
           {
                 "url": "/images/hero-konark-golden-temple.jpg",
                 "title": "Konark Sun Temple",
                 "caption": "13th century UNESCO World Heritage Sun Chariot with 24 carved stone wheels",
                 "tag": "UNESCO Monument"
-          },
-          {
-                "url": "https://commons.wikimedia.org/wiki/Special:FilePath/KONARK_SUN_Temple.jpg?width=1200",
-                "title": "Konark Stone Chariot Wheels",
-                "caption": "Intricate Kalinga stone carvings and sundial wheels at Konark Sun Temple",
-                "tag": "Heritage"
-          },
-          {
-                "url": "/images/hero-puri-golden-beach.jpg",
-                "title": "Puri Golden Sand Beach",
-                "caption": "Blue Flag certified pristine coastal stretch along the Bay of Bengal",
-                "tag": "Beach & Coastal"
-          },
-          {
-                "url": "/images/banner-puri-beach.jpg",
-                "title": "Chandrabhaga & Puri Coastline",
-                "caption": "Golden sunrise shoreline along the scenic Puri–Konark Marine Drive",
-                "tag": "Marine Drive"
           }
     ],
     overview: 'The quintessential Odisha experience covering the holy Jagannath Dham Puri, UNESCO World Heritage Konark Sun Temple, and the Temple City Bhubaneswar.',
@@ -99,37 +99,37 @@ export const packages = [
     badge: 'Weekend Special',
     rating: 4.8,
     reviewsCount: 220,
-    img: '/images/hero-chilika-lake-lagoon.jpg',
+    img: '/images/real/chilika-sunset-boat-cruise-real.jpg',
     gallery: [
-      '/images/hero-chilika-lake-lagoon.jpg',
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Chilika_Lake_-_Rambha.jpg?width=1200',
-      '/images/banner-puri-beach.jpg',
-      '/images/hero-puri-golden-beach.jpg'
+      '/images/real/chilika-sunset-boat-cruise-real.jpg',
+      '/images/real/chilika-migratory-birds-real.jpg',
+      '/images/real/chilika-seagulls-flock-real.jpg',
+      '/images/hero-chilika-lake-lagoon.jpg'
     ],
     galleryDetails: [
           {
-                "url": "/images/hero-chilika-lake-lagoon.jpg",
-                "title": "Chilika Lake Lagoon & Traditional Boats",
-                "caption": "Asia’s largest brackish lagoon with catamaran wooden boats cruising serene waters",
-                "tag": "Lagoon"
+                "url": "/images/real/chilika-sunset-boat-cruise-real.jpg",
+                "title": "Chilika Lake Sunset Boat Cruise",
+                "caption": "Wooden catamaran cruise across Asia’s largest brackish lagoon at golden hour",
+                "tag": "Lagoon Cruise"
           },
           {
-                "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chilika_Lake_-_Rambha.jpg?width=1200",
-                "title": "Chilika Lake Islands & Satapada Horizon",
-                "caption": "Scenic islands, migratory birds, and tranquil brackish lagoon waters of Chilika",
+                "url": "/images/real/chilika-migratory-birds-real.jpg",
+                "title": "Chilika Migratory Seagulls & Lagoon",
+                "caption": "Playful migratory seagulls soaring beside private Satapada dolphin boats",
                 "tag": "Wildlife Safari"
           },
           {
-                "url": "/images/banner-puri-beach.jpg",
-                "title": "Rajhans Island & Sea Mouth",
-                "caption": "Golden sand beach spit where Chilika Lake merges with the Bay of Bengal ocean",
-                "tag": "Sea Mouth Beach"
+                "url": "/images/real/chilika-seagulls-flock-real.jpg",
+                "title": "Mangalajodi & Satapada Birding",
+                "caption": "Winter migratory birds gliding over tranquil Chilika brackish waters",
+                "tag": "Bird Sanctuary"
           },
           {
-                "url": "/images/hero-puri-golden-beach.jpg",
-                "title": "Satapada Coastal Lagoon & Sunset",
-                "caption": "Pristine coastal shoreline near Satapada & Maa Kalijai Island shrine",
-                "tag": "Spiritual Island"
+                "url": "/images/hero-chilika-lake-lagoon.jpg",
+                "title": "Satapada Dolphin Point & Sea Mouth",
+                "caption": "Scenic islands where Chilika Lake merges with the Bay of Bengal ocean",
+                "tag": "Sea Mouth Beach"
           }
     ],
     overview: 'Asia’s largest brackish water lagoon, home to playful rare Irrawaddy dolphins, sea-mouth beaches, fresh crab delicacies, and the holy island shrine of Maa Kalijai.',
@@ -152,37 +152,37 @@ export const packages = [
     badge: 'Popular',
     rating: 4.8,
     reviewsCount: 184,
-    img: '/images/pkg-daringbadi.jpg',
+    img: '/images/real/daringbadi-pine-mist-road-real.jpg',
     gallery: [
-      '/images/pkg-daringbadi.jpg',
-      'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80'
+      '/images/real/daringbadi-pine-mist-road-real.jpg',
+      '/images/real/daringbadi-midubanda-waterfall-real.jpg',
+      '/images/real/daringbadi-valley-gorge-real.jpg',
+      '/images/pkg-daringbadi.jpg'
     ],
     galleryDetails: [
           {
-                "url": "/images/pkg-daringbadi.jpg",
+                "url": "/images/real/daringbadi-pine-mist-road-real.jpg",
                 "title": "Daringbadi Pine Valleys",
                 "caption": "Odisha’s highest hill retreat with fragrant pine forests and cool misty breeze",
                 "tag": "Hill Retreat"
           },
           {
-                "url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-                "title": "Midubanda Waterfall",
+                "url": "/images/real/daringbadi-midubanda-waterfall-real.jpg",
+                "title": "Midubanda Waterfall, Daringbadi",
                 "caption": "Perennial waterfall cascading down the lush green Eastern Ghats mountains",
                 "tag": "Waterfalls"
           },
           {
-                "url": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80",
-                "title": "Organic Coffee & Pepper Plantations",
-                "caption": "Lush mountain plantations producing high-altitude Arabica coffee and black pepper",
-                "tag": "Plantations"
-          },
-          {
-                "url": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80",
+                "url": "/images/real/daringbadi-valley-gorge-real.jpg",
                 "title": "Mandasaru Silent Valley Gorge",
                 "caption": "Panoramic cliff viewpoint over deep subtropical gorge known as Odisha Grand Canyon",
                 "tag": "Nature Gorge"
+          },
+          {
+                "url": "/images/pkg-daringbadi.jpg",
+                "title": "Daringbadi Misty Peaks & Coffee Estates",
+                "caption": "Lush mountain plantations producing high-altitude Arabica coffee and black pepper",
+                "tag": "Plantations"
           }
     ],
     overview: 'Perched at 3,000 feet amidst pine-fringed valleys, Daringbadi is Odisha’s only hill station that experiences sub-zero winter temperatures, coffee plantations, and mist-laden waterfalls.',
@@ -209,9 +209,8 @@ export const packages = [
     img: '/images/pkg-bhitarkanika-aerial.jpg',
     gallery: [
       '/images/pkg-bhitarkanika-aerial.jpg',
-      'https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1452570053594-1b985d6ea890?auto=format&fit=crop&w=1200&q=80'
+      '/images/real/bhitarkanika-national-park-gate-real.jpg',
+      '/images/real/bhitarkanika-crocodile-board-real.jpg'
     ],
     galleryDetails: [
           {
@@ -221,22 +220,16 @@ export const packages = [
                 "tag": "Mangroves"
           },
           {
-                "url": "https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=1200&q=80",
-                "title": "Giant Saltwater Crocodile",
-                "caption": "Massive 20-foot estuarine crocodile sun-basking on the muddy creek shores",
+                "url": "/images/real/bhitarkanika-national-park-gate-real.jpg",
+                "title": "Bhitarkanika National Park Entry",
+                "caption": "Authorized entry into Odisha’s Amazon mangrove biosphere sanctuary",
+                "tag": "National Park"
+          },
+          {
+                "url": "/images/real/bhitarkanika-crocodile-board-real.jpg",
+                "title": "Saltwater Crocodile Sanctuary",
+                "caption": "Home to giant estuarine saltwater crocodiles basking along quiet mangrove creeks",
                 "tag": "Crocodile Safari"
-          },
-          {
-                "url": "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=80",
-                "title": "Guided Boat Creek Safari",
-                "caption": "Cruising through dense Sundari and Hental mangrove canopies with forest guides",
-                "tag": "Boat Safari"
-          },
-          {
-                "url": "https://images.unsplash.com/photo-1452570053594-1b985d6ea890?auto=format&fit=crop&w=1200&q=80",
-                "title": "Bagagahana Bird Sanctuary",
-                "caption": "Nesting colonies of Asian openbill storks, white ibis, and colorful kingfishers",
-                "tag": "Bird Sanctuary"
           }
     ],
     overview: 'India’s second-largest mangrove ecosystem (often called Odisha’s Amazon). Witness gigantic saltwater estuarine crocodiles basking on muddy riverbanks, spotted deer, and kingfishers.',
@@ -260,36 +253,29 @@ export const packages = [
     badge: 'Adventure',
     rating: 4.9,
     reviewsCount: 165,
-    img: 'https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=1200&q=80',
+    img: '/images/real/similipal-gaur-deer-safari-real.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80'
+      '/images/real/similipal-gaur-deer-safari-real.jpg',
+      '/images/real/similipal-barehipani-waterfall-real.jpg',
+      '/images/real/similipal-welcome-arch-real.jpg'
     ],
     galleryDetails: [
           {
-                "url": "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=1200&q=80",
-                "title": "Royal Bengal Tiger in Wild",
-                "caption": "Famous sanctuary for Royal Bengal Tigers including rare melanistic black tigers",
-                "tag": "Tiger Reserve"
+                "url": "/images/real/similipal-gaur-deer-safari-real.jpg",
+                "title": "Similipal Indian Gaur & Spotted Deer Meadow",
+                "caption": "Wild bison (Gaur) and spotted deer grazing in the core meadows of Similipal",
+                "tag": "Wildlife Safari"
           },
           {
-                "url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-                "title": "Barehipani Waterfall",
+                "url": "/images/real/similipal-barehipani-waterfall-real.jpg",
+                "title": "Barehipani Waterfall, Similipal",
                 "caption": "India’s second highest waterfall plunging 1,308 feet over two tiers of cliffs",
                 "tag": "Waterfalls"
           },
           {
-                "url": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=80",
-                "title": "Wild Elephants & Spotted Deer Herd",
-                "caption": "Herds of wild Asiatic elephants and deer grazing in the scenic meadows of Chahala",
-                "tag": "Wildlife"
-          },
-          {
-                "url": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80",
-                "title": "Ancient Sal Forest Canopy & Eco Cottages",
-                "caption": "Pristine untouched Sal timberland biospheres with eco-tourism jungle cottages",
+                "url": "/images/real/similipal-welcome-arch-real.jpg",
+                "title": "Similipal Biosphere Reserve Gate",
+                "caption": "Entrance into the dense Sal forest canopy and eco-tourism cottages of Mayurbhanj",
                 "tag": "Eco Tourism"
           }
     ],
@@ -315,37 +301,37 @@ export const packages = [
     badge: 'Comprehensive',
     rating: 5.0,
     reviewsCount: 290,
-    img: '/images/pkg-odisha-family.jpg',
+    img: '/images/real/bhubaneswar-lingaraj-temple-real.jpg',
     gallery: [
-      '/images/pkg-odisha-family.jpg',
-      '/images/hero-konark-golden-temple.jpg',
-      '/images/hero-chilika-lake-lagoon.jpg',
-      'https://images.unsplash.com/photo-1627916607164-7b20241db935?auto=format&fit=crop&w=1200&q=80'
+      '/images/real/bhubaneswar-lingaraj-temple-real.jpg',
+      '/images/real/nandankanan-ropeway-real.jpg',
+      '/images/real/puri-golden-beach-cabanas-real.jpg',
+      '/images/real/odisha-temple-shikhar-real.jpg'
     ],
     galleryDetails: [
           {
-                "url": "/images/pkg-odisha-family.jpg",
+                "url": "/images/real/bhubaneswar-lingaraj-temple-real.jpg",
                 "title": "Grand Odisha Pilgrimage & Heritage",
-                "caption": "Complete family spiritual tour covering holy Puri Dham and ancient heritage shrines",
+                "caption": "Complete spiritual tour covering Lingaraj Temple, Puri Dham, and ancient Kalinga shrines",
                 "tag": "Heritage Circuit"
           },
           {
-                "url": "/images/hero-konark-golden-temple.jpg",
-                "title": "Konark Sun Temple",
-                "caption": "UNESCO World Heritage chariot temple with intricate stone sculptures",
-                "tag": "Monument"
+                "url": "/images/real/nandankanan-ropeway-real.jpg",
+                "title": "Nandankanan Zoological Park & Ropeway",
+                "caption": "Scenic cable car ride over Kanjia Lake inside Nandankanan Sanctuary",
+                "tag": "Bhubaneswar"
           },
           {
-                "url": "/images/hero-chilika-lake-lagoon.jpg",
-                "title": "Chilika Lake Dolphin Waters",
-                "caption": "Peaceful boat cruises spotting dolphins and migratory birds in Chilika",
-                "tag": "Lagoon"
+                "url": "/images/real/puri-golden-beach-cabanas-real.jpg",
+                "title": "Puri Golden Beach Retreat",
+                "caption": "Relaxing coastal cabanas along Puri's Blue Flag Golden Beach",
+                "tag": "Beach & Leisure"
           },
           {
-                "url": "https://images.unsplash.com/photo-1627916607164-7b20241db935?auto=format&fit=crop&w=1200&q=80",
-                "title": "Raghurajpur Crafts Village",
-                "caption": "Living heritage village of master Pattachitra painters, Gotipua dancers, and wood carvers",
-                "tag": "Culture"
+                "url": "/images/real/odisha-temple-shikhar-real.jpg",
+                "title": "Ancient Kalinga Temple Architecture",
+                "caption": "Intricate stone carvings of Bhubaneswar's 500+ temple heritage cluster",
+                "tag": "Temple City"
           }
     ],
     overview: 'The definitive Odisha discovery covering major spiritual sanctuaries, ancient archaeological treasures, artisan villages, Chilika dolphins, and the Millennium City Cuttack.',
@@ -373,37 +359,30 @@ export const packages = [
     badge: 'Offbeat Gem',
     rating: 4.9,
     reviewsCount: 110,
-    img: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
+    img: '/images/real/koraput-duduma-waterfall-real.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80'
+      '/images/real/koraput-duduma-waterfall-real.jpg',
+      '/images/real/koraput-deomali-night-camp-real.jpg',
+      '/images/real/daringbadi-valley-gorge-real.jpg'
     ],
     galleryDetails: [
           {
-                "url": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-                "title": "Deomali Peak (5,485 ft)",
-                "caption": "Odisha’s highest mountain summit with rolling clouds and breathtaking Eastern Ghats sunrise",
-                "tag": "Mountain Summit"
-          },
-          {
-                "url": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80",
-                "title": "Duduma Waterfall",
+                "url": "/images/real/koraput-duduma-waterfall-real.jpg",
+                "title": "Duduma Waterfall, Koraput",
                 "caption": "Dramatic 574-foot cascading fall formed by the Machhkund river amidst deep canyons",
                 "tag": "Waterfall"
           },
           {
-                "url": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-                "title": "Kolab Reservoir & Botanical Gardens",
-                "caption": "Vast blue reservoir and botanical terraced gardens nestled in tribal hill valleys",
-                "tag": "Lake"
+                "url": "/images/real/koraput-deomali-night-camp-real.jpg",
+                "title": "Deomali Peak Summit & Night Camp",
+                "caption": "Odisha’s highest mountain summit (5,485 ft) with starlit hill camping and sunrise views",
+                "tag": "Mountain Summit"
           },
           {
-                "url": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
-                "title": "Gupteswar Cave Temple",
-                "caption": "Sacred subterranean limestone cave shrine of Lord Shiva surrounded by dense forests",
-                "tag": "Sacred Cave"
+                "url": "/images/real/daringbadi-valley-gorge-real.jpg",
+                "title": "Eastern Ghats Tribal Valleys",
+                "caption": "Lush terraced valleys and pristine mountain streams across Koraput highlands",
+                "tag": "Tribal Heartland"
           }
     ],
     overview: 'Ascend Odisha’s highest peak Deomali (5,485 ft), marvel at the roaring Duduma waterfalls, and immerse in the rich indigenous cultures of the Bonda and Dongria Kondh tribes.',
@@ -859,44 +838,44 @@ export const packages = [
     badge: 'Ultimate Odisha',
     rating: 5.0,
     reviewsCount: 156,
-    img: '/images/pkg-odisha-family.jpg',
+    img: '/images/real/bhubaneswar-dhauli-stupa-real.jpg',
     gallery: [
-      '/images/pkg-odisha-family.jpg',
-      '/images/pkg-daringbadi.jpg',
-      '/images/hero-chilika-lake-lagoon.jpg',
-      '/images/hero-konark-golden-temple.jpg',
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80'
+      '/images/real/bhubaneswar-dhauli-stupa-real.jpg',
+      '/images/real/daringbadi-pine-mist-road-real.jpg',
+      '/images/real/chilika-sunset-boat-cruise-real.jpg',
+      '/images/real/puri-jagannath-temple-real.jpg',
+      '/images/hero-konark-golden-temple.jpg'
     ],
     galleryDetails: [
           {
-                "url": "/images/pkg-odisha-family.jpg",
-                "title": "Odisha Heritage & Temple Circuit",
-                "caption": "The sacred land of Kalinga with world-renowned temples and grand architectural heritage",
+                "url": "/images/real/bhubaneswar-dhauli-stupa-real.jpg",
+                "title": "Odisha Heritage & Peace Circuit",
+                "caption": "The sacred land of Kalinga with Dhauli Shanti Stupa and ancient architectural heritage",
                 "tag": "Sacred Kalinga"
           },
           {
-                "url": "/images/pkg-daringbadi.jpg",
+                "url": "/images/real/daringbadi-pine-mist-road-real.jpg",
                 "title": "Daringbadi Hill Station Valleys",
                 "caption": "Pine-fringed mountain valleys, cool hill breezes, and coffee gardens",
                 "tag": "Hill Station"
           },
           {
-                "url": "/images/hero-chilika-lake-lagoon.jpg",
+                "url": "/images/real/chilika-sunset-boat-cruise-real.jpg",
                 "title": "Chilika Lake Island Expeditions",
                 "caption": "Cruising through Asia’s largest brackish lagoon with dolphins and islands",
                 "tag": "Lagoon"
+          },
+          {
+                "url": "/images/real/puri-jagannath-temple-real.jpg",
+                "title": "Puri Jagannath Temple",
+                "caption": "Sacred Char Dham temple and coastal spiritual heart of Odisha",
+                "tag": "Char Dham"
           },
           {
                 "url": "/images/hero-konark-golden-temple.jpg",
                 "title": "Konark Sun Temple",
                 "caption": "Monumental sun god chariot with colossal carved stone horses and wheels",
                 "tag": "World Heritage"
-          },
-          {
-                "url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
-                "title": "Gopalpur Coastal Serenity",
-                "caption": "Relaxing at the historic colonial beach resort along the pristine Ganjam coast",
-                "tag": "Coastal Charm"
           }
     ],
     overview: 'The definitive all-encompassing voyage covering ancient stone temples, UNESCO chariot of Konark, dolphin waters of Chilika, misty peaks of Daringbadi, and the colonial sea of Gopalpur.',
@@ -927,37 +906,37 @@ export const packages = [
     badge: 'Festival Special',
     rating: 5.0,
     reviewsCount: 204,
-    img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Shri_Jagannath_Temple,Puri.jpg?width=1200',
+    img: '/images/real/puri-rath-yatra-chariot-real.jpg',
     gallery: [
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Shri_Jagannath_Temple,Puri.jpg?width=1200',
-      '/images/hero-puri-golden-beach.jpg',
-      '/images/pkg-golden-triangle.jpg',
-      '/images/banner-puri-beach.jpg'
+      '/images/real/puri-rath-yatra-chariot-real.jpg',
+      '/images/real/puri-jagannath-rangoli-courtyard-real.jpg',
+      '/images/real/puri-jagannath-blue-sky-real.jpg',
+      '/images/real/puri-golden-beach-sunset-real.jpg'
     ],
     galleryDetails: [
           {
-                "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shri_Jagannath_Temple,Puri.jpg?width=1200",
-                "title": "Shri Jagannath Temple & Grand Road",
+                "url": "/images/real/puri-rath-yatra-chariot-real.jpg",
+                "title": "Puri Rath Yatra Grand Chariot & Temple",
                 "caption": "Colossal Nandighosa, Taladhwaja, and Darpadalana chariots stationed on Grand Road Badadanda",
                 "tag": "World Festival"
           },
           {
-                "url": "/images/pkg-golden-triangle.jpg",
-                "title": "Sacred Temple Architecture of Puri",
-                "caption": "Millions of joyous pilgrims gathered in Puri with holy chants of Jai Jagannath",
+                "url": "/images/real/puri-jagannath-rangoli-courtyard-real.jpg",
+                "title": "Jagannath Temple Festival Courtyard",
+                "caption": "Sacred decorated Singhadwara entrance during auspicious Puri festival celebrations",
                 "tag": "Divine Procession"
           },
           {
-                "url": "/images/hero-puri-golden-beach.jpg",
-                "title": "Puri Sacred Beach Shoreline",
-                "caption": "Holy waters of Mahodadhi (Bay of Bengal) where pilgrims take ritual cleansing baths",
-                "tag": "Holy Coast"
+                "url": "/images/real/puri-jagannath-blue-sky-real.jpg",
+                "title": "Shri Jagannath Temple Puri",
+                "caption": "Ancient 12th-century temple spire with divine Nilachakra and Patitapabana flag",
+                "tag": "Char Dham"
           },
           {
-                "url": "/images/banner-puri-beach.jpg",
-                "title": "Puri Coastal Heritage",
-                "caption": "Serene sunrise along Puri sea shore near Gundicha Mandir & Grand Road",
-                "tag": "Garden Temple"
+                "url": "/images/real/puri-golden-beach-sunset-real.jpg",
+                "title": "Puri Sacred Beach Shoreline",
+                "caption": "Holy waters of Mahodadhi (Bay of Bengal) at golden sunset",
+                "tag": "Holy Coast"
           }
     ],
     overview: 'Witness the world’s grandest spiritual festival: the annual chariot procession of Lord Jagannath, Balabhadra, and Subhadra along Grand Road Puri with reserved rooftop viewing access.',
