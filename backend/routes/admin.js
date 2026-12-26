@@ -836,8 +836,8 @@ router.post('/quotations/:id/send', requireAdminAuth, async (req, res) => {
   const idx = (db.quotations || []).findIndex(q => String(q.id) === String(req.params.id));
   if (idx === -1) return res.status(404).json({ error: 'Quotation not found' });
 
-  const { isGstSend = false, updateRecord = true, email } = req.body || {};
-  const emailResult = await sendQuotationEmail(db.quotations[idx], { isGstSend, email });
+  const { isGstSend = false, updateRecord = true, email, pdfBase64 } = req.body || {};
+  const emailResult = await sendQuotationEmail(db.quotations[idx], { isGstSend, email, pdfBase64 });
 
   if (isGstSend) {
     db.quotations[idx].gstSent = true;

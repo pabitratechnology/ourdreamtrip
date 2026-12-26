@@ -288,6 +288,132 @@ export async function sendContactEmail(contact) {
 }
 
 /**
+ * Safely parse JSON array fields stored as string or array
+ */
+function safeParseArray(val) {
+  if (Array.isArray(val)) return val;
+  if (typeof val === 'string') {
+    try {
+      const parsed = JSON.parse(val);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+  return [];
+}
+
+/**
+ * Compute full quotation & GST totals matching QuotationPreview.tsx
+ */
+function computeQuotationTotals(q) {
+  const rates = safeParseArray(q.rates);
+  const computedSubtotal = rates.length > 0
+    ? rates.reduce((sum, r) => sum + (Number(r.qty) || 1) * (Number(r.rate) || 0), 0)
+    : (Number(q.baseAmount) || Number(q.totalAmount) || 0);
+
+  const subtotal = q.manualSubtotalOverride !== undefined && q.manualSubtotalOverride !== ''
+    ? Number(q.manualSubtotalOverride)
+    : computedSubtotal;
+
+  const autoDiscount = q.discountType === 'percent'
+    ? Math.round((subtotal * (Number(q.discountValue) || 0)) / 100)
+    : (q.discountType === 'flat' ? (Number(q.discountValue) || 0) : 0);
+
+  const discount = q.manualDiscountOverride !== undefined && q.manualDiscountOverride !== ''
+    ? Number(q.manualDiscountOverride)
+    : autoDiscount;
+
+  const taxable = Math.max(0, subtotal - discount);
+  const gstRate = Number(q.gstRate ?? 5);
+  const gstAmount = q.manualTaxOverride !== undefined && q.manualTaxOverride !== ''
+    ? Number(q.manualTaxOverride)
+    : Math.round((taxable * gstRate) / 100);
+  const cgstAmount = Math.round(gstAmount / 2);
+  const sgstAmount = gstAmount - cgstAmount;
+  const grandTotal = taxable + gstAmount;
+  const advanceRequired = Number(q.advancePaid) > 0
+    ? Number(q.advancePaid)
+    : Math.round((grandTotal * (Number(q.advancePercent) || 35)) / 100);
+  const balanceDue = Math.max(0, grandTotal - advanceRequired);
+
+  return { rates, subtotal, discount, taxable, gstRate, gstAmount, cgstAmount, sgstAmount, grandTotal, advanceRequired, balanceDue };
+}
+
+/**
+ * Build a clean, valid single-page A4 PDF summary buffer (zero external deps)
+ */
+function buildQuotationPdfBuffer(q, totals) {
+  const esc = (s) => String(s || '').replace(/[^\x20-\x7E]/g, ' ').replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+  const displayId = q.quoteNo || q.id;
+  const lines = [
+    { text: 'OUR DREAM TRIP - HOLIDAYS & TOURS (GST QUOTATION SUMMARY)', size: 13, bold: true },
+    { text: `Quotation Ref: ${displayId}   |   Date: ${new Date(q.createdAt || Date.now()).toLocaleDateString('en-IN')}`, size: 10 },
+    { text: `Status: ${(q.status || 'draft').toUpperCase()}   |   Accounts & GST: ourdreamtrip1@gmail.com`, size: 10 },
+    { text: '--------------------------------------------------------------------------', size: 10 },
+    { text: `Guest Name: ${q.guestName || 'Valued Guest'}   |   Phone: ${q.guestPhone || 'N/A'}`, size: 10 },
+    { text: `Guest Email: ${q.guestEmail || 'N/A'}   |   Guest GSTIN: ${q.gstin || 'N/A'}`, size: 10 },
+    { text: `Package / Trip: ${q.packageTitle || q.destination || 'Custom Odisha Tour'} (${q.durationDays || 1} Days, ${q.paxCount || 2} Pax)`, size: 10 },
+    { text: `Pickup: ${q.pickupAddress || 'Bhubaneswar / Puri'} (${q.pickupDate || 'Flexible'})`, size: 10 },
+    { text: `Drop: ${q.returnAddress || 'Bhubaneswar / Puri'} (${q.returnDate || 'As per schedule'})`, size: 10 },
+    { text: '--------------------------------------------------------------------------', size: 10 },
+    { text: 'LINE ITEMS & RATES:', size: 11, bold: true },
+    ...(totals.rates.length > 0
+      ? totals.rates.map((r, i) => {
+          const qty = Number(r.qty) || 1;
+          const rate = Number(r.rate) || 0;
+          return { text: `${i + 1}. ${r.cabName || 'Service'} | Qty: ${qty} x Rs.${rate.toLocaleString('en-IN')} = Rs.${(qty * rate).toLocaleString('en-IN')}`, size: 9.5 };
+        })
+      : [{ text: `1. Tour / Cab Package Base: Rs.${totals.subtotal.toLocaleString('en-IN')}`, size: 9.5 }]),
+    { text: '--------------------------------------------------------------------------', size: 10 },
+    { text: `Subtotal: Rs.${totals.subtotal.toLocaleString('en-IN')}.00   |   Discount: Rs.${totals.discount.toLocaleString('en-IN')}.00`, size: 10 },
+    { text: `Taxable Value: Rs.${totals.taxable.toLocaleString('en-IN')}.00`, size: 10 },
+    { text: `CGST (${totals.gstRate / 2}%): Rs.${totals.cgstAmount.toLocaleString('en-IN')}.00   |   SGST (${totals.gstRate / 2}%): Rs.${totals.sgstAmount.toLocaleString('en-IN')}.00`, size: 10 },
+    { text: `TOTAL INCL. GST: Rs.${totals.grandTotal.toLocaleString('en-IN')}.00`, size: 12, bold: true },
+    { text: `Advance Required: Rs.${totals.advanceRequired.toLocaleString('en-IN')}.00   |   Balance Due: Rs.${totals.balanceDue.toLocaleString('en-IN')}.00`, size: 10 },
+    { text: '--------------------------------------------------------------------------', size: 10 },
+    { text: 'OFFICIAL BANK: SBI A/C 37654448875 | Name: Priti Ranjan Behera | IFSC: SBIN0009629 | BHARATIPUR', size: 9 },
+    { text: 'UPI: prb777@ybl | PhonePe/GPay: 8455835331 | Helpline: +91 77900 08877', size: 9 },
+    { text: `Full Online PDF Proposal: https://www.ourdreamtrip.com/proposal/${displayId}`, size: 9 }
+  ];
+
+  let y = 790;
+  const streamOps = ['BT'];
+  for (const item of lines) {
+    streamOps.push(`${item.bold ? '/F2' : '/F1'} ${item.size} Tf`);
+    streamOps.push(`1 0 0 1 42 ${y} Tm`);
+    streamOps.push(`(${esc(item.text)}) Tj`);
+    y -= item.size + 8;
+    if (y < 45) break;
+  }
+  streamOps.push('ET');
+  const streamStr = streamOps.join('\n');
+
+  const objects = [
+    '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n',
+    '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n',
+    '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj\n',
+    `4 0 obj << /Length ${Buffer.byteLength(streamStr, 'utf8')} >> stream\n${streamStr}\nendstream endobj\n`,
+    '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n',
+    '6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj\n'
+  ];
+
+  let pdf = '%PDF-1.4\n';
+  const offsets = [0];
+  for (const obj of objects) {
+    offsets.push(Buffer.byteLength(pdf, 'utf8'));
+    pdf += obj;
+  }
+  const xrefPos = Buffer.byteLength(pdf, 'utf8');
+  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+  for (let i = 1; i < offsets.length; i++) {
+    pdf += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+  }
+  pdf += `trailer << /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+  return Buffer.from(pdf, 'utf8');
+}
+
+/**
  * Send Quotation / GST Accounts Filing Email (exclusively routes accounts/GST copy to ourdreamtrip1@gmail.com)
  */
 export async function sendQuotationEmail(quotation, options = {}) {
@@ -295,25 +421,116 @@ export async function sendQuotationEmail(quotation, options = {}) {
   const isGstSend = Boolean(options.isGstSend);
   const displayId = quotation.quoteNo || quotation.id;
   const recipient = isGstSend ? accountsEmail : (options.email || quotation.guestEmail || accountsEmail);
+  const totals = computeQuotationTotals(quotation);
+  const hotels = safeParseArray(quotation.hotelDetails);
+  const proposalUrl = `https://www.ourdreamtrip.com/proposal/${encodeURIComponent(displayId)}`;
+  const corporatePdfUrl = `${proposalUrl}?template=corporate_3page`;
+
+  const rateRowsHtml = totals.rates.length > 0
+    ? totals.rates.map((r, idx) => {
+        const qty = Number(r.qty) || 1;
+        const rate = Number(r.rate) || 0;
+        return `
+          <tr>
+            <td style="padding:8px 10px; border-bottom:1px solid #e2e8f0;">${idx + 1}</td>
+            <td style="padding:8px 10px; border-bottom:1px solid #e2e8f0; font-weight:bold;">${r.cabName || 'Tour / Cab Service'}</td>
+            <td style="padding:8px 10px; border-bottom:1px solid #e2e8f0; text-align:center;">${qty}</td>
+            <td style="padding:8px 10px; border-bottom:1px solid #e2e8f0; text-align:right;">₹${rate.toLocaleString('en-IN')}.00</td>
+            <td style="padding:8px 10px; border-bottom:1px solid #e2e8f0; text-align:right; font-weight:bold;">₹${(qty * rate).toLocaleString('en-IN')}.00</td>
+          </tr>
+        `;
+      }).join('')
+    : `
+      <tr>
+        <td style="padding:8px 10px; border-bottom:1px solid #e2e8f0;">1</td>
+        <td style="padding:8px 10px; border-bottom:1px solid #e2e8f0; font-weight:bold;">${quotation.packageTitle || quotation.destination || 'Customized Odisha Package'}</td>
+        <td style="padding:8px 10px; border-bottom:1px solid #e2e8f0; text-align:center;">1</td>
+        <td style="padding:8px 10px; border-bottom:1px solid #e2e8f0; text-align:right;">₹${totals.subtotal.toLocaleString('en-IN')}.00</td>
+        <td style="padding:8px 10px; border-bottom:1px solid #e2e8f0; text-align:right; font-weight:bold;">₹${totals.subtotal.toLocaleString('en-IN')}.00</td>
+      </tr>
+    `;
+
+  const hotelsHtml = hotels.length > 0
+    ? `<p style="margin:12px 0 6px;"><strong>Proposed Hotels:</strong> ${hotels.map(h => `${h.hotelName || 'Hotel'} (${h.nights || 1}N, ${h.mealPlan || 'CP'})`).join(' • ')}</p>`
+    : '';
 
   const htmlContent = `
     <!DOCTYPE html>
     <html>
-    <body style="font-family: Arial, sans-serif; color: #1e293b; background: #f8fafc; padding: 24px;">
-      <div style="max-width: 620px; margin: 0 auto; background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden;">
-        <div style="background: #06245f; color: #ffffff; padding: 20px 24px; border-bottom: 4px solid #f59e0b;">
-          <h2 style="margin: 0; font-size: 18px;">${isGstSend ? '🧾 GST Accounts Quotation Filing' : '✈️ Our Dream Trip — Tour Quotation'}</h2>
-          <p style="margin: 4px 0 0; font-size: 12px; color: #cbd5e1;">Reference: ${displayId} · Accounts: ${accountsEmail}</p>
+    <body style="font-family: Arial, sans-serif; color: #1e293b; background: #f1f5f9; padding: 20px;">
+      <div style="max-width: 680px; margin: 0 auto; background: #ffffff; border-radius: 14px; border: 1px solid #cbd5e1; overflow: hidden;">
+        <div style="background: #06245f; color: #ffffff; padding: 22px 24px; border-bottom: 4px solid #f59e0b;">
+          <h2 style="margin: 0; font-size: 19px; color: #fbbf24;">${isGstSend ? '🧾 GST Accounts Quotation & Tax Summary' : '✈️ Our Dream Trip — Official Tour Quotation'}</h2>
+          <p style="margin: 5px 0 0; font-size: 12px; color: #e2e8f0;">
+            Quotation Ref: <strong>${displayId}</strong> &nbsp;|&nbsp; Status: <strong>${(quotation.status || 'draft').toUpperCase()}</strong> &nbsp;|&nbsp; Accounts: ${accountsEmail}
+          </p>
         </div>
+
         <div style="padding: 22px 24px; font-size: 13px; line-height: 1.6;">
-          <p><strong>Guest Name:</strong> ${quotation.guestName || 'Valued Guest'}</p>
-          <p><strong>Phone:</strong> ${quotation.guestPhone || 'N/A'}</p>
-          <p><strong>Package / Route:</strong> ${quotation.packageTitle || quotation.destination || 'Custom Odisha Tour'} (${quotation.durationDays || 1} Days · ${quotation.paxCount || 2} Pax)</p>
-          <p><strong>Status:</strong> ${(quotation.status || 'draft').toUpperCase()}</p>
-          <p><strong>Proposal Link:</strong> <a href="https://www.ourdreamtrip.com/proposal/${encodeURIComponent(displayId)}">https://www.ourdreamtrip.com/proposal/${encodeURIComponent(displayId)}</a></p>
-          <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 16px 0;" />
-          <p style="font-size: 11px; color: #64748b; margin: 0;">
-            Our Dream Trip — Holidays &amp; Tours · Helpline: +91 77900 08877 · Accounts &amp; GST: ${accountsEmail}
+          <table style="width:100%; border-collapse:collapse; margin-bottom:16px; background:#f8fafc; border:1px solid #e2e8f0;">
+            <tr>
+              <td style="padding:10px 12px; width:50%; vertical-align:top;">
+                <strong style="color:#06245f; font-size:11px; text-transform:uppercase;">Guest Details</strong><br/>
+                <strong>${quotation.guestName || 'Valued Guest'}</strong><br/>
+                Phone: ${quotation.guestPhone || 'N/A'}<br/>
+                Email: ${quotation.guestEmail || 'N/A'}<br/>
+                Guest GSTIN: <strong>${quotation.gstin || 'N/A'}</strong>
+              </td>
+              <td style="padding:10px 12px; width:50%; vertical-align:top; border-left:1px solid #e2e8f0;">
+                <strong style="color:#06245f; font-size:11px; text-transform:uppercase;">Trip &amp; Schedule</strong><br/>
+                <strong>${quotation.packageTitle || quotation.destination || 'Custom Odisha Tour'}</strong><br/>
+                Duration: ${quotation.durationDays || 1} Days · ${quotation.paxCount || 2} Pax<br/>
+                Pickup: ${quotation.pickupAddress || 'Bhubaneswar / Puri'} (${quotation.pickupDate || 'Flexible'})<br/>
+                Drop: ${quotation.returnAddress || 'Bhubaneswar / Puri'} (${quotation.returnDate || 'As per schedule'})
+              </td>
+            </tr>
+          </table>
+
+          ${hotelsHtml}
+
+          <table style="width:100%; border-collapse:collapse; margin:14px 0; font-size:12px;">
+            <thead>
+              <tr style="background:#06245f; color:#ffffff;">
+                <th style="padding:8px 10px; text-align:left;">#</th>
+                <th style="padding:8px 10px; text-align:left;">Service / Vehicle</th>
+                <th style="padding:8px 10px; text-align:center;">Qty</th>
+                <th style="padding:8px 10px; text-align:right;">Rate</th>
+                <th style="padding:8px 10px; text-align:right;">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rateRowsHtml}
+            </tbody>
+          </table>
+
+          <table style="width:100%; border-collapse:collapse; margin:12px 0 18px; font-size:12.5px; background:#fffbeb; border:1px solid #fde68a;">
+            <tr><td style="padding:7px 12px;">Package Subtotal</td><td style="padding:7px 12px; text-align:right; font-weight:bold;">₹${totals.subtotal.toLocaleString('en-IN')}.00</td></tr>
+            ${totals.discount > 0 ? `<tr><td style="padding:7px 12px; color:#047857;">Discount</td><td style="padding:7px 12px; text-align:right; color:#047857; font-weight:bold;">- ₹${totals.discount.toLocaleString('en-IN')}.00</td></tr>` : ''}
+            <tr><td style="padding:7px 12px;">Taxable Base Value</td><td style="padding:7px 12px; text-align:right; font-weight:bold;">₹${totals.taxable.toLocaleString('en-IN')}.00</td></tr>
+            <tr><td style="padding:7px 12px;">CGST (${totals.gstRate / 2}%)</td><td style="padding:7px 12px; text-align:right;">₹${totals.cgstAmount.toLocaleString('en-IN')}.00</td></tr>
+            <tr><td style="padding:7px 12px;">SGST (${totals.gstRate / 2}%)</td><td style="padding:7px 12px; text-align:right;">₹${totals.sgstAmount.toLocaleString('en-IN')}.00</td></tr>
+            <tr style="background:#06245f; color:#fbbf24; font-size:14px;"><td style="padding:10px 12px; font-weight:bold;">TOTAL INCL. GST</td><td style="padding:10px 12px; text-align:right; font-weight:bold;">₹${totals.grandTotal.toLocaleString('en-IN')}.00</td></tr>
+            <tr><td style="padding:7px 12px; color:#047857; font-weight:bold;">Advance Required / Paid</td><td style="padding:7px 12px; text-align:right; color:#047857; font-weight:bold;">₹${totals.advanceRequired.toLocaleString('en-IN')}.00</td></tr>
+            <tr><td style="padding:7px 12px; color:#1d4ed8; font-weight:bold;">Balance Due on Arrival</td><td style="padding:7px 12px; text-align:right; color:#1d4ed8; font-weight:bold;">₹${totals.balanceDue.toLocaleString('en-IN')}.00</td></tr>
+          </table>
+
+          <div style="text-align:center; margin: 20px 0;">
+            <a href="${proposalUrl}" style="display:inline-block; background:#f59e0b; color:#0f172a; text-decoration:none; font-weight:bold; padding:11px 20px; border-radius:8px; margin:4px;">
+              📄 Open Full Proposal &amp; PDF
+            </a>
+            <a href="${corporatePdfUrl}" style="display:inline-block; background:#5b2314; color:#ffffff; text-decoration:none; font-weight:bold; padding:11px 20px; border-radius:8px; margin:4px;">
+              🧾 Open Corporate 3-Page PDF
+            </a>
+          </div>
+
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:12px 14px; font-size:11.5px;">
+            <strong>Official Bank &amp; UPI (Our Dream Trip):</strong><br/>
+            SBI A/C: <strong>37654448875</strong> | Name: <strong>Priti Ranjan Behera</strong> | IFSC: <strong>SBIN0009629</strong> | Branch: <strong>BHARATIPUR</strong><br/>
+            UPI ID: <strong>prb777@ybl</strong> | PhonePe / GPay / Paytm: <strong>8455835331</strong>
+          </div>
+
+          <p style="font-size: 11px; color: #64748b; margin: 14px 0 0; text-align:center;">
+            Our Dream Trip — Holidays &amp; Tours · Regd: DOT/ODISHA/TOUR/2016-8941 · Helpline: +91 77900 08877 · Accounts: ${accountsEmail}
           </p>
         </div>
       </div>
@@ -321,20 +538,31 @@ export async function sendQuotationEmail(quotation, options = {}) {
     </html>
   `;
 
+  const pdfBuffer = options.pdfBase64
+    ? Buffer.from(String(options.pdfBase64).replace(/^data:application\/pdf;base64,/, ''), 'base64')
+    : buildQuotationPdfBuffer(quotation, totals);
+
   const mailOptions = {
     from: `"Our Dream Trip Accounts" <${process.env.SMTP_USER || accountsEmail}>`,
     to: recipient,
     bcc: recipient.toLowerCase() === accountsEmail ? undefined : accountsEmail,
     subject: isGstSend
-      ? `🧾 [GST ACCOUNTS] Quotation ${displayId} — ${quotation.guestName || 'Guest'}`
+      ? `🧾 [GST ACCOUNTS] Quotation ${displayId} — ₹${totals.grandTotal.toLocaleString('en-IN')} (${quotation.guestName || 'Guest'})`
       : `✈️ Our Dream Trip Quotation ${displayId} — ${quotation.guestName || 'Guest'}`,
-    html: htmlContent
+    html: htmlContent,
+    attachments: [
+      {
+        filename: `Our_Dream_Trip_${isGstSend ? 'GST_' : ''}Quotation_${displayId}.pdf`,
+        content: pdfBuffer,
+        contentType: 'application/pdf'
+      }
+    ]
   };
 
   try {
     const t = getTransporter();
     const info = await t.sendMail(mailOptions);
-    logEmailToFile(isGstSend ? 'gst_quotation_sent' : 'quotation_sent', { quotationId: quotation.id, quoteNo: displayId, to: recipient, bcc: accountsEmail, info });
+    logEmailToFile(isGstSend ? 'gst_quotation_sent' : 'quotation_sent', { quotationId: quotation.id, quoteNo: displayId, to: recipient, bcc: accountsEmail, grandTotal: totals.grandTotal, info });
     return { success: true, messageId: info.messageId, to: recipient };
   } catch (err) {
     console.error('Error sending quotation email:', err);
