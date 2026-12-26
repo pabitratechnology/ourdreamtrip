@@ -38,3 +38,10 @@ Thumbs.db
 
 # Local reference folder
 Royal Journey/
+
+# Live runtime database, backups, logs & uploaded media (preserved across git pull)
+backend/data/db.json
+backend/data/db.backup.json
+backend/data/backups/
+backend/uploads/
+backend/logs/
