@@ -4861,7 +4861,7 @@ Have a safe journey! 🚘✨`;
                   <span className="text-[8.5px] text-slate-400 ml-1">— Who is this quotation prepared for?</span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {/* Normal Customer */}
                   <button
                     type="button"
@@ -4903,29 +4903,7 @@ Have a safe journey! 🚘✨`;
                     </div>
                     <p className="text-[11px] font-black text-slate-800 leading-none">Travel Agency</p>
                     <p className="text-[9px] text-slate-400 mt-0.5">B2B Partner Quotation</p>
-                    <p className="text-[8px] font-bold mt-1 text-blue-600/80">Issued by Our Dream Trip Tour Travels with Agency details</p>
-                  </button>
-
-                  {/* Odisha Tour Travels */}
-                  <button
-                    type="button"
-                    onClick={() => setQuotationForm({ ...quotationForm, clientCategory: 'Odisha Tour Travels', quotationBrand: 'Odisha Tour Travels', agencyName: '', agencyEmail: '', agencyPhone: '', agencyGst: '', agencyContactPerson: '' })}
-                    className={`relative group rounded-2xl p-3.5 border-2 transition-all text-left cursor-pointer ${quotationForm.clientCategory === 'Odisha Tour Travels'
-                        ? 'border-emerald-500 bg-emerald-50 shadow-md shadow-emerald-500/10'
-                        : 'border-gray-100 bg-white hover:border-emerald-200 hover:bg-emerald-50/30'
-                      }`}
-                  >
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-base">🌿</span>
-                      {quotationForm.clientCategory === 'Odisha Tour Travels' && (
-                        <span className="w-3.5 h-3.5 rounded-full bg-emerald-500 flex items-center justify-center">
-                          <span className="w-1.5 h-1.5 rounded-full bg-white block" />
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-[11px] font-black text-slate-800 leading-none">Odisha Tour Travels</p>
-                    <p className="text-[9px] text-slate-400 mt-0.5">OTT logo &amp; brand on quotation</p>
-                    <p className="text-[8px] font-bold mt-1 text-emerald-600/80">Issued under Odisha Tour Travels identity</p>
+                    <p className="text-[8px] font-bold mt-1 text-blue-600/80">Issued by Our Dream Trip with Agency details</p>
                   </button>
                 </div>
 
@@ -9821,7 +9799,6 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                 <option value="all">👥 All Clients</option>
                 <option value="Normal Customer">👤 Normal Customers</option>
                 <option value="Travel Agency">🏢 Travel Agencies</option>
-                <option value="Odisha Tour Travels">🌿 Odisha Tour Travels</option>
               </select>
               <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={14} />
             </div>

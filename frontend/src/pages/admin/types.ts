@@ -183,7 +183,7 @@ export interface QuotationItem {
   driverCabType?: string;
   status: string;
   quotationType?: string;
-  quotationBrand?: 'Our Dream Trip' | 'Odisha Tour Travels' | 'Custom Agency';
+  quotationBrand?: 'Our Dream Trip' | 'Custom Agency';
   clientCategory?: 'Direct Customer' | 'Travel Agency';
   agencyName?: string;
   agencyContactPerson?: string;
