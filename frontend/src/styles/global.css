@@ -2512,8 +2512,8 @@
 /* Package Details Layout */
 .detail-layout-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 2.2rem;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 1.85rem;
   align-items: flex-start;
 }
 

@@ -1039,7 +1039,7 @@ export function PackageDetails({ cat }) {
                   placeholder="Your Full Name *"
                   value={bookingForm.name}
                   onChange={e => setBookingForm(prev => ({ ...prev, name: e.target.value }))}
-                  style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '0.7rem', border: '1px solid #cbd5e1', fontSize: '0.82rem', fontWeight: 600 }}
+                  style={{ width: '100%', minWidth: 0, boxSizing: 'border-box', padding: '0.6rem 0.8rem', borderRadius: '0.7rem', border: '1px solid #cbd5e1', fontSize: '0.82rem', fontWeight: 600 }}
                 />
                 <input
                   type="tel"
@@ -1047,29 +1047,29 @@ export function PackageDetails({ cat }) {
                   placeholder="Mobile / WhatsApp Number *"
                   value={bookingForm.phone}
                   onChange={e => setBookingForm(prev => ({ ...prev, phone: e.target.value }))}
-                  style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '0.7rem', border: '1px solid #cbd5e1', fontSize: '0.82rem', fontWeight: 600 }}
+                  style={{ width: '100%', minWidth: 0, boxSizing: 'border-box', padding: '0.6rem 0.8rem', borderRadius: '0.7rem', border: '1px solid #cbd5e1', fontSize: '0.82rem', fontWeight: 600 }}
                 />
                 <input
                   type="email"
                   placeholder="Email Address (Optional)"
                   value={bookingForm.email}
                   onChange={e => setBookingForm(prev => ({ ...prev, email: e.target.value }))}
-                  style={{ width: '100%', padding: '0.6rem 0.8rem', borderRadius: '0.7rem', border: '1px solid #cbd5e1', fontSize: '0.82rem', fontWeight: 600 }}
+                  style={{ width: '100%', minWidth: 0, boxSizing: 'border-box', padding: '0.6rem 0.8rem', borderRadius: '0.7rem', border: '1px solid #cbd5e1', fontSize: '0.82rem', fontWeight: 600 }}
                 />
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                   <input
                     type="date"
                     value={bookingForm.travelDate}
                     onChange={e => setBookingForm(prev => ({ ...prev, travelDate: e.target.value }))}
                     title="Preferred Travel Date"
-                    style={{ width: '100%', padding: '0.55rem 0.65rem', borderRadius: '0.7rem', border: '1px solid #cbd5e1', fontSize: '0.78rem', fontWeight: 600 }}
+                    style={{ width: '100%', minWidth: 0, boxSizing: 'border-box', padding: '0.58rem 0.75rem', borderRadius: '0.7rem', border: '1px solid #cbd5e1', fontSize: '0.82rem', fontWeight: 600 }}
                   />
                   <input
                     type="text"
-                    placeholder="Pickup City"
+                    placeholder="Pickup City / Airport / Station"
                     value={bookingForm.pickupCity}
                     onChange={e => setBookingForm(prev => ({ ...prev, pickupCity: e.target.value }))}
-                    style={{ width: '100%', padding: '0.55rem 0.65rem', borderRadius: '0.7rem', border: '1px solid #cbd5e1', fontSize: '0.78rem', fontWeight: 600 }}
+                    style={{ width: '100%', minWidth: 0, boxSizing: 'border-box', padding: '0.58rem 0.75rem', borderRadius: '0.7rem', border: '1px solid #cbd5e1', fontSize: '0.82rem', fontWeight: 600 }}
                   />
                 </div>
                 <textarea
@@ -1077,7 +1077,7 @@ export function PackageDetails({ cat }) {
                   placeholder="Hotel category / custom notes (Optional)"
                   value={bookingForm.notes}
                   onChange={e => setBookingForm(prev => ({ ...prev, notes: e.target.value }))}
-                  style={{ width: '100%', padding: '0.55rem 0.75rem', borderRadius: '0.7rem', border: '1px solid #cbd5e1', fontSize: '0.78rem', resize: 'vertical' }}
+                  style={{ width: '100%', minWidth: 0, boxSizing: 'border-box', padding: '0.55rem 0.75rem', borderRadius: '0.7rem', border: '1px solid #cbd5e1', fontSize: '0.8rem', resize: 'vertical' }}
                 />
 
                 <button
