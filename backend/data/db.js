@@ -338,6 +338,120 @@ export function getDb() {
   if (!Array.isArray(db.blogs)) db.blogs = [];
   if (!Array.isArray(db.gallery)) db.gallery = [];
   if (!Array.isArray(db.packages)) db.packages = [];
+
+  // Upgrade legacy stock/off-topic package photos to verified real Odisha photos (never overwrites /uploads/ custom photos)
+  const REAL_PKG_MEDIA = {
+    'puri-konark-bhubaneswar-golden-triangle': {
+      img: '/images/real/puri-jagannath-temple-real.jpg',
+      gallery: [
+        '/images/real/puri-jagannath-temple-real.jpg',
+        '/images/real/bhubaneswar-dhauli-stupa-real.jpg',
+        '/images/real/bhubaneswar-lingaraj-temple-real.jpg',
+        '/images/real/puri-golden-beach-sunset-real.jpg',
+        '/images/real/bhubaneswar-mukteswar-temple-real.jpg',
+        '/images/real/puri-temple-golden-gate-real.jpg',
+        '/images/real/pipili-applique-crafts-real.jpg',
+        '/images/real/bhubaneswar-rajarani-temple-real.jpg',
+        '/images/real/puri-golden-beach-cabanas-real.jpg',
+        '/images/real/puri-sea-mouth-boating-real.jpg'
+      ]
+    },
+    'chilika-lake-satapada-dolphin-cruise': {
+      img: '/images/real/chilika-irrawaddy-dolphins-real.jpg',
+      gallery: [
+        '/images/real/chilika-irrawaddy-dolphins-real.jpg',
+        '/images/real/chilika-sunset-boat-cruise-real.jpg',
+        '/images/real/chilika-kalijai-island-seagulls-real.jpg',
+        '/images/real/chilika-migratory-birds-real.jpg',
+        '/images/real/chilika-boat-safari-real.jpg',
+        '/images/real/chilika-satapada-boats-real.jpg',
+        '/images/real/chilika-kalijai-temple-real.jpg',
+        '/images/real/chilika-satapada-viewpoint-real.jpg',
+        '/images/real/chilika-dolphin-surface-real.jpg',
+        '/images/real/chilika-seagulls-flock-real.jpg'
+      ]
+    },
+    'daringbadi-kashmir-of-odisha': {
+      img: '/images/real/daringbadi-pine-mist-road-real.jpg',
+      gallery: [
+        '/images/real/daringbadi-pine-mist-road-real.jpg',
+        '/images/real/daringbadi-midubanda-waterfall-real.jpg',
+        '/images/real/daringbadi-valley-gorge-real.jpg',
+        '/images/pkg-daringbadi.jpg'
+      ]
+    },
+    'bhitarkanika-mangroves-crocodile-safari': {
+      img: '/images/pkg-bhitarkanika-aerial.jpg',
+      gallery: [
+        '/images/pkg-bhitarkanika-aerial.jpg',
+        '/images/real/bhitarkanika-national-park-gate-real.jpg',
+        '/images/real/bhitarkanika-crocodile-board-real.jpg'
+      ]
+    },
+    'similipal-national-park-tiger-reserve': {
+      img: '/images/real/similipal-gaur-deer-safari-real.jpg',
+      gallery: [
+        '/images/real/similipal-gaur-deer-safari-real.jpg',
+        '/images/real/similipal-barehipani-waterfall-real.jpg',
+        '/images/real/similipal-welcome-arch-real.jpg'
+      ]
+    },
+    'grand-odisha-heritage-spiritual-circuit': {
+      img: '/images/real/bhubaneswar-lingaraj-temple-real.jpg',
+      gallery: [
+        '/images/real/bhubaneswar-lingaraj-temple-real.jpg',
+        '/images/real/nandankanan-ropeway-real.jpg',
+        '/images/real/puri-golden-beach-cabanas-real.jpg',
+        '/images/real/odisha-temple-shikhar-real.jpg'
+      ]
+    },
+    'koraput-deomali-tribal-heartland': {
+      img: '/images/real/koraput-duduma-waterfall-real.jpg',
+      gallery: [
+        '/images/real/koraput-duduma-waterfall-real.jpg',
+        '/images/real/koraput-deomali-night-camp-real.jpg',
+        '/images/real/daringbadi-valley-gorge-real.jpg'
+      ]
+    },
+    'complete-odisha-odyssey-coast-to-hills': {
+      img: '/images/real/bhubaneswar-dhauli-stupa-real.jpg',
+      gallery: [
+        '/images/real/bhubaneswar-dhauli-stupa-real.jpg',
+        '/images/real/daringbadi-pine-mist-road-real.jpg',
+        '/images/real/chilika-sunset-boat-cruise-real.jpg',
+        '/images/real/puri-jagannath-temple-real.jpg'
+      ]
+    },
+    'puri-rath-yatra-special-darshan': {
+      img: '/images/real/puri-rath-yatra-chariot-real.jpg',
+      gallery: [
+        '/images/real/puri-rath-yatra-chariot-real.jpg',
+        '/images/real/puri-jagannath-rangoli-courtyard-real.jpg',
+        '/images/real/puri-jagannath-blue-sky-real.jpg',
+        '/images/real/puri-golden-beach-sunset-real.jpg'
+      ]
+    }
+  };
+  let migratedPhotos = false;
+  db.packages.forEach(pkg => {
+    const target = REAL_PKG_MEDIA[pkg?.slug];
+    if (!target) return;
+    const isLegacyImg = !pkg.img || (!pkg.img.startsWith('/uploads/') && !pkg.img.startsWith('/images/real/') && pkg.img !== target.img);
+    if (isLegacyImg) {
+      pkg.img = target.img;
+      pkg.gallery = target.gallery;
+      pkg.galleryDetails = target.gallery.map((url, idx) => ({
+        url,
+        title: pkg.title || 'Odisha Highlight',
+        caption: `${pkg.title || 'Odisha Tour'} — Real Destination Photo #${idx + 1}`,
+        tag: 'Real Photo'
+      }));
+      migratedPhotos = true;
+    }
+  });
+  if (migratedPhotos) {
+    try { fs.writeFileSync(dbFile, JSON.stringify(db, null, 2), 'utf8'); } catch {}
+  }
   if (!Array.isArray(db.contacts)) db.contacts = [];
   if (!Array.isArray(db.leads)) db.leads = [];
   if (!Array.isArray(db.quotations)) db.quotations = [];
