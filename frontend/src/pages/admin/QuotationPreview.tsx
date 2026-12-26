@@ -261,6 +261,7 @@ export default function QuotationPreview() {
   const [sendingEmail, setSendingEmail] = useState(false);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
   const [previewScale, setPreviewScale] = useState(1);
+  const [mobileZoomFull, setMobileZoomFull] = useState(false);
 
   const theme = PAGE_THEMES[themeKey];
 
@@ -273,6 +274,8 @@ export default function QuotationPreview() {
     window.addEventListener('resize', updateScale);
     return () => window.removeEventListener('resize', updateScale);
   }, []);
+
+  const effectiveScale = mobileZoomFull ? 1 : previewScale;
 
   useEffect(() => {
     const tParam = searchParams.get('theme') as keyof typeof PAGE_THEMES | null;
@@ -593,14 +596,23 @@ export default function QuotationPreview() {
           <button type="button" onClick={handleDownloadPdf} disabled={downloadingPdf} className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black">
             <Download size={13} /> {downloadingPdf ? 'Creating PDF...' : `Download ${totalPages}-Page PDF`}
           </button>
-          <button type="button" onClick={() => window.print()} className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+          <button type="button" onClick={() => window.print()} className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
             <Printer size={13} /> Print
           </button>
+          {previewScale < 1 && (
+            <button
+              type="button"
+              onClick={() => setMobileZoomFull(z => !z)}
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-black"
+            >
+              {mobileZoomFull ? '📱 Fit Screen' : '🔍 100% Zoom'}
+            </button>
+          )}
         </div>
       </div>
 
       {/* ── A4 PROPOSAL DECK (TEMPLATE SWITCHER) ── */}
-      <div className="w-full overflow-x-hidden flex justify-center">
+      <div className={`w-full flex ${effectiveScale < 1 ? 'overflow-x-hidden justify-center' : 'overflow-x-auto justify-start lg:justify-center'}`}>
       {templateKey === 'corporate_3page' ? (
         <div
           ref={pagesContainerRef}
@@ -608,14 +620,14 @@ export default function QuotationPreview() {
           className="w-[920px] shrink-0 space-y-5 print:space-y-0 tabular-nums"
           style={{
             fontFamily: "'Plus Jakarta Sans', 'Poppins', sans-serif",
-            ...(previewScale < 1 ? ({ zoom: previewScale } as React.CSSProperties) : {})
+            ...(effectiveScale < 1 ? ({ zoom: effectiveScale } as React.CSSProperties) : {})
           }}
         >
           {/* Corporate Header Helper (inline JSX per page) */}
           {(() => {
             const docDate = new Date(q.createdAt || Date.now()).toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric' });
             const CorporateHeader = ({ continued = false }: { continued?: boolean }) => (
-              <div className="border-b-4 border-[#ea580c] bg-[#5b2314] text-white px-4 sm:px-7 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+              <div className="border-b-4 border-[#ea580c] bg-[#5b2314] text-white px-7 py-5 flex flex-row items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
                   <img
                     src="/images/quotation-logo.jpg"
@@ -648,7 +660,7 @@ export default function QuotationPreview() {
             );
 
             const CorporateFooter = ({ pageNum }: { pageNum: number }) => (
-              <div className="mt-auto px-4 sm:px-7 py-3.5 sm:py-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-1 text-[10.5px] sm:text-[11px] font-medium text-slate-600 text-center sm:text-left">
+              <div className="mt-auto px-7 py-4 border-t border-slate-200 flex flex-row items-center justify-between gap-1 text-[11px] font-medium text-slate-600">
                 <span>Call +91 77900 08877 &nbsp;·&nbsp; ourdreamtrip1@gmail.com &nbsp;·&nbsp; www.ourdreamtrip.com</span>
                 <span className="font-bold text-slate-800">Page {pageNum} of 3</span>
               </div>
@@ -661,7 +673,7 @@ export default function QuotationPreview() {
                   <CorporateHeader />
                   <div className="p-4 sm:p-7 space-y-4 sm:space-y-5 flex-1">
                     {/* 3-Column Summary Cards */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-3 gap-4">
                       <div className="bg-[#f8f9fa] border border-slate-200/80 p-4 rounded-lg space-y-1">
                         <span className="text-[9.5px] font-black uppercase tracking-widest text-[#c2410c] block">Guest Details</span>
                         <strong className="text-sm font-black text-slate-900 block">{q.guestName || 'Valued Guest'}</strong>
@@ -709,7 +721,7 @@ export default function QuotationPreview() {
                       <h3 className="text-base font-black text-slate-900 mb-2.5">
                         {q.packageTitle || q.destination || 'Customized Odisha Tour'} — {q.pickupAddress || 'Bhubaneswar'} – {q.returnAddress || 'Puri'}
                       </h3>
-                      <div className="bg-[#fdf3ee] border border-[#f5d5c6] rounded-lg px-5 py-3 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                      <div className="bg-[#fdf3ee] border border-[#f5d5c6] rounded-lg px-5 py-3 grid grid-cols-2 gap-4 text-xs">
                         <div>
                           <span className="text-[9.5px] font-black uppercase tracking-wider text-[#c2410c] block">Arrival · Pick-up</span>
                           <strong className="text-sm font-black text-slate-900 block">{q.pickupDate || 'Flexible'}</strong>
@@ -775,8 +787,8 @@ export default function QuotationPreview() {
                     </div>
 
                     {/* Amount in Words + Totals + Scan & Pay */}
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start pt-1">
-                      <div className="md:col-span-7 space-y-3 text-xs">
+                    <div className="grid grid-cols-12 gap-5 items-start pt-1">
+                      <div className="col-span-7 space-y-3 text-xs">
                         <div>
                           <span className="text-[10px] font-bold text-slate-500 block">Amount in words</span>
                           <em className="font-bold text-slate-800 not-italic">{numberToIndianWords(grandTotal)}</em>
@@ -795,7 +807,7 @@ export default function QuotationPreview() {
                         </div>
                       </div>
 
-                      <div className="md:col-span-5 border border-slate-200 rounded-lg overflow-hidden text-xs">
+                      <div className="col-span-5 border border-slate-200 rounded-lg overflow-hidden text-xs">
                         <div className="flex justify-between px-4 py-2 border-b border-slate-100">
                           <span className="text-slate-600">Subtotal</span>
                           <strong className="text-slate-900">₹{taxable.toLocaleString('en-IN')}.00</strong>
@@ -830,12 +842,12 @@ export default function QuotationPreview() {
                       </div>
                       <div className="space-y-2.5">
                         {itinerary.length > 0 ? itinerary.map((day, idx) => (
-                          <div key={idx} className="grid grid-cols-1 sm:grid-cols-12 border border-slate-200/80 rounded-lg overflow-hidden">
-                            <div className="sm:col-span-3 bg-[#fdf3ee] px-4 py-3 border-b sm:border-b-0 sm:border-r border-[#f5d5c6]">
+                          <div key={idx} className="grid grid-cols-12 border border-slate-200/80 rounded-lg overflow-hidden">
+                            <div className="col-span-3 bg-[#fdf3ee] px-4 py-3 border-r border-[#f5d5c6]">
                               <span className="text-[10px] font-black uppercase text-[#ea580c] block">DAY {idx + 1}</span>
                               <span className="text-xs font-bold text-slate-700">{day.date || `Day ${idx + 1} Schedule`}</span>
                             </div>
-                            <div className="sm:col-span-9 px-4 py-3 text-xs space-y-1">
+                            <div className="col-span-9 px-4 py-3 text-xs space-y-1">
                               <strong className="text-slate-900 block">{day.title || `Day ${idx + 1} Sightseeing`}</strong>
                               {day.description && <p className="text-slate-600 leading-relaxed whitespace-pre-line">{day.description}</p>}
                             </div>
@@ -849,8 +861,8 @@ export default function QuotationPreview() {
                     </div>
 
                     {/* Your Travel Expert */}
-                    <div className="bg-[#fdf3ee] border border-[#f5d5c6] rounded-lg p-4 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-                      <div className="sm:col-span-7 flex items-center gap-3.5">
+                    <div className="bg-[#fdf3ee] border border-[#f5d5c6] rounded-lg p-4 grid grid-cols-12 gap-4 items-center">
+                      <div className="col-span-7 flex items-center gap-3.5">
                         <img src={rep.avatarUrl} alt={rep.name} className="w-14 h-14 rounded-full object-cover object-top border-2 border-[#5b2314] shrink-0" crossOrigin="anonymous" />
                         <div>
                           <span className="text-[9.5px] font-black uppercase tracking-widest text-[#c2410c] block">Your Travel Expert</span>
@@ -858,7 +870,7 @@ export default function QuotationPreview() {
                           <span className="text-xs text-slate-600 font-semibold block">{rep.title}</span>
                         </div>
                       </div>
-                      <div className="sm:col-span-5 text-xs space-y-1">
+                      <div className="col-span-5 text-xs space-y-1">
                         <div className="flex justify-between"><span className="text-slate-500">Call / WhatsApp</span><strong className="text-slate-900">+91 77900 08877</strong></div>
                         <div className="flex justify-between"><span className="text-slate-500">Direct / UPI</span><strong className="text-slate-900">8455835331</strong></div>
                         <div className="flex justify-between"><span className="text-slate-500">E-mail</span><strong className="text-[#c2410c]">ourdreamtrip1@gmail.com</strong></div>
@@ -866,7 +878,7 @@ export default function QuotationPreview() {
                     </div>
 
                     {/* Company Details + Bank Details for Payment */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-2 gap-4">
                       <div className="border border-slate-200 rounded-lg overflow-hidden">
                         <div className="bg-[#5b2314] text-white px-4 py-2 text-[10px] font-black uppercase tracking-widest">
                           Company Details
@@ -931,7 +943,7 @@ export default function QuotationPreview() {
                   <CorporateHeader continued />
                   <div className="p-4 sm:p-7 space-y-5 sm:space-y-6 flex-1">
                     {/* Your Trip In Your Pocket */}
-                    <div className="bg-[#5b2314] text-white rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="bg-[#5b2314] text-white rounded-xl p-5 flex flex-row items-center justify-between gap-4">
                       <div className="space-y-1.5 max-w-xl">
                         <span className="text-[9.5px] font-black uppercase tracking-widest text-amber-300 block">Your Trip In Your Pocket</span>
                         <h4 className="text-base font-black text-white">Our Dream Trip — Track &amp; Pay Anytime</h4>
@@ -947,8 +959,8 @@ export default function QuotationPreview() {
                     </div>
 
                     {/* Thank You + Authorised Signatory Seal */}
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start pt-2">
-                      <div className="md:col-span-8 space-y-3 text-xs text-slate-700 leading-relaxed">
+                    <div className="grid grid-cols-12 gap-6 items-start pt-2">
+                      <div className="col-span-8 space-y-3 text-xs text-slate-700 leading-relaxed">
                         <h4 className="text-sm font-black text-slate-900">Thank you for choosing Our Dream Trip — Holidays &amp; Tours.</h4>
                         <p>
                           For any change or question, reply to this quotation or call / WhatsApp <strong>+91 77900 08877</strong> / <strong>8455835331</strong> (ask for <strong>{rep.name}</strong>) · <strong>ourdreamtrip1@gmail.com</strong>.
@@ -961,7 +973,7 @@ export default function QuotationPreview() {
                         <p className="text-[11px] text-slate-500">This is a computer-generated quotation. Prices are subject to availability at the time of booking.</p>
                       </div>
 
-                      <div className="md:col-span-4 text-center space-y-2">
+                      <div className="col-span-4 text-center space-y-2">
                         <span className="text-xs font-bold text-[#5b2314] block">For Our Dream Trip</span>
                         <OfficialRubberStamp size={128} />
                         <div className="border-t border-slate-300 pt-1.5">
@@ -984,7 +996,7 @@ export default function QuotationPreview() {
         className="w-[920px] shrink-0 space-y-5 print:space-y-0 tabular-nums"
         style={{
           fontFamily: "'Plus Jakarta Sans', 'Poppins', sans-serif",
-          ...(previewScale < 1 ? ({ zoom: previewScale } as React.CSSProperties) : {})
+          ...(effectiveScale < 1 ? ({ zoom: effectiveScale } as React.CSSProperties) : {})
         }}
       >
 
@@ -1012,7 +1024,7 @@ export default function QuotationPreview() {
 
             {/* Editorial Brand Crest + Reference Stamp */}
             <div
-              className="px-5 sm:px-7 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              className="px-7 py-5 flex flex-row items-center justify-between gap-4"
               style={{ backgroundColor: theme.isDark ? '#1e293b' : '#ffffff' }}
             >
               <div className="flex items-center gap-4">
@@ -1038,8 +1050,8 @@ export default function QuotationPreview() {
                 </div>
               </div>
 
-              <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 pt-3 sm:pt-0 border-t sm:border-t-0" style={{ borderColor: theme.border }}>
-                <div className="sm:text-right">
+              <div className="flex flex-col items-end justify-between gap-2">
+                <div className="text-right">
                   <span className="text-[9px] font-black uppercase tracking-widest block" style={{ color: theme.muted }}>Quotation Reference</span>
                   <strong className="text-sm sm:text-base font-mono font-black" style={{ color: theme.primary }}>{displayId}</strong>
                   <span className="block text-[10px] font-bold" style={{ color: theme.muted }}>
@@ -1056,33 +1068,33 @@ export default function QuotationPreview() {
 
             {/* Boarding-Pass Dossier Strip */}
             <div
-              className="px-4 sm:px-7 py-4 text-white grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 items-center"
+              className="px-7 py-4 text-white grid grid-cols-4 gap-4 items-center"
               style={{
                 background: isConfirmed
                   ? 'linear-gradient(135deg, #022c22 0%, #065f46 55%, #059669 100%)'
                   : theme.bannerBg
               }}
             >
-              <div className="border-b sm:border-b-0 sm:border-r border-white/20 pb-2.5 sm:pb-0 sm:pr-3">
+              <div className="border-r border-white/20 pr-3">
                 <span className="text-[9.5px] font-black uppercase tracking-widest text-teal-200 block">Prepared For</span>
                 <strong className="text-sm font-black text-white block truncate mt-0.5">{q.guestName || 'Valued Guest'}</strong>
                 <span className="text-[11px] font-semibold text-white/95 block">{q.paxCount || 2} Pax · {q.durationDays || itinerary.length || 1} Days</span>
               </div>
-              <div className="border-b sm:border-b-0 lg:border-r border-white/20 pb-2.5 sm:pb-0 sm:pr-3">
+              <div className="border-r border-white/20 pr-3">
                 <span className="text-[9.5px] font-black uppercase tracking-widest text-teal-200 block">Arrival Schedule</span>
                 <strong className="text-sm font-black text-white block truncate mt-0.5">{q.pickupDate || 'Flexible'}</strong>
                 <span className="text-[11px] font-semibold text-white/95 block truncate">{q.pickupAddress || 'As per itinerary'}</span>
               </div>
-              <div className="border-b sm:border-b-0 sm:border-r border-white/20 pb-2.5 sm:pb-0 sm:pr-3">
+              <div className="border-r border-white/20 pr-3">
                 <span className="text-[9.5px] font-black uppercase tracking-widest text-teal-200 block">Departure Schedule</span>
                 <strong className="text-sm font-black text-white block truncate mt-0.5">{q.returnDate || 'As per schedule'}</strong>
                 <span className="text-[11px] font-semibold text-white/95 block truncate">{q.returnAddress || 'Drop transfer'}</span>
               </div>
-              <div className="lg:text-right flex flex-col lg:items-end justify-center gap-1">
+              <div className="text-right flex flex-col items-end justify-center gap-1">
                 <span className="text-[9.5px] font-black uppercase tracking-widest text-amber-300 block">
                   Total Investment ({gstRate > 0 ? `Incl. ${gstRate}% GST` : 'Net'})
                 </span>
-                <div className="flex lg:justify-end items-center gap-2 flex-wrap">
+                <div className="flex justify-end items-center gap-2 flex-wrap">
                   <strong className="text-xl sm:text-2xl font-black text-amber-300 leading-none">
                     {grandTotal > 0 ? `₹${grandTotal.toLocaleString('en-IN')}` : 'Custom Quote'}
                   </strong>
@@ -1122,7 +1134,7 @@ export default function QuotationPreview() {
               </h3>
               <span className="text-[10px] font-bold uppercase tracking-widest" style={{ color: theme.muted }}>Official Guest Profile</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-[13px]">
+            <div className="grid grid-cols-2 gap-x-8 gap-y-2.5 text-[13px]">
               <div className="flex justify-between py-1 border-b" style={{ borderColor: theme.border }}>
                 <span style={{ color: theme.muted }}>Guest Name:</span>
                 <strong style={{ color: theme.primary }}>{q.guestName}</strong>
@@ -1167,7 +1179,7 @@ export default function QuotationPreview() {
             <h3 className="text-[13px] font-black uppercase tracking-wider flex items-center gap-2 pb-3 mb-3 border-b" style={{ color: theme.accent, borderColor: theme.border }}>
               <Compass size={15} /> Pickup &amp; Departure Coordinates
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-[13px]">
+            <div className="grid grid-cols-2 gap-6 text-[13px]">
               <div>
                 <span className="text-[9px] font-black uppercase tracking-widest block mb-1" style={{ color: theme.accent }}>Arrival Pickup Details</span>
                 <strong className="text-sm block" style={{ color: theme.primary }}>{q.pickupAddress || 'Bhubaneswar / Puri'}</strong>
@@ -1295,7 +1307,7 @@ export default function QuotationPreview() {
                         {h.roomsCount ? `${h.roomsCount} ` : ''}{h.roomType || h.roomCategory || 'Deluxe Room'}
                       </span>
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]" style={{ color: theme.muted }}>
+                    <div className="grid grid-cols-3 gap-2 text-[11px]" style={{ color: theme.muted }}>
                       <div>Check In: <strong style={{ color: theme.primary }}>{h.checkIn || q.pickupDate || '—'}</strong><br />Check Out: <strong style={{ color: theme.primary }}>{h.checkOut || q.returnDate || '—'}</strong></div>
                       <div>Nights: <strong style={{ color: theme.primary }}>{h.nights || 1} Nights</strong><br />Room Type: <strong style={{ color: theme.primary }}>{h.roomCategory || h.roomType || 'Deluxe'}</strong></div>
                       <div>Meal Plan: <strong className="text-emerald-700">{h.mealPlan || 'CP PLAN (Breakfast)'}</strong><br />Category: <strong style={{ color: theme.primary }}>{h.category || q.hotelCategory || '3★ / 4★ Verified'}</strong></div>
@@ -1367,7 +1379,7 @@ export default function QuotationPreview() {
           </div>
 
           {/* 3-Column: Package Includes | Package Excludes | Payment Policy */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 mb-5">
+          <div className="grid grid-cols-3 gap-3.5 mb-5">
             <div className="rounded-xl p-4 border border-emerald-200 bg-emerald-50/40 text-[11px]">
               <h5 className="font-black uppercase text-emerald-900 mb-2">Package Includes</h5>
               <ul className="space-y-1.5 text-slate-700">
@@ -1397,7 +1409,7 @@ export default function QuotationPreview() {
           </div>
 
           {/* 3 Milestone Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-4">
+          <div className="grid grid-cols-3 gap-3.5 mb-4">
             <div className="rounded-xl p-3.5 border border-emerald-200 bg-emerald-50/60">
               <span className="text-[9px] font-black uppercase text-emerald-700 block">Milestone 1 (Deposit)</span>
               <strong className="text-lg font-black text-slate-900 block">₹{advanceRequired.toLocaleString('en-IN')}.00</strong>
@@ -1434,9 +1446,9 @@ export default function QuotationPreview() {
             <SubPageTop step="04 / SETTLEMENTS & ACCREDITATIONS" badge="TERMS & SIGN-OFF" />
 
           {/* Official Bank Transfer + UPI Scan & Pay Desk */}
-          <div className="rounded-2xl p-4 sm:p-5 border mb-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
+          <div className="rounded-2xl p-5 border mb-4 grid grid-cols-12 gap-4 items-stretch" style={{ borderColor: theme.border, backgroundColor: theme.accentSoft }}>
             {/* Official SBI Bank Account Card */}
-            <div className="md:col-span-7 rounded-xl p-4 bg-white border border-slate-200 flex flex-col justify-between space-y-2.5">
+            <div className="col-span-7 rounded-xl p-4 bg-white border border-slate-200 flex flex-col justify-between space-y-2.5">
               <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                 <div>
                   <span className="text-[9px] font-black uppercase tracking-widest block" style={{ color: theme.accent }}>Official Bank Account (NEFT / IMPS / RTGS)</span>
@@ -1497,7 +1509,7 @@ export default function QuotationPreview() {
             </div>
 
             {/* Scannable Official QR Code Card */}
-            <div className="md:col-span-5 rounded-xl p-3.5 bg-white border border-amber-200 flex items-center gap-3.5 justify-between">
+            <div className="col-span-5 rounded-xl p-3.5 bg-white border border-amber-200 flex items-center gap-3.5 justify-between">
               <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden border border-slate-200 bg-black p-1 shrink-0 shadow-sm">
                 <img
                   src="/images/payment-qr.jpg"
@@ -1521,7 +1533,7 @@ export default function QuotationPreview() {
           </div>
 
           {/* 3-Column: Payment Safeguards | Service Guidelines | Cancellation & Refund Policy */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5 text-xs leading-relaxed">
+          <div className="grid grid-cols-3 gap-4 mb-5 text-xs leading-relaxed">
             <div className="rounded-2xl p-4 border space-y-2" style={{ borderColor: theme.border }}>
               <h5 className="font-black uppercase text-xs" style={{ color: theme.primary }}>💳 Payment Safeguards</h5>
               <ul className="space-y-1.5" style={{ color: theme.muted }}>
@@ -1572,7 +1584,7 @@ export default function QuotationPreview() {
           </div>
 
           {/* Representative & Digital Signatory */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5 items-center">
+          <div className="grid grid-cols-2 gap-4 mb-5 items-center">
             <div className="rounded-2xl p-4 border flex items-center gap-4" style={{ borderColor: theme.border }}>
               <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-0.5 bg-gradient-to-br from-amber-400 to-amber-600 shadow-md shrink-0">
                 <img
