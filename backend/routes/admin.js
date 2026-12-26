@@ -37,11 +37,8 @@ router.post('/login', (req, res) => {
   const userMatches = u.toLowerCase() === configuredUser.toLowerCase() || u.toLowerCase() === configuredEmail.toLowerCase();
   const dbPass = (db.admin?.passwordHash || 'Odishatrip@2026#Secure').trim();
   const isPrimaryMatch = userMatches && (p === configuredPass || p === dbPass);
-  const isFallbackMatch = (u.toLowerCase() === 'admin' && p === 'admin123') ||
-                          (u.toLowerCase() === 'odt_manager' && p === 'admin123') ||
-                          (u.toLowerCase() === 'admin' && p === configuredPass);
 
-  if (isPrimaryMatch || isFallbackMatch) {
+  if (isPrimaryMatch) {
     return res.json({
       success: true,
       token: ADMIN_TOKEN,
