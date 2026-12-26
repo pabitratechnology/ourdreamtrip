@@ -286,3 +286,59 @@ export async function sendContactEmail(contact) {
     return { success: false, error: err.message };
   }
 }
+
+/**
+ * Send Quotation / GST Accounts Filing Email (exclusively routes accounts/GST copy to ourdreamtrip1@gmail.com)
+ */
+export async function sendQuotationEmail(quotation, options = {}) {
+  const accountsEmail = 'ourdreamtrip1@gmail.com';
+  const isGstSend = Boolean(options.isGstSend);
+  const displayId = quotation.quoteNo || quotation.id;
+  const recipient = isGstSend ? accountsEmail : (options.email || quotation.guestEmail || accountsEmail);
+
+  const htmlContent = `
+    <!DOCTYPE html>
+    <html>
+    <body style="font-family: Arial, sans-serif; color: #1e293b; background: #f8fafc; padding: 24px;">
+      <div style="max-width: 620px; margin: 0 auto; background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden;">
+        <div style="background: #06245f; color: #ffffff; padding: 20px 24px; border-bottom: 4px solid #f59e0b;">
+          <h2 style="margin: 0; font-size: 18px;">${isGstSend ? '🧾 GST Accounts Quotation Filing' : '✈️ Our Dream Trip — Tour Quotation'}</h2>
+          <p style="margin: 4px 0 0; font-size: 12px; color: #cbd5e1;">Reference: ${displayId} · Accounts: ${accountsEmail}</p>
+        </div>
+        <div style="padding: 22px 24px; font-size: 13px; line-height: 1.6;">
+          <p><strong>Guest Name:</strong> ${quotation.guestName || 'Valued Guest'}</p>
+          <p><strong>Phone:</strong> ${quotation.guestPhone || 'N/A'}</p>
+          <p><strong>Package / Route:</strong> ${quotation.packageTitle || quotation.destination || 'Custom Odisha Tour'} (${quotation.durationDays || 1} Days · ${quotation.paxCount || 2} Pax)</p>
+          <p><strong>Status:</strong> ${(quotation.status || 'draft').toUpperCase()}</p>
+          <p><strong>Proposal Link:</strong> <a href="https://www.ourdreamtrip.com/proposal/${encodeURIComponent(displayId)}">https://www.ourdreamtrip.com/proposal/${encodeURIComponent(displayId)}</a></p>
+          <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 16px 0;" />
+          <p style="font-size: 11px; color: #64748b; margin: 0;">
+            Our Dream Trip — Holidays &amp; Tours · Helpline: +91 77900 08877 · Accounts &amp; GST: ${accountsEmail}
+          </p>
+        </div>
+      </div>
+    </body>
+    </html>
+  `;
+
+  const mailOptions = {
+    from: `"Our Dream Trip Accounts" <${process.env.SMTP_USER || accountsEmail}>`,
+    to: recipient,
+    bcc: recipient.toLowerCase() === accountsEmail ? undefined : accountsEmail,
+    subject: isGstSend
+      ? `🧾 [GST ACCOUNTS] Quotation ${displayId} — ${quotation.guestName || 'Guest'}`
+      : `✈️ Our Dream Trip Quotation ${displayId} — ${quotation.guestName || 'Guest'}`,
+    html: htmlContent
+  };
+
+  try {
+    const t = getTransporter();
+    const info = await t.sendMail(mailOptions);
+    logEmailToFile(isGstSend ? 'gst_quotation_sent' : 'quotation_sent', { quotationId: quotation.id, quoteNo: displayId, to: recipient, bcc: accountsEmail, info });
+    return { success: true, messageId: info.messageId, to: recipient };
+  } catch (err) {
+    console.error('Error sending quotation email:', err);
+    logEmailToFile('quotation_send_error', { quotationId: quotation.id, error: err.message });
+    return { success: false, error: err.message };
+  }
+}

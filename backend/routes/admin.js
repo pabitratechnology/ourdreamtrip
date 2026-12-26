@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { getDb, saveDb } from '../data/db.js';
-import { resetTransporter, sendTestEmail } from '../services/emailService.js';
+import { resetTransporter, sendTestEmail, sendQuotationEmail } from '../services/emailService.js';
 import uploadRouter from './upload.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -831,14 +831,25 @@ router.delete('/quotations/:id/permanent', requireAdminAuth, (req, res) => {
   res.json({ success: true, message: 'Permanently deleted' });
 });
 
-router.post('/quotations/:id/send', requireAdminAuth, (req, res) => {
+router.post('/quotations/:id/send', requireAdminAuth, async (req, res) => {
   const db = getDb();
   const idx = (db.quotations || []).findIndex(q => String(q.id) === String(req.params.id));
   if (idx === -1) return res.status(404).json({ error: 'Quotation not found' });
-  db.quotations[idx].status = 'sent';
-  db.quotations[idx].sentAt = new Date().toISOString();
+
+  const { isGstSend = false, updateRecord = true, email } = req.body || {};
+  const emailResult = await sendQuotationEmail(db.quotations[idx], { isGstSend, email });
+
+  if (isGstSend) {
+    db.quotations[idx].gstSent = true;
+    db.quotations[idx].gstSentAt = new Date().toISOString();
+    db.quotations[idx].gstEmail = 'ourdreamtrip1@gmail.com';
+  }
+  if (updateRecord !== false && !isGstSend) {
+    db.quotations[idx].status = 'sent';
+    db.quotations[idx].sentAt = new Date().toISOString();
+  }
   saveDb(db);
-  res.json({ success: true, quotation: db.quotations[idx] });
+  res.json({ success: true, emailDispatched: emailResult.success, to: emailResult.to || 'ourdreamtrip1@gmail.com', quotation: db.quotations[idx] });
 });
 
 router.post('/quotations/ai-itinerary', requireAdminAuth, (req, res) => {
