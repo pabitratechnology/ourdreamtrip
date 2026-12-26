@@ -409,7 +409,7 @@ export default function QuotationPreview() {
   const handleDownloadPdf = async () => {
     if (!pagesContainerRef.current) return;
     setDownloadingPdf(true);
-    toast.loading('Generating 4-Page A4 PDF...', { id: 'pdf-gen' });
+    toast.loading(`Generating ${totalPages}-Page A4 PDF...`, { id: 'pdf-gen' });
     try {
       const [{ default: html2canvas }, { default: jsPDF }] = await Promise.all([
         import('html2canvas-pro'),
@@ -422,7 +422,21 @@ export default function QuotationPreview() {
 
       for (let i = 0; i < pageNodes.length; i++) {
         const node = pageNodes[i] as HTMLElement;
-        const canvas = await html2canvas(node, { scale: 2, useCORS: true, logging: false });
+        const canvas = await html2canvas(node, {
+          scale: 2,
+          useCORS: true,
+          logging: false,
+          windowWidth: 1200,
+          onclone: (clonedDoc) => {
+            clonedDoc.querySelectorAll('.a4-sheet-page').forEach((el) => {
+              const sheet = el as HTMLElement;
+              sheet.style.width = '920px';
+              sheet.style.minWidth = '920px';
+              sheet.style.maxWidth = '920px';
+              sheet.style.minHeight = '1295px';
+            });
+          }
+        });
         const imgData = canvas.toDataURL('image/jpeg', 0.95);
         const renderH = Math.min(pdfH, (canvas.height * pdfW) / canvas.width);
         if (i > 0) pdf.addPage();
@@ -522,26 +536,26 @@ export default function QuotationPreview() {
   );
 
   return (
-    <div className="min-h-screen py-5 px-3 sm:px-6 transition-colors" style={{ backgroundColor: theme.shellBg }}>
+    <div className="min-h-screen py-3 sm:py-5 px-2 sm:px-6 transition-colors" style={{ backgroundColor: theme.shellBg }}>
       {/* ── FLOATING EXECUTIVE CONTROL BAR (NO-PRINT) ── */}
-      <div className="no-print max-w-[920px] mx-auto mb-5 bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl p-3 shadow-lg flex flex-wrap items-center justify-between gap-2.5 sticky top-3 z-50">
-        <div className="flex items-center gap-2 flex-wrap">
-          <Link to="/admin#quotations" className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
+      <div className="no-print max-w-[920px] mx-auto mb-4 sm:mb-5 bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl p-2.5 sm:p-3 shadow-lg flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sticky top-2 sm:top-3 z-50">
+        <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto">
+          <Link to="/admin#quotations" className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold shrink-0">
             <ArrowLeft size={14} /> Back
           </Link>
           <select
             value={templateKey}
             onChange={e => setTemplateKey(e.target.value as 'executive_4page' | 'corporate_3page')}
-            className="px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 text-xs font-black text-slate-900 outline-none cursor-pointer"
+            className="flex-1 sm:flex-initial min-w-0 px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 text-xs font-black text-slate-900 outline-none cursor-pointer"
           >
-            <option value="executive_4page">📄 Template: Classic 4-Page Deck</option>
-            <option value="corporate_3page">🧾 Template: Terracotta Corporate 3-Page</option>
+            <option value="executive_4page">📄 Classic 4-Page Deck</option>
+            <option value="corporate_3page">🧾 Terracotta 3-Page</option>
           </select>
           {templateKey === 'executive_4page' && (
             <select
               value={themeKey}
               onChange={e => setThemeKey(e.target.value as keyof typeof PAGE_THEMES)}
-              className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-800 outline-none cursor-pointer"
+              className="w-full sm:w-auto px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-800 outline-none cursor-pointer"
             >
               {Object.entries(PAGE_THEMES).map(([k, val]) => (
                 <option key={k} value={k}>{val.label}</option>
@@ -550,20 +564,20 @@ export default function QuotationPreview() {
           )}
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
-          <button type="button" onClick={handleCopyLink} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
+          <button type="button" onClick={handleCopyLink} className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
             <Copy size={13} /> Copy Link
           </button>
-          <button type="button" onClick={handleShareWhatsApp} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+          <button type="button" onClick={handleShareWhatsApp} className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
             <MessageCircle size={13} /> WhatsApp
           </button>
-          <button type="button" onClick={handleSendEmail} disabled={sendingEmail} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
+          <button type="button" onClick={handleSendEmail} disabled={sendingEmail} className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
             <Send size={13} /> {sendingEmail ? 'Sending...' : 'Mark Sent'}
           </button>
-          <button type="button" onClick={handleDownloadPdf} disabled={downloadingPdf} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black">
-            <Download size={13} /> Download {totalPages}-Page PDF
+          <button type="button" onClick={handleDownloadPdf} disabled={downloadingPdf} className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black">
+            <Download size={13} /> {downloadingPdf ? 'Creating PDF...' : `Download ${totalPages}-Page PDF`}
           </button>
-          <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+          <button type="button" onClick={() => window.print()} className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
             <Printer size={13} /> Print
           </button>
         </div>
@@ -580,7 +594,7 @@ export default function QuotationPreview() {
           {(() => {
             const docDate = new Date(q.createdAt || Date.now()).toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric' });
             const CorporateHeader = ({ continued = false }: { continued?: boolean }) => (
-              <div className="border-b-4 border-[#ea580c] bg-[#5b2314] text-white px-7 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="border-b-4 border-[#ea580c] bg-[#5b2314] text-white px-4 sm:px-7 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div className="flex items-center gap-4">
                   <img
                     src="/images/quotation-logo.jpg"
@@ -613,7 +627,7 @@ export default function QuotationPreview() {
             );
 
             const CorporateFooter = ({ pageNum }: { pageNum: number }) => (
-              <div className="mt-auto px-7 py-4 border-t border-slate-200 flex items-center justify-between text-[11px] font-medium text-slate-600">
+              <div className="mt-auto px-4 sm:px-7 py-3.5 sm:py-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-1 text-[10.5px] sm:text-[11px] font-medium text-slate-600 text-center sm:text-left">
                 <span>Call +91 77900 08877 &nbsp;·&nbsp; ourdreamtrip1@gmail.com &nbsp;·&nbsp; www.ourdreamtrip.com</span>
                 <span className="font-bold text-slate-800">Page {pageNum} of 3</span>
               </div>
@@ -622,9 +636,9 @@ export default function QuotationPreview() {
             return (
               <>
                 {/* ── CORPORATE PAGE 1 OF 3 ── */}
-                <section className="a4-sheet-page bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 min-h-[1295px] flex flex-col print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page">
+                <section className="a4-sheet-page bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 lg:min-h-[1295px] flex flex-col print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page">
                   <CorporateHeader />
-                  <div className="p-7 space-y-5 flex-1">
+                  <div className="p-4 sm:p-7 space-y-4 sm:space-y-5 flex-1">
                     {/* 3-Column Summary Cards */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       <div className="bg-[#f8f9fa] border border-slate-200/80 p-4 rounded-lg space-y-1">
@@ -689,8 +703,8 @@ export default function QuotationPreview() {
                     </div>
 
                     {/* Line-Item Rate Table */}
-                    <div className="border border-slate-200 rounded-lg overflow-hidden">
-                      <table className="w-full text-xs">
+                    <div className="border border-slate-200 rounded-lg overflow-x-auto">
+                      <table className="w-full min-w-[560px] text-xs">
                         <thead className="bg-[#5b2314] text-white text-[10px] uppercase tracking-wider">
                           <tr>
                             <th className="py-2.5 px-3 text-left w-10">#</th>
@@ -784,9 +798,9 @@ export default function QuotationPreview() {
                 </section>
 
                 {/* ── CORPORATE PAGE 2 OF 3 ── */}
-                <section className="a4-sheet-page bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 min-h-[1295px] flex flex-col print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page">
+                <section className="a4-sheet-page bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 lg:min-h-[1295px] flex flex-col print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page">
                   <CorporateHeader continued />
-                  <div className="p-7 space-y-6 flex-1">
+                  <div className="p-4 sm:p-7 space-y-5 sm:space-y-6 flex-1">
                     {/* Day-Wise Itinerary */}
                     <div>
                       <div className="flex items-center gap-2 mb-3">
@@ -892,9 +906,9 @@ export default function QuotationPreview() {
                 </section>
 
                 {/* ── CORPORATE PAGE 3 OF 3 ── */}
-                <section className="a4-sheet-page bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 min-h-[1295px] flex flex-col print:min-h-[297mm] print:shadow-none print:rounded-none">
+                <section className="a4-sheet-page bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 lg:min-h-[1295px] flex flex-col print:min-h-[297mm] print:shadow-none print:rounded-none">
                   <CorporateHeader continued />
-                  <div className="p-7 space-y-6 flex-1">
+                  <div className="p-4 sm:p-7 space-y-5 sm:space-y-6 flex-1">
                     {/* Your Trip In Your Pocket */}
                     <div className="bg-[#5b2314] text-white rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="space-y-1.5 max-w-xl">
@@ -951,7 +965,7 @@ export default function QuotationPreview() {
 
         {/* ==================== PAGE 1 OF 4 ==================== */}
         <section
-          className="a4-sheet-page relative rounded-3xl shadow-2xl overflow-hidden p-7 sm:p-9 border min-h-[1295px] flex flex-col justify-between print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page"
+          className="a4-sheet-page relative rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden p-4 sm:p-7 md:p-9 border lg:min-h-[1295px] flex flex-col justify-between print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page"
           style={{ backgroundColor: theme.sheetBg, borderColor: theme.border }}
         >
           {/* Top Signature Accent Bar */}
@@ -1017,24 +1031,24 @@ export default function QuotationPreview() {
 
             {/* Boarding-Pass Dossier Strip */}
             <div
-              className="px-5 sm:px-7 py-4 text-white grid grid-cols-2 lg:grid-cols-4 gap-4 items-center"
+              className="px-4 sm:px-7 py-4 text-white grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 items-center"
               style={{
                 background: isConfirmed
                   ? 'linear-gradient(135deg, #022c22 0%, #065f46 55%, #059669 100%)'
                   : theme.bannerBg
               }}
             >
-              <div className="border-r border-white/20 pr-3">
+              <div className="border-b sm:border-b-0 sm:border-r border-white/20 pb-2.5 sm:pb-0 sm:pr-3">
                 <span className="text-[9.5px] font-black uppercase tracking-widest text-teal-200 block">Prepared For</span>
                 <strong className="text-sm font-black text-white block truncate mt-0.5">{q.guestName || 'Valued Guest'}</strong>
                 <span className="text-[11px] font-semibold text-white/95 block">{q.paxCount || 2} Pax · {q.durationDays || itinerary.length || 1} Days</span>
               </div>
-              <div className="lg:border-r lg:border-white/20 pr-3">
+              <div className="border-b sm:border-b-0 lg:border-r border-white/20 pb-2.5 sm:pb-0 sm:pr-3">
                 <span className="text-[9.5px] font-black uppercase tracking-widest text-teal-200 block">Arrival Schedule</span>
                 <strong className="text-sm font-black text-white block truncate mt-0.5">{q.pickupDate || 'Flexible'}</strong>
                 <span className="text-[11px] font-semibold text-white/95 block truncate">{q.pickupAddress || 'As per itinerary'}</span>
               </div>
-              <div className="border-r border-white/20 pr-3">
+              <div className="border-b sm:border-b-0 sm:border-r border-white/20 pb-2.5 sm:pb-0 sm:pr-3">
                 <span className="text-[9.5px] font-black uppercase tracking-widest text-teal-200 block">Departure Schedule</span>
                 <strong className="text-sm font-black text-white block truncate mt-0.5">{q.returnDate || 'As per schedule'}</strong>
                 <span className="text-[11px] font-semibold text-white/95 block truncate">{q.returnAddress || 'Drop transfer'}</span>
@@ -1164,7 +1178,7 @@ export default function QuotationPreview() {
 
         {/* ==================== PAGE 2 OF 4 ==================== */}
         <section
-          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-7 sm:p-9 border-t-4 border min-h-[1295px] flex flex-col print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page"
+          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-4 sm:p-7 md:p-9 border-t-4 border lg:min-h-[1295px] flex flex-col print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page"
           style={{ backgroundColor: theme.sheetBg, borderColor: theme.border, borderTopColor: theme.accent }}
         >
           <SubPageTop step="02 / TRAVEL ITINERARY ROADMAP" badge="DETAILED ITINERARY" />
@@ -1235,7 +1249,7 @@ export default function QuotationPreview() {
 
         {/* ==================== PAGE 3 OF 4 ==================== */}
         <section
-          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-7 sm:p-9 border-t-4 border min-h-[1295px] flex flex-col justify-between print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page"
+          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-4 sm:p-7 md:p-9 border-t-4 border lg:min-h-[1295px] flex flex-col justify-between print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page"
           style={{ backgroundColor: theme.sheetBg, borderColor: theme.border, borderTopColor: theme.accent }}
         >
           <div className="flex-1 flex flex-col justify-between gap-4 pb-5">
@@ -1388,7 +1402,7 @@ export default function QuotationPreview() {
 
         {/* ==================== PAGE 4 OF 4 ==================== */}
         <section
-          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-7 sm:p-9 border-t-4 border min-h-[1295px] flex flex-col justify-between print:min-h-[297mm] print:shadow-none print:rounded-none"
+          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-4 sm:p-7 md:p-9 border-t-4 border lg:min-h-[1295px] flex flex-col justify-between print:min-h-[297mm] print:shadow-none print:rounded-none"
           style={{ backgroundColor: theme.sheetBg, borderColor: theme.border, borderTopColor: theme.accent }}
         >
           <div className="flex-1 flex flex-col justify-between gap-4 pb-5">
