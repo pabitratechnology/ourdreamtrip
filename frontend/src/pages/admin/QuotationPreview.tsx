@@ -352,7 +352,7 @@ export default function QuotationPreview() {
     : Math.round((grandTotal * (Number(q.advancePercent) || 35)) / 100);
   const balanceDue = Math.max(0, grandTotal - advanceRequired);
 
-  const isConfirmed = q.status === 'confirmed';
+  const isConfirmed = ['confirmed', 'advance_paid', 'advance_received', 'paid', 'booked'].includes((q.status || '').toLowerCase());
   const displayId = q.quoteNo || q.id;
   const publicProposalUrl = `${window.location.origin}/proposal/${encodeURIComponent(displayId)}`;
   const vehicleModel = q.customVehicleModel || q.driverCabType || q.vehicleType || (rates[0]?.cabName) || 'Sanitized Private AC Cab';
@@ -572,10 +572,10 @@ export default function QuotationPreview() {
                     Issued: {new Date(q.createdAt || Date.now()).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
                   </span>
                 </div>
-                <span className={`px-3 py-1 rounded-full text-[9.5px] font-black uppercase tracking-widest border ${
-                  isConfirmed ? 'border-emerald-600 text-emerald-800 bg-emerald-50' : 'border-amber-500 text-amber-800 bg-amber-50'
+                <span className={`px-3.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border shadow-xs ${
+                  isConfirmed ? 'border-emerald-600 text-white bg-emerald-600' : 'border-amber-500 text-amber-800 bg-amber-50'
                 }`}>
-                  {isConfirmed ? '✓ Booking Confirmed' : '✓ Inquiry Confirmed'}
+                  {isConfirmed ? '✓ Confirmed' : '● Inquiry'}
                 </span>
               </div>
             </div>
@@ -583,7 +583,11 @@ export default function QuotationPreview() {
             {/* Boarding-Pass Dossier Strip */}
             <div
               className="px-5 sm:px-7 py-4 text-white grid grid-cols-2 lg:grid-cols-4 gap-4 items-center"
-              style={{ background: theme.bannerBg }}
+              style={{
+                background: isConfirmed
+                  ? 'linear-gradient(135deg, #022c22 0%, #065f46 55%, #059669 100%)'
+                  : theme.bannerBg
+              }}
             >
               <div className="border-r border-white/20 pr-3">
                 <span className="text-[9.5px] font-black uppercase tracking-widest text-teal-200 block">Prepared For</span>
@@ -608,12 +612,12 @@ export default function QuotationPreview() {
                   <strong className="text-xl sm:text-2xl font-black text-amber-300 leading-none">
                     {grandTotal > 0 ? `₹${grandTotal.toLocaleString('en-IN')}` : 'Custom Quote'}
                   </strong>
-                  <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider border ${
+                  <span className={`px-3 py-0.5 rounded-full text-[9.5px] font-black uppercase tracking-wider border ${
                     isConfirmed
-                      ? 'bg-emerald-500/20 border-emerald-300 text-emerald-200'
+                      ? 'bg-emerald-500 border-emerald-200 text-white shadow-sm'
                       : 'bg-amber-400/20 border-amber-300 text-amber-200'
                   }`}>
-                    {isConfirmed ? '✓ Confirmed' : '✓ Inquiry Confirmed'}
+                    {isConfirmed ? '✓ Confirmed' : '● Inquiry'}
                   </span>
                 </div>
               </div>
