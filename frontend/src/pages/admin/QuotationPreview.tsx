@@ -260,8 +260,19 @@ export default function QuotationPreview() {
   const [templateKey, setTemplateKey] = useState<'executive_4page' | 'corporate_3page'>('executive_4page');
   const [sendingEmail, setSendingEmail] = useState(false);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
+  const [previewScale, setPreviewScale] = useState(1);
 
   const theme = PAGE_THEMES[themeKey];
+
+  useEffect(() => {
+    const updateScale = () => {
+      const vw = window.innerWidth;
+      setPreviewScale(vw < 944 ? Math.max(0.32, (vw - 16) / 920) : 1);
+    };
+    updateScale();
+    window.addEventListener('resize', updateScale);
+    return () => window.removeEventListener('resize', updateScale);
+  }, []);
 
   useEffect(() => {
     const tParam = searchParams.get('theme') as keyof typeof PAGE_THEMES | null;
@@ -428,6 +439,11 @@ export default function QuotationPreview() {
           logging: false,
           windowWidth: 1200,
           onclone: (clonedDoc) => {
+            const container = clonedDoc.querySelector('[data-a4-deck]') as HTMLElement | null;
+            if (container) {
+              (container.style as any).zoom = '1';
+              container.style.width = '920px';
+            }
             clonedDoc.querySelectorAll('.a4-sheet-page').forEach((el) => {
               const sheet = el as HTMLElement;
               sheet.style.width = '920px';
@@ -584,11 +600,16 @@ export default function QuotationPreview() {
       </div>
 
       {/* ── A4 PROPOSAL DECK (TEMPLATE SWITCHER) ── */}
+      <div className="w-full overflow-x-hidden flex justify-center">
       {templateKey === 'corporate_3page' ? (
         <div
           ref={pagesContainerRef}
-          className="max-w-[920px] mx-auto space-y-5 print:space-y-0 tabular-nums"
-          style={{ fontFamily: "'Plus Jakarta Sans', 'Poppins', sans-serif" }}
+          data-a4-deck="true"
+          className="w-[920px] shrink-0 space-y-5 print:space-y-0 tabular-nums"
+          style={{
+            fontFamily: "'Plus Jakarta Sans', 'Poppins', sans-serif",
+            ...(previewScale < 1 ? ({ zoom: previewScale } as React.CSSProperties) : {})
+          }}
         >
           {/* Corporate Header Helper (inline JSX per page) */}
           {(() => {
@@ -636,7 +657,7 @@ export default function QuotationPreview() {
             return (
               <>
                 {/* ── CORPORATE PAGE 1 OF 3 ── */}
-                <section className="a4-sheet-page bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 lg:min-h-[1295px] flex flex-col print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page">
+                <section className="a4-sheet-page bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 min-h-[1295px] flex flex-col print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page">
                   <CorporateHeader />
                   <div className="p-4 sm:p-7 space-y-4 sm:space-y-5 flex-1">
                     {/* 3-Column Summary Cards */}
@@ -798,7 +819,7 @@ export default function QuotationPreview() {
                 </section>
 
                 {/* ── CORPORATE PAGE 2 OF 3 ── */}
-                <section className="a4-sheet-page bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 lg:min-h-[1295px] flex flex-col print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page">
+                <section className="a4-sheet-page bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 min-h-[1295px] flex flex-col print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page">
                   <CorporateHeader continued />
                   <div className="p-4 sm:p-7 space-y-5 sm:space-y-6 flex-1">
                     {/* Day-Wise Itinerary */}
@@ -906,7 +927,7 @@ export default function QuotationPreview() {
                 </section>
 
                 {/* ── CORPORATE PAGE 3 OF 3 ── */}
-                <section className="a4-sheet-page bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 lg:min-h-[1295px] flex flex-col print:min-h-[297mm] print:shadow-none print:rounded-none">
+                <section className="a4-sheet-page bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 min-h-[1295px] flex flex-col print:min-h-[297mm] print:shadow-none print:rounded-none">
                   <CorporateHeader continued />
                   <div className="p-4 sm:p-7 space-y-5 sm:space-y-6 flex-1">
                     {/* Your Trip In Your Pocket */}
@@ -959,13 +980,17 @@ export default function QuotationPreview() {
       ) : (
       <div
         ref={pagesContainerRef}
-        className="max-w-[920px] mx-auto space-y-5 print:space-y-0 tabular-nums"
-        style={{ fontFamily: "'Plus Jakarta Sans', 'Poppins', sans-serif" }}
+        data-a4-deck="true"
+        className="w-[920px] shrink-0 space-y-5 print:space-y-0 tabular-nums"
+        style={{
+          fontFamily: "'Plus Jakarta Sans', 'Poppins', sans-serif",
+          ...(previewScale < 1 ? ({ zoom: previewScale } as React.CSSProperties) : {})
+        }}
       >
 
         {/* ==================== PAGE 1 OF 4 ==================== */}
         <section
-          className="a4-sheet-page relative rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden p-4 sm:p-7 md:p-9 border lg:min-h-[1295px] flex flex-col justify-between print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page"
+          className="a4-sheet-page relative rounded-3xl shadow-2xl overflow-hidden p-7 sm:p-9 border min-h-[1295px] flex flex-col justify-between print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page"
           style={{ backgroundColor: theme.sheetBg, borderColor: theme.border }}
         >
           {/* Top Signature Accent Bar */}
@@ -1178,7 +1203,7 @@ export default function QuotationPreview() {
 
         {/* ==================== PAGE 2 OF 4 ==================== */}
         <section
-          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-4 sm:p-7 md:p-9 border-t-4 border lg:min-h-[1295px] flex flex-col print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page"
+          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-7 sm:p-9 border-t-4 border min-h-[1295px] flex flex-col print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page"
           style={{ backgroundColor: theme.sheetBg, borderColor: theme.border, borderTopColor: theme.accent }}
         >
           <SubPageTop step="02 / TRAVEL ITINERARY ROADMAP" badge="DETAILED ITINERARY" />
@@ -1249,7 +1274,7 @@ export default function QuotationPreview() {
 
         {/* ==================== PAGE 3 OF 4 ==================== */}
         <section
-          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-4 sm:p-7 md:p-9 border-t-4 border lg:min-h-[1295px] flex flex-col justify-between print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page"
+          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-7 sm:p-9 border-t-4 border min-h-[1295px] flex flex-col justify-between print:min-h-[297mm] print:shadow-none print:rounded-none print:break-after-page"
           style={{ backgroundColor: theme.sheetBg, borderColor: theme.border, borderTopColor: theme.accent }}
         >
           <div className="flex-1 flex flex-col justify-between gap-4 pb-5">
@@ -1402,7 +1427,7 @@ export default function QuotationPreview() {
 
         {/* ==================== PAGE 4 OF 4 ==================== */}
         <section
-          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-4 sm:p-7 md:p-9 border-t-4 border lg:min-h-[1295px] flex flex-col justify-between print:min-h-[297mm] print:shadow-none print:rounded-none"
+          className="a4-sheet-page rounded-2xl shadow-2xl overflow-hidden p-7 sm:p-9 border-t-4 border min-h-[1295px] flex flex-col justify-between print:min-h-[297mm] print:shadow-none print:rounded-none"
           style={{ backgroundColor: theme.sheetBg, borderColor: theme.border, borderTopColor: theme.accent }}
         >
           <div className="flex-1 flex flex-col justify-between gap-4 pb-5">
@@ -1607,6 +1632,7 @@ export default function QuotationPreview() {
         </section>
       </div>
       )}
+      </div>
     </div>
   );
 }
