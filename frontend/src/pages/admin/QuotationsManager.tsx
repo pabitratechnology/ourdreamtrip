@@ -7729,17 +7729,17 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                         <button
                           type="button"
                           onClick={() => {
-                            const totalDays = Number(quotationForm.durationDays) || 1;
-                            const totalNights = Math.max(1, totalDays - 1);
+                            const totalDays = Number(quotationForm.durationDays ?? 0);
+                            const totalNights = Math.max(0, totalDays - 1);
                             const usedNights = (quotationForm.hotelDetails || []).reduce(
-                              (sum: number, h: any) => sum + (Number(h.nights) || 1), 0
+                              (sum: number, h: any) => sum + Number(h.nights ?? 0), 0
                             );
-                            const remainingNights = Math.max(1, totalNights - usedNights);
+                            const remainingNights = Math.max(0, totalNights - usedNights);
                             const baseDate = quotationForm.pickupDate ? quotationForm.pickupDate.split('T')[0] : '';
                             const blankCheckIn = baseDate
                               ? (usedNights === 0 ? baseDate : addDaysToDate(baseDate, usedNights))
                               : '';
-                            const blankCheckOut = blankCheckIn ? addDaysToDate(blankCheckIn, remainingNights) : '';
+                            const blankCheckOut = blankCheckIn && remainingNights > 0 ? addDaysToDate(blankCheckIn, remainingNights) : '';
                             setQuotationForm({
                               ...quotationForm,
                               hotelDetails: [
@@ -7756,7 +7756,7 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                                   planPrices: { EP: 2500, CP: 3000, MAP: 3800, AP: 4500 },
                                   pricePerNight: 3000,
                                   roomType: 'Double Sharing',
-                                  roomsCount: 1
+                                  roomsCount: 0
                                 }
                               ]
                             });
@@ -7828,8 +7828,18 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                                 </button>
                                 <button
                                   type="button"
-                                  onClick={() => setQuotationForm({ ...quotationForm, hotelDetails: quotationForm.hotelDetails.filter((_: any, j: number) => j !== i) })}
-                                  className="p-1 text-red-500 hover:bg-red-50 rounded-lg transition-colors text-[10px] font-bold"
+                                  onClick={() => setQuotationForm((prev: any) => {
+                                    const targetName = (h.hotelName || '').trim().toLowerCase();
+                                    return {
+                                      ...prev,
+                                      hotelDetails: (prev.hotelDetails || []).filter((_: any, j: number) => j !== i),
+                                      rates: (prev.rates || []).filter((r: any) => {
+                                        const cn = (r.cabName || '').toLowerCase();
+                                        return !targetName || !cn.startsWith(`hotel: ${targetName}`);
+                                      })
+                                    };
+                                  })}
+                                  className="px-2.5 py-1 text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors text-[10px] font-bold"
                                 >
                                   Delete
                                 </button>
@@ -7942,8 +7952,8 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                                 <label className="text-[9px] font-bold text-slate-500 uppercase tracking-wider block mb-1">Nights</label>
                                 <input
                                   type="number"
-                                  min={1}
-                                  value={h.nights || 1}
+                                  min={0}
+                                  value={h.nights ?? 0}
                                   onChange={e => handleHotelNightsChange(i, Number(e.target.value))}
                                   className="w-full px-2.5 py-2 rounded-xl border border-gray-200 text-xs font-bold bg-white text-slate-900 focus:outline-none"
                                 />
@@ -7953,14 +7963,14 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                                 <label className="text-[9px] font-bold text-slate-500 uppercase tracking-wider block mb-1">Rooms Qty</label>
                                 <input
                                   type="number"
-                                  min={1}
-                                  value={h.roomsCount || 1}
-                                  onChange={e => setQuotationForm({
-                                    ...quotationForm,
-                                    hotelDetails: quotationForm.hotelDetails.map((d: any, j: number) =>
-                                      j === i ? { ...d, roomsCount: Math.max(Number(e.target.value), 1) } : d
+                                  min={0}
+                                  value={h.roomsCount ?? 0}
+                                  onChange={e => setQuotationForm((prev: any) => ({
+                                    ...prev,
+                                    hotelDetails: (prev.hotelDetails || []).map((d: any, j: number) =>
+                                      j === i ? { ...d, roomsCount: Math.max(0, Number(e.target.value) || 0) } : d
                                     )
-                                  })}
+                                  }))}
                                   className="w-full px-2.5 py-2 rounded-xl border border-gray-200 text-xs font-bold bg-white text-slate-900 focus:outline-none"
                                 />
                               </div>
