@@ -3474,7 +3474,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
   };
 
   const handleDurationDaysChange = (newDuration: number) => {
-    const duration = Math.max(1, newDuration);
+    const duration = Math.max(0, Number.isFinite(newDuration) ? newDuration : 0);
 
     const newExpanded = new Set<number>();
     for (let i = 0; i < duration; i++) {
@@ -3489,7 +3489,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
       if (pickupDatePart) {
         newReturnDate = duration > 0 ? addDaysToDate(pickupDatePart, duration - 1) : pickupDatePart;
       }
-      updatedItinerary = adjustItineraryLength(prev.itinerary || [], duration, pickupDatePart || '');
+      updatedItinerary = duration > 0 ? adjustItineraryLength(prev.itinerary || [], duration, pickupDatePart || '') : [];
 
       const updatedRates = (prev.rates || []).map((r: any) => {
         const ratePerDay = r.ratePerDay || getVehicleRatePerDay(r.cabName);
@@ -3690,7 +3690,7 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
   const handleHotelNightsChange = (idx: number, newNights: number) => {
     setQuotationForm((prev: any) => {
       const hotelsList = [...prev.hotelDetails];
-      const h = { ...hotelsList[idx], nights: Math.max(1, newNights) };
+      const h = { ...hotelsList[idx], nights: Math.max(0, Number.isFinite(newNights) ? newNights : 0) };
       if (h.checkIn) {
         h.checkOut = addDaysToDate(h.checkIn, h.nights);
       } else if (h.checkOut) {
@@ -4311,9 +4311,9 @@ export const QuotationsManager: React.FC<QuotationsManagerProps> = ({
         }
       }
 
-      const finalDurationDays = Number(quotationForm.durationDays) > 0
+      const finalDurationDays = quotationForm.durationDays !== undefined && quotationForm.durationDays !== null && Number(quotationForm.durationDays) >= 0
         ? Number(quotationForm.durationDays)
-        : ((Array.isArray(itineraryToSave) && itineraryToSave.length > 0) ? itineraryToSave.length : 1);
+        : (Array.isArray(itineraryToSave) ? itineraryToSave.length : 0);
 
       const payload = {
         ...quotationForm,
@@ -5876,9 +5876,9 @@ Have a safe journey! 🚘✨`;
                         setQuotationForm((prev: any) => ({
                           ...prev,
                           packageTitle: '',
-                          durationDays: 1,
+                          durationDays: 0,
                           itineraryDescription: '',
-                          itinerary: [{ date: pickupDatePart || '', title: 'Arrival & Sightseeing Excursion', pickupTime: '09:00 AM', dropTime: '08:00 PM', stay: 'Hotel / Resort Stay', meals: 'Breakfast', description: '' }]
+                          itinerary: []
                         }));
                         setIsItineraryMergedView(false);
                         toast.info('Form cleared for writing a new package itinerary.');
@@ -6578,17 +6578,17 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
                     <div className="flex gap-2">
                       <input
                         type="number"
-                        min={1}
+                        min={0}
                         placeholder="0"
-                        value={quotationForm.durationDays || 1}
+                        value={quotationForm.durationDays ?? 0}
                         onChange={e => {
-                          const days = Math.max(1, Number(e.target.value));
+                          const days = Math.max(0, Number(e.target.value) || 0);
                           handleDurationDaysChange(days);
                         }}
                         className="w-24 px-3.5 py-2.5 rounded-2xl border border-slate-200 text-xs font-black focus:outline-none focus:border-amber-500 bg-white text-slate-900 shadow-2xs font-mono"
                       />
                       <span className="flex-1 px-3 py-2.5 bg-slate-100 border border-slate-200 rounded-2xl text-xs font-black text-slate-700 flex items-center justify-center text-center">
-                        {quotationForm.durationDays || 1} Days / {Math.max(0, (quotationForm.durationDays || 1) - 1)} Nights
+                        {quotationForm.durationDays ?? 0} Days / {Math.max(0, (quotationForm.durationDays ?? 0) - 1)} Nights
                       </span>
                     </div>
                   </div>
@@ -7646,11 +7646,11 @@ Morning visit to Silent Valley pine forest and Emu Farm. Check out and descend t
 
                   {/* Timeline Matrix Banner */}
                   {(() => {
-                    const totalPkgDays = Number(quotationForm.durationDays) || 1;
-                    const totalPkgNights = Math.max(1, totalPkgDays - 1);
+                    const totalPkgDays = Number(quotationForm.durationDays ?? 0);
+                    const totalPkgNights = Math.max(0, totalPkgDays - 1);
                     let allocatedSum = 0;
                     const hotelAllocations = (quotationForm.hotelDetails || []).map((h: any, hIdx: number) => {
-                      const hNights = Number(h.nights) || 1;
+                      const hNights = Number(h.nights ?? 0);
                       const startNight = allocatedSum + 1;
                       const endNight = allocatedSum + hNights;
                       allocatedSum += hNights;
